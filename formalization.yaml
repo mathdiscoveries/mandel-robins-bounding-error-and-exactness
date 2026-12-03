@@ -1,0 +1,197 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Mandel-Robins bounding error, exactness, and topology of real-rooted and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10)"
+  description: >-
+    Resolves Problems 1, 2, 8, and 10 and partially resolves Problem 4 of Mandel
+    and Robins (arXiv:1908.03208v3) on real trim palindromic polynomials T(n)
+    (n >= 2). Proves the exact maximum
+    bounding error BE(n) = (1 + cos(2π/n))/(cos(π/n) - cos(2π/n)) for n >= 3 with
+    asymptotic 4n²/(3π²) - 7/9 + O(n⁻²), BE(2) = 0, strict monotonicity, and unique
+    positive-scale attainment by S_n(x) = ∑ sin(jπ/n)xʲ (and S_n(-x) for even n).
+    Shows the circle-rooted set has at most ⌊n/2⌋ + 1 components (attained over ℝ
+    and ℤ), equates exactness with double-interlace certificates via a cubical
+    homeomorphism, computes the homotopy types of E(n) \ {0} ≃ Ind(P_{N(n)}) and
+    per-cone slices, proves prime rigidity versus composite rational existence, and
+    shows trimmed gcd polynomials are never exact (n >= 3, k >= 1), refuting O(1/n)
+    decay. All 61 specification theorems (656 declarations) are proved in pure-kernel
+    Lean 4. AI systems generated and checked the work. No human mathematician has yet
+    refereed the proof. https://mathdiscoveries.org/results/mandel-robins-bounding-error-and-exactness
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05"]
+
+sources:
+  - title: "Mandel-Robins bounding error, exactness, and topology of real-rooted and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10)"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/mandel-robins-bounding-error-and-exactness"
+    type: paper
+    location: "https://mathdiscoveries.org/results/mandel-robins-bounding-error-and-exactness"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via MandelRobinsBoundingErrorAndExactness/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "MandelRobinsBoundingErrorAndExactness"
+  theorems:
+    - name: "def_Tspace_trim_palindromic"
+      informal: "Definition 2: `T(n)` is the set of trim palindromic polynomials of darga `n`, with `0`."
+    - name: "def_Tspace_sigma_basis"
+      informal: "Definition 2: `T(n) ≅ ℝ^m`, `p = ∑ p̃_j σ_{n,j}` uniquely, and `σ_{n,m} = 2x^m` for `n = 2m`."
+    - name: "def_roots_nodes"
+      informal: "Definition 4 & 12: `V_n = U_n ∩ {Im z ≥ 0}`, `1 = v_0 > v_1 > ⋯ > v_m ≥ -1`, `v_m = -1` iff `n` is even, and `B_m ⊂ [-1, 1]^m`."
+    - name: "def_pencil_degree"
+      informal: "Definition 5: for `α ≠ 0`, `p_α` has degree `n`."
+    - name: "def_il_unity"
+      informal: "Definition 6: `I_r(p)` is real for `p ∈ T(n)`, and `il(p) = ½ max_{ω ∈ U_n} (-p(ω))`."
+    - name: "def_il_interlace_formula"
+      informal: "Definition 6 (M-R Theorem 4.2, the interlace formula): for `p ≠ 0`, `il(p)` is `inf {α > 0 : p_α strictly angle-interlaces U_n}`."
+    - name: "def_cn_il_be"
+      informal: "Definition 8: `cn(0) = 0 = il(0)`, `0 < cn(p) ≤ il(p)` and `be(p) ≥ 0` for `p ≠ 0`, and `E(n)` is a cone containing `0`."
+    - name: "def_indPath_homotopy_type"
+      informal: "Definition 13 (Lemma II.4.1): `Ind(P_0) = ∅`, `Ind(P_t) ≃ pt` for `t ≡ 1 (mod 3)` and `Ind(P_t) ≃ S^{⌊(t+1)/3⌋ - 1}` for `t ≡ 0, 2 (mod 3)`, `t ≥ 2`."
+    - name: "def_tgcd"
+      informal: "Definition 15: `tgcd_n^(k) = ∑_{j=1}^{n-1} gcd(n, j)^k x^j ∈ T(n) ∩ ℤ[x]`, and `J_1 = φ`."
+    - name: "def_pencilTrig_delta"
+      informal: "Definition 16: `P_α(θ)` is real, and `δ_r ∈ [0, +∞]`."
+    - name: "thm_I_1_value"
+      informal: "Theorem I.1: for `n ≥ 3`, `BE(n) = (1 + cos(2π/n))/(cos(π/n) - cos(2π/n)) = cos²(π/n)/(sin(3π/(2n)) sin(π/(2n)))`, and the supremum is attained."
+    - name: "thm_I_1_attained"
+      informal: "Theorem I.1: `S_n ∈ T(n) \\ {0}` attains `BE(n)`, with `cn(S_n) = ½ tan(π/(2n))` and `il(S_n) = sin(π/n)/(2(cos(π/n) - cos(2π/n)))`."
+    - name: "thm_I_1_maximizers"
+      informal: "Theorem I.1: up to a positive scalar, the maximizers of `be` on `T(n) \\ {0}` are exactly `S_n(x)` for odd `n ≥ 3`, and `S_n(x)` and `S_n(-x)` for even `n ≥ 4`."
+    - name: "thm_I_1_asymptotic"
+      informal: "Theorem I.1: `BE(n) = 4n²/(3π²) - 7/9 + O(1/n²)` as `n → ∞`."
+    - name: "thm_I_1_two"
+      informal: "Theorem I.1: `BE(2) = 0`."
+    - name: "thm_I_1_growth"
+      informal: "Theorem I.1: `BE(n)` grows quadratically in `n`, so it is not close to linear."
+    - name: "cor_I_1_four"
+      informal: "Corollary I.1, `n = 4`: `BE(4) = √2` is attained by `p = √2(x³ + x) + 2x² = 2S_4(x)`, with `gcd(p, x⁴ + 1) = x² + √2x + 1`, `cn(p) = √2 - 1`, `il(p) = 1` and `be(p) = √2`."
+    - name: "cor_I_1_five"
+      informal: "Corollary I.1, `n = 5`: `BE(5) = (3 + √5)/2` is attained by `p = ((√5 - 1)/2)(x⁴ + x) + (x³ + x²)`, a positive multiple of `S_5(x)`, with `gcd(p, x⁵ + 1) = (x + 1)(x² + ((√5 - 1)/2)x + 1)`, `cn(p) = (3√5 - 5)/10`, `il(p) = (√5 - 1)/2` and `be(p) = (3 + √5)/2`."
+    - name: "cor_I_2"
+      informal: "Corollary I.2: for `n ≥ 4`, `be(p) < BE(n)` on `T_cop(n)`, and `sup_{p ∈ T_cop(n)} be(p) = BE(n)`."
+    - name: "cor_I_3"
+      informal: "Corollary I.3: `BE(n) < BE(n + 1)` for every `n ≥ 2`."
+    - name: "thm_I_2_upper"
+      informal: "Theorem I.2, item 1: `I(p)` is a union of at most `m + 1` pairwise disjoint closed intervals (its connected components), and `I⁺(p)` has at most `m` connected components."
+    - name: "thm_I_2_sharp"
+      informal: "Theorem I.2, item 2: some `p ∈ T(n) \\ {0}` has exactly `m + 1` components of `I(p)` and `m` of `I⁺(p)`, and such a `p` can be chosen in `T(n) ∩ ℤ[x]`."
+    - name: "thm_I_2_small"
+      informal: "Theorem I.2, item 2: for `n ∈ {2, 3}` every `p ∈ T(n) \\ {0}` has `2` components of `I(p)` and `1` of `I⁺(p)`."
+    - name: "thm_II_1"
+      informal: "Theorem II.1: `Φ` maps `B_m` into `T(n)` and homeomorphically onto `Î*`, taking `∂B_m` onto `∂Î* = {il = 1}`; for `u ∈ B_m`, `I_0(Φ(u)) = 1` iff `u_m = 1`, `I_m(Φ(u)) = 1` iff `u_1 = v_m`, and for `1 ≤ r ≤ m - 1`, `I_r(Φ(u)) = 1` iff `u_{m-r} = v_r` or `u_{m-r+1} = v_r`."
+    - name: "thm_II_2_a"
+      informal: "Theorem II.2(a): `p ∈ T(n) \\ {0}` is exact iff some interlace certificate `ω ∈ U_n` is a double root of `p_{il(p)}`; every multiple root of `p_{il(p)}` lies in `U_n`, is an interlace certificate, and has multiplicity exactly `2`."
+    - name: "thm_II_2_a_cones"
+      informal: "Theorem II.2(a), remark on M-R p. 39: `E(n) ∩ C_j` is the union of the pieces `C_j ∩ C_0`, `C_j ∩ C_{n/2}` and `C_j ∩ C_r ∩ H_r` (`1 ≤ r ≤ m - 1`), every nonzero point of which carries a double interlace certificate."
+    - name: "thm_II_2_b"
+      informal: "Theorem II.2(b): `E(n) = C_0 ∪ C_{n/2} ∪ ⋃_{r=1}^{m-1} (C_r ∩ H_r)`, `C_m ∩ H_m = {0}` for odd `n`; under `Φ^{-1}`, `E(n) ∩ ∂Î*` is the subcomplex `F_m ∪ (F_0 if 2 ∣ n) ∪ ⋃ R_k` of `∂B_m`, with `Φ(F_m) = C_0 ∩ ∂Î*`, `Φ(F_0) = C_m ∩ ∂Î*` (`n` even) and `Φ(R_{m-r}) = C_r ∩ H_r ∩ ∂Î*`."
+    - name: "thm_II_3_a"
+      informal: "Theorem II.3(a): `E(n) \\ {0} ≃ Ind(P_{N(n)})`, that is `≃ pt` if `N(n) ≡ 1 (mod 3)` and `≃ S^{⌊(N(n)+1)/3⌋ - 1}` otherwise."
+    - name: "thm_II_3_a_connected"
+      informal: "Theorem II.3(a): `E(n) \\ {0}` is path-connected for `n ∈ {3, 6}` and every `n ≥ 8`, and it is disconnected (homotopy type `S^0`, two contractible components) iff `n ∈ {2, 4, 5, 7}`."
+    - name: "thm_II_3_b_boundary_cones"
+      informal: "Theorem II.3(b): `C_0 \\ {0}`, and for even `n` also `C_m \\ {0}`, are contained in `E(n)` and contractible."
+    - name: "thm_II_3_b_odd_last"
+      informal: "Theorem II.3(b): for odd `n = 2m + 1` and `j = m`, `E(n) ∩ C_m \\ {0} ≃ Ind(P_{m-1})`."
+    - name: "thm_II_3_b_middle"
+      informal: "Theorem II.3(b): for `1 ≤ j ≤ m - 1`, `k = m - j`, `E(n) ∩ C_j ∩ ∂Î*` is homeomorphic to `X_A ∪_{R_k} X_B` with `X_A ≃ Ind(P_{max(0,L)}) * Ind(P_{j+1})`, `X_B ≃ Ind(P_{L+2}) * Ind(P_{j-1})`, glued along the contractible set `X_A ∩ X_B = R_k`."
+    - name: "thm_II_3_b_types"
+      informal: "Theorem II.3(b), consequences: `E(n) ∩ C_j \\ {0}` is empty (only at `(n, j) = (3, 1)`), or has the homotopy type of a point, of `S^d` (`d ≥ 1`), of `S^d ∨ S^d` (`d ≥ 1`; this occurs iff `j ≡ 1` and `L ≡ 0 (mod 3)`, with `d = (j - 1 + L)/3 ≥ 1`), or of `2` or `3` contractible components."
+    - name: "thm_II_3_b_connected"
+      informal: "Theorem II.3(b): `E(n) ∩ C_j \\ {0}` is path-connected for every `0 ≤ j ≤ m` iff `n ∈ {2, 8}` or `n ≥ 10`; the pairs `(n, j)` where it is not path-connected are exactly the `11` pairs of `badPairs`: `(3, 1)` empty, `(4, 1)` and `(7, 1)` with `3` components, the other eight with `2` components."
+    - name: "thm_II_3_c_param"
+      informal: "Theorem II.3(c): for `n = 6`, `p = aσ_{6,1} + bσ_{6,2} + cx³` lies in `C_1 ∩ ∂Î*` iff `c = 2 + a - b` and `(a, b) ∈ Δ`; there `p_1(x) = (x² - x + 1) q_4(x)` with `q_4(e^{iθ}) = e^{2iθ} Q_2(cos θ)`, and `Disc_u(Q_2) = 4[(a - 1)² + 4(2 - b)]`."
+    - name: "thm_II_3_c_set"
+      informal: "Theorem II.3(c): `E(6) ∩ C_1 ∩ ∂Î*` is the union of the tripod and the isolated rational point `(a, b, c) = (1, 2, 1)`, `p(x) = x⁵ + 2x⁴ + x³ + 2x² + x`; `E(6) ∩ C_2 ∩ ∂Î*` is its image under `p(x) ↦ p(-x)`."
+    - name: "thm_II_4_a"
+      informal: "Theorem II.4(a): for every odd prime `q`, `E(q) ∩ ℚ[x] = C_0 ∩ ℚ[x]`; for `1 ≤ r ≤ m`, no `C_0 ∩ C_r` contains a nonzero rational polynomial; `F_{0} = C_0` is the unique minimal face containing a nonzero rational exact polynomial."
+    - name: "thm_II_4_b_exist"
+      informal: "Theorem II.4(b): interlace-rational exact polynomials in `(T(n) ∩ ℚ[x]) \\ (C_0 ∪ C_{n/2})` exist iff `n ≥ 4` is composite."
+    - name: "thm_II_4_b_order"
+      informal: "Theorem II.4(b): for `d ∣ n`, `d ≥ 3`, an interlace-rational exact `p ∈ E(n) ∩ ℚ[x]` with `il(p) = 1` whose `p_1` has a double root of multiplicative order `d` exists iff `2 ∣ n`, or `2 ∤ n` and `3 ≤ d < n`."
+    - name: "thm_II_4_b_four"
+      informal: "Theorem II.4(b): for `n = 4`, the ray `ℚ_{>0} x²` consists of interlace-rational exact polynomials outside `C_0 ∪ C_2`."
+    - name: "thm_II_4_b_family"
+      informal: "Theorem II.4(b): for composite `n ≥ 6` and `d = ℓ` an odd prime dividing `n`, or `d = 4` with `4 ∣ n`, `n ≥ 8`: putting `Φ_d(x)²` into `p_1(x)` and arbitrary rational `u_i ∈ (v_{m-i+1}, v_{m-i})` on the remaining `m - φ(d) ≥ 1` slots gives rays of interlace-rational exact polynomials outside `C_0 ∪ C_{n/2}`, with `m - φ(d)` free rational parameters."
+    - name: "thm_II_4_b_single_ray"
+      informal: "Theorem II.4(b): the choice `d = n = 2^a` (`n = 4, 8, 16, …`) gives `m - φ(d) = 0`, a single rational ray."
+    - name: "thm_II_4_b_eight"
+      informal: "Theorem II.4(b): `p(x) = -(x⁷ + x) + 3(x⁵ + x³) + 5x⁴ ∈ E(8) ∩ ℤ[x]` lies outside `C_0 ∪ C_4`, with `il(p) = cn(p) = 5/2 + 2√2 ∉ ℚ`."
+    - name: "thm_II_4_c"
+      informal: "Theorem II.4(c): every connected component of `E(n) \\ {0}` contains a rational (in fact an interlace-rational) polynomial iff `n ∉ {5, 7}`."
+    - name: "thm_II_4_c_five_seven"
+      informal: "Theorem II.4(c): for `n ∈ {5, 7}`, the component of `E(n) \\ {0}` disjoint from `C_0`, namely `(C_1 ∩ H_1) \\ {0}`, contains no rational polynomial."
+    - name: "cor_II_4_1"
+      informal: "Corollary II.4.1: for `n ≥ 3` and `k ≥ 1`, `tgcd_n^(k)` is not exact: `cn(tgcd_n^(k)) < il(tgcd_n^(k))`, equivalently `be(tgcd_n^(k)) > 0`."
+    - name: "cor_II_4_1_edges"
+      informal: "Corollary II.4.1: at `n = 2`, `tgcd_2^(k)(x) = x` is exact; `tgcd_n^(0)` is the geometric polynomial `∑_{j=1}^{n-1} x^j`."
+    - name: "thm_III_1_a"
+      informal: "Theorem III.1(a): the cotangent identity off the grid, the values on the grid, the interlace number `il(tgcd_n^(k)) = (n^k - J_k(n))/2`, and the interlace certificates of `tgcd_n^(k)` are exactly the primitive `n`-th roots of unity."
+    - name: "thm_III_1_b"
+      informal: "Theorem III.1(b): `1/n ≤ cn(tgcd_n^(k)) ≤ il_n^(k) - min_{0 ≤ r ≤ n-1} δ_r`, and `min_r δ_r < ∞`."
+    - name: "thm_III_1_c"
+      informal: "Theorem III.1(c): if `δ_{r*} = min_r δ_r`, `gcd(r*, n) = 1` and `H((2πr* - π)/n) > 0 > H((2πr* + π)/n)`, then the supremum defining `2δ_{r*}` is attained at an interior point of `(-π/2, π/2)`; `α_c = il_n^(k) - δ_{r*} ≥ 1/n`; `p_{α_c}` has a root on `𝕋` of even multiplicity at least `2`; `p_α` is not circle-rooted on some `(α_c - ε, α_c)`; hence `cn(tgcd_n^(k)) = il_n^(k) - δ_{r*}`."
+    - name: "thm_III_2_i"
+      informal: "Theorem III.2(i): for every prime `p ≥ 17`, `be(tgcd_{4p}) > 0.00094 > 1/1100`."
+    - name: "thm_III_2_ii"
+      informal: "Theorem III.2(ii): for each `p ∈ {3, 5, 7, 11, 13}`, `be(tgcd_{4p}) > 0.00184`."
+    - name: "thm_III_2_ii_fails"
+      informal: "Theorem III.2(ii): the threshold `0.00184` is false at `p = 17` and `p = 19`."
+    - name: "thm_III_2_i_ii"
+      informal: "Theorem III.2, (i) with (ii): `be(tgcd_{4p}) > 0.00094` for every prime `p ≥ 3`."
+    - name: "thm_III_2_iii"
+      informal: "Theorem III.2(iii): `δ_4` is a maximum, `be(tgcd_{4p}) → c_4 > 0` as `p → ∞` through primes, `δ_4 < 0.0031`, and `c_4 ≈ 0.00265056`, `δ_4 ≈ 0.00264356` (to `8` decimal places)."
+    - name: "thm_III_2_iv"
+      informal: "Theorem III.2(iv): for every prime `3 ≤ p ≤ 31`, `be(tgcd_{4p}) > 0.0017`."
+    - name: "thm_III_2_limsup"
+      informal: "Theorem III.2, consequence: `lim sup_{n → ∞} be(tgcd_n) ≥ c_4 > 0`, so for `k = 1` neither `be(tgcd_n) = O(1/n)` nor `be(tgcd_n) → 0`."
+    - name: "thm_III_3"
+      informal: "Theorem III.3: for every `k ≥ 2` and `m ≥ 2`, `be(tgcd_{2^m}^(k)) > 0.015 · 4^{-k} > 0`."
+    - name: "thm_III_3_limsup"
+      informal: "Theorem III.3 with Theorem III.2: `lim sup_{n → ∞} be(tgcd_n^(k)) > 0` for every `k ≥ 1`."
+    - name: "thm_III_4"
+      informal: "Theorem III.4: as `p → ∞` through primes, with `n = 2p`, `be(tgcd_{2p}) = 2π²/(9p⁴) + O(p^{-5}) = 32π²/(9n⁴) + O(n^{-5})`."
+    - name: "problem8_negative"
+      informal: "Part III on Problem 8: the gcd polynomials are never exact for `n ≥ 3`, `k ≥ 1` (and fail it at `n = 2`), and `be(tgcd_n^(k)) = O(1/n)` fails for every `k ≥ 1`."

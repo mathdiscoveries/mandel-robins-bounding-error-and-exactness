@@ -1,0 +1,1800 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.BE",
+      "type": "ℕ → ℝ",
+      "value": "fun (n : ℕ) => sSup (MandelRobinsBoundingErrorAndExactness.beSet n)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.CircleRooted",
+      "type": "Polynomial ℝ → Prop",
+      "value": "fun (f : Polynomial ℝ) => ∀ (z : ℂ), (Polynomial.aeval z) f = 0 → ‖z‖ = 1",
+      "value_typed": "fun (f : Polynomial ℝ) => ∀ (z : ℂ), (Polynomial.aeval z : Polynomial ℝ → ℂ) f = 0 → ‖z‖ = 1"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.HasRatExact",
+      "type": "ℕ → Set (Polynomial ℝ) → Prop",
+      "value": "fun (n : ℕ) (F : Set (Polynomial ℝ)) =>\n  ∃ p ∈ F,\n    p ≠ 0 ∧ MandelRobinsBoundingErrorAndExactness.IsRatPoly p ∧ p ∈ MandelRobinsBoundingErrorAndExactness.exactSet n"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.IsFamilyPoint",
+      "type": "(n : ℕ) → ℕ → (Fin (n / 2) → ℝ) → Prop",
+      "value": "fun (n d : ℕ) (u : Fin (n / 2) → ℝ) =>\n  (∀ r ∈ MandelRobinsBoundingErrorAndExactness.orderSet n d,\n      ∀ (i : Fin (n / 2)),\n        ↑i + r + 1 = n / 2 ∨ ↑i + r = n / 2 → u i = MandelRobinsBoundingErrorAndExactness.cosNode n r) ∧\n    ∀ (i : Fin (n / 2)),\n      ↑i ∉ MandelRobinsBoundingErrorAndExactness.takenSlots n d →\n        (∃ (q : ℚ), u i = ↑q) ∧\n          MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2 - ↑i) < u i ∧\n            u i < MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2 - ↑i - 1)",
+      "value_typed": "fun (n d : ℕ) (u : Fin (n / 2) → ℝ) =>\n  (∀ r ∈ MandelRobinsBoundingErrorAndExactness.orderSet n d,\n      ∀ (i : Fin (n / 2)),\n        (↑i : ℕ) + r + 1 = n / 2 ∨ (↑i : ℕ) + r = n / 2 → u i = MandelRobinsBoundingErrorAndExactness.cosNode n r) ∧\n    ∀ (i : Fin (n / 2)),\n      (↑i : ℕ) ∉ MandelRobinsBoundingErrorAndExactness.takenSlots n d →\n        (∃ (q : ℚ), u i = (↑q : ℝ)) ∧\n          MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2 - (↑i : ℕ)) < u i ∧\n            u i < MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2 - (↑i : ℕ) - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.IsFoicFace",
+      "type": "ℕ → Set (Polynomial ℝ) → Prop",
+      "value": "fun (n : ℕ) (F : Set (Polynomial ℝ)) =>\n  ∃ (A : Finset ℕ), A.Nonempty ∧ A ⊆ Finset.range (n / 2 + 1) ∧ F = MandelRobinsBoundingErrorAndExactness.foicFace n A"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.IsInterlaceCert",
+      "type": "ℕ → Polynomial ℝ → ℂ → Prop",
+      "value": "fun (n : ℕ) (p : Polynomial ℝ) (ω : ℂ) =>\n  ω ∈ MandelRobinsBoundingErrorAndExactness.unityRoots n ∧\n    -(1 / 2) * (Polynomial.aeval ω) p = ↑(MandelRobinsBoundingErrorAndExactness.il n p)",
+      "value_typed": "fun (n : ℕ) (p : Polynomial ℝ) (ω : ℂ) =>\n  ω ∈ MandelRobinsBoundingErrorAndExactness.unityRoots n ∧\n    -(1 / 2) * (Polynomial.aeval ω : Polynomial ℝ → ℂ) p = (↑(MandelRobinsBoundingErrorAndExactness.il n p) : ℂ)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.IsMinRatExactFace",
+      "type": "ℕ → Set (Polynomial ℝ) → Prop",
+      "value": "fun (n : ℕ) (F : Set (Polynomial ℝ)) =>\n  MandelRobinsBoundingErrorAndExactness.IsFoicFace n F ∧\n    MandelRobinsBoundingErrorAndExactness.HasRatExact n F ∧\n      ∀ (F' : Set (Polynomial ℝ)),\n        MandelRobinsBoundingErrorAndExactness.IsFoicFace n F' →\n          F' ⊆ F → MandelRobinsBoundingErrorAndExactness.HasRatExact n F' → F' = F"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.IsRatPoly",
+      "type": "Polynomial ℝ → Prop",
+      "value": "fun (p : Polynomial ℝ) => ∀ (j : ℕ), ∃ (q : ℚ), p.coeff j = ↑q",
+      "value_typed": "fun (p : Polynomial ℝ) => ∀ (j : ℕ), ∃ (q : ℚ), (p.coeff : ℕ → ℝ) j = (↑q : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.Istar",
+      "type": "ℕ → Set (Polynomial ℝ)",
+      "value": "fun (n : ℕ) =>\n  {p : Polynomial ℝ |\n    p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧ MandelRobinsBoundingErrorAndExactness.il n p ≤ 1}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.IstarBdry",
+      "type": "ℕ → Set (Polynomial ℝ)",
+      "value": "fun (n : ℕ) =>\n  MandelRobinsBoundingErrorAndExactness.ofCoeffs n ''\n    frontier (MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' MandelRobinsBoundingErrorAndExactness.Istar n)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.Phi",
+      "type": "(n : ℕ) → (Fin (n / 2) → ℝ) → Polynomial ℝ",
+      "value": "fun (n : ℕ) (u : Fin (n / 2) → ℝ) =>\n  (Polynomial.X + 1) ^ (n % 2) * ∏ i : Fin (n / 2), (Polynomial.X ^ 2 - Polynomial.C (2 * u i) * Polynomial.X + 1) -\n    (Polynomial.X ^ n + 1)",
+      "value_typed": "fun (n : ℕ) (u : Fin (n / 2) → ℝ) =>\n  (Polynomial.X + 1) ^ (n % 2) *\n      ∏ i : Fin (n / 2), (Polynomial.X ^ 2 - (Polynomial.C : ℝ → Polynomial ℝ) (2 * u i) * Polynomial.X + 1) -\n    (Polynomial.X ^ n + 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "MandelRobinsBoundingErrorAndExactness.StrictlyAngleInterlaces.eq_1",
+          "statement": "∀ (n : ℕ) (f : Polynomial ℝ), MandelRobinsBoundingErrorAndExactness.StrictlyAngleInterlaces n f = (f ≠ 0 ∧ ∀ r < n, Multiset.countP (fun (z : ℂ) => z ∈ MandelRobinsBoundingErrorAndExactness.sector n r) (Polynomial.map (algebraMap ℝ ℂ) f).roots = 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.StrictlyAngleInterlaces",
+      "type": "ℕ → Polynomial ℝ → Prop",
+      "value": "fun (n : ℕ) (f : Polynomial ℝ) =>\n  f ≠ 0 ∧\n    ∀ r < n,\n      Multiset.countP (fun (z : ℂ) => z ∈ MandelRobinsBoundingErrorAndExactness.sector n r)\n          (Polynomial.map (algebraMap ℝ ℂ) f).roots =\n        1"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.Tspace",
+      "type": "ℕ → Set (Polynomial ℝ)",
+      "value": "fun (n : ℕ) =>\n  {p : Polynomial ℝ |\n    (∀ (j : ℕ), j = 0 ∨ n ≤ j → p.coeff j = 0) ∧ ∀ (j : ℕ), 1 ≤ j → j < n → p.coeff j = p.coeff (n - j)}",
+      "value_typed": "fun (n : ℕ) =>\n  {p : Polynomial ℝ |\n    (∀ (j : ℕ), j = 0 ∨ n ≤ j → (p.coeff : ℕ → ℝ) j = 0) ∧\n      ∀ (j : ℕ), 1 ≤ j → j < n → (p.coeff : ℕ → ℝ) j = (p.coeff : ℕ → ℝ) (n - j)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.WedgeCase",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (n j : ℕ) =>\n  1 ≤ j ∧\n    j < n / 2 ∧\n      j % 3 = 1 ∧\n        MandelRobinsBoundingErrorAndExactness.numL n j % 3 = 0 ∧\n          1 ≤ (↑j - 1 + MandelRobinsBoundingErrorAndExactness.numL n j) / 3",
+      "value_typed": "fun (n j : ℕ) =>\n  1 ≤ j ∧\n    j < n / 2 ∧\n      j % 3 = 1 ∧\n        MandelRobinsBoundingErrorAndExactness.numL n j % 3 = 0 ∧\n          1 ≤ ((↑j : ℤ) - 1 + MandelRobinsBoundingErrorAndExactness.numL n j) / 3"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.badPairs",
+      "type": "Finset (ℕ × ℕ)",
+      "value": "{(3, 1), (4, 1), (5, 1), (6, 1), (6, 2), (7, 1), (7, 2), (7, 3), (9, 1), (9, 2), (9, 4)}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.be",
+      "type": "ℕ → Polynomial ℝ → ℝ",
+      "value": "fun (n : ℕ) (p : Polynomial ℝ) =>\n  MandelRobinsBoundingErrorAndExactness.il n p / MandelRobinsBoundingErrorAndExactness.cn n p - 1"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.beSet",
+      "type": "ℕ → Set ℝ",
+      "value": "fun (n : ℕ) =>\n  {b : ℝ |\n    ∃ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 ∧ MandelRobinsBoundingErrorAndExactness.be n p = b}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.cFour",
+      "type": "ℝ",
+      "value": "MandelRobinsBoundingErrorAndExactness.deltaFour / (1 - MandelRobinsBoundingErrorAndExactness.deltaFour)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.certCone",
+      "type": "ℕ → ℕ → Set (Polynomial ℝ)",
+      "value": "fun (n j : ℕ) =>\n  {p : Polynomial ℝ |\n    p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧\n      MandelRobinsBoundingErrorAndExactness.interlaceFun n j p = MandelRobinsBoundingErrorAndExactness.il n p}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.certConeHalf",
+      "type": "ℕ → Set (Polynomial ℝ)",
+      "value": "fun (n : ℕ) => {p : Polynomial ℝ | Even n ∧ p ∈ MandelRobinsBoundingErrorAndExactness.certCone n (n / 2)}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.circleSet",
+      "type": "ℕ → Polynomial ℝ → Set ℝ",
+      "value": "fun (n : ℕ) (p : Polynomial ℝ) =>\n  {α : ℝ | MandelRobinsBoundingErrorAndExactness.CircleRooted (MandelRobinsBoundingErrorAndExactness.pencil n p α)}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.cn",
+      "type": "ℕ → Polynomial ℝ → ℝ",
+      "value": "fun (n : ℕ) (p : Polynomial ℝ) =>\n  sInf\n    {β : ℝ |\n      0 < β ∧\n        ∀ (α : ℝ),\n          β ≤ α →\n            MandelRobinsBoundingErrorAndExactness.CircleRooted (MandelRobinsBoundingErrorAndExactness.pencil n p α)}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.coprimeSet",
+      "type": "ℕ → Set (Polynomial ℝ)",
+      "value": "fun (n : ℕ) =>\n  {p : Polynomial ℝ |\n    p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧\n      p ≠ 0 ∧ gcd p ((Polynomial.X ^ n + 1) / (Polynomial.X + 1) ^ (n % 2)) = 1}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.cosNode",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (n r : ℕ) => Real.cos (2 * Real.pi * ↑r / ↑n)",
+      "value_typed": "fun (n r : ℕ) => Real.cos (2 * Real.pi * (↑r : ℝ) / (↑n : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.cotSum",
+      "type": "ℕ → ℕ → ℝ → ℝ",
+      "value": "fun (n k : ℕ) (θ : ℝ) =>\n  ∑ d ∈ n.properDivisors, MandelRobinsBoundingErrorAndExactness.jordan k d * Real.cot (↑d * θ / 2)",
+      "value_typed": "fun (n k : ℕ) (θ : ℝ) =>\n  ∑ d ∈ n.properDivisors, MandelRobinsBoundingErrorAndExactness.jordan k d * Real.cot ((↑d : ℝ) * θ / 2)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.cubeB",
+      "type": "(n : ℕ) → Set (Fin (n / 2) → ℝ)",
+      "value": "fun (n : ℕ) =>\n  {u : Fin (n / 2) → ℝ |\n    ∀ (i : Fin (n / 2)),\n      MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2 - ↑i) ≤ u i ∧\n        u i ≤ MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2 - ↑i - 1)}",
+      "value_typed": "fun (n : ℕ) =>\n  {u : Fin (n / 2) → ℝ |\n    ∀ (i : Fin (n / 2)),\n      MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2 - (↑i : ℕ)) ≤ u i ∧\n        u i ≤ MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2 - (↑i : ℕ) - 1)}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.darga",
+      "type": "Polynomial ℝ → ℕ",
+      "value": "fun (p : Polynomial ℝ) => p.natTrailingDegree + p.natDegree"
+    },
+    {
+      "equations": [
+        {
+          "name": "MandelRobinsBoundingErrorAndExactness.deltaFour.eq_1",
+          "statement": "MandelRobinsBoundingErrorAndExactness.deltaFour = 1 / 2 * sSup ((fun (u : ℝ) => Real.tan u * (8 / (3 * Real.pi + u) - Real.cot ((Real.pi - u) / 4) - Real.tan (u / 2))) '' Set.Ioc (-(Real.pi / 2)) 0)"
+        }
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.deltaFour",
+      "type": "ℝ",
+      "value": "1 / 2 *\n  sSup\n    ((fun (u : ℝ) => Real.tan u * (8 / (3 * Real.pi + u) - Real.cot ((Real.pi - u) / 4) - Real.tan (u / 2))) ''\n      Set.Ioc (-(Real.pi / 2)) 0)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.deltaR",
+      "type": "ℕ → ℕ → ℕ → EReal",
+      "value": "fun (n k r : ℕ) =>\n  ⨆ u ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2),\n    ↑(1 / 2 *\n        ((-1) ^ r *\n            MandelRobinsBoundingErrorAndExactness.pencilTrig n k\n              (MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k))\n              ((2 * Real.pi * ↑r + 2 * u) / ↑n) /\n          Real.cos u))",
+      "value_typed": "fun (n k r : ℕ) =>\n  ⨆ u ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2),\n    (↑(1 / 2 *\n          ((-1) ^ r *\n              MandelRobinsBoundingErrorAndExactness.pencilTrig n k\n                (MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k))\n                ((2 * Real.pi * (↑r : ℝ) + 2 * u) / (↑n : ℝ)) /\n            Real.cos u)) :\n      EReal)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.exactConePunct",
+      "type": "(n : ℕ) → ℕ → Set (Fin (n / 2) → ℝ)",
+      "value": "fun (n j : ℕ) =>\n  MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹'\n    ((MandelRobinsBoundingErrorAndExactness.exactSet n ∩ MandelRobinsBoundingErrorAndExactness.certCone n j) \\ {0})"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.exactPunct",
+      "type": "(n : ℕ) → Set (Fin (n / 2) → ℝ)",
+      "value": "fun (n : ℕ) =>\n  MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' (MandelRobinsBoundingErrorAndExactness.exactSet n \\ {0})"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.exactSet",
+      "type": "ℕ → Set (Polynomial ℝ)",
+      "value": "fun (n : ℕ) =>\n  {p : Polynomial ℝ |\n    p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧\n      MandelRobinsBoundingErrorAndExactness.cn n p = MandelRobinsBoundingErrorAndExactness.il n p}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.faceF0",
+      "type": "(n : ℕ) → Set (Fin (n / 2) → ℝ)",
+      "value": "fun (n : ℕ) =>\n  {u : Fin (n / 2) → ℝ | u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n ∧ ∃ (i : Fin (n / 2)), ↑i = 0 ∧ u i = -1}",
+      "value_typed": "fun (n : ℕ) =>\n  {u : Fin (n / 2) → ℝ |\n    u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n ∧ ∃ (i : Fin (n / 2)), (↑i : ℕ) = 0 ∧ u i = -1}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.faceFm",
+      "type": "(n : ℕ) → Set (Fin (n / 2) → ℝ)",
+      "value": "fun (n : ℕ) =>\n  {u : Fin (n / 2) → ℝ |\n    u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n ∧ ∃ (i : Fin (n / 2)), ↑i + 1 = n / 2 ∧ u i = 1}",
+      "value_typed": "fun (n : ℕ) =>\n  {u : Fin (n / 2) → ℝ |\n    u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n ∧ ∃ (i : Fin (n / 2)), (↑i : ℕ) + 1 = n / 2 ∧ u i = 1}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.foicFace",
+      "type": "ℕ → Finset ℕ → Set (Polynomial ℝ)",
+      "value": "fun (n : ℕ) (A : Finset ℕ) =>\n  {p : Polynomial ℝ |\n    p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧\n      ∀ r ∈ A, p ∈ MandelRobinsBoundingErrorAndExactness.certCone n r}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.gcdPoly",
+      "type": "ℕ → ℕ → Polynomial ℝ",
+      "value": "fun (n k : ℕ) => ∑ j ∈ Finset.range (n + 1), Polynomial.C (↑(n.gcd j) ^ k) * Polynomial.X ^ j",
+      "value_typed": "fun (n k : ℕ) => ∑ j ∈ Finset.range (n + 1), (Polynomial.C : ℝ → Polynomial ℝ) ((↑(n.gcd j) : ℝ) ^ k) * Polynomial.X ^ j"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.hyperplaneH",
+      "type": "ℕ → ℕ → Set (Polynomial ℝ)",
+      "value": "fun (n r : ℕ) =>\n  {p : Polynomial ℝ |\n    ∃ (c : Fin (n / 2) → ℝ),\n      p = MandelRobinsBoundingErrorAndExactness.ofCoeffs n c ∧\n        ∑ i : Fin (n / 2), c i * (↑n - 2 * (↑↑i + 1)) * Real.sin (2 * Real.pi * ↑r * (↑↑i + 1) / ↑n) = 0}",
+      "value_typed": "fun (n r : ℕ) =>\n  {p : Polynomial ℝ |\n    ∃ (c : Fin (n / 2) → ℝ),\n      p = MandelRobinsBoundingErrorAndExactness.ofCoeffs n c ∧\n        ∑ i : Fin (n / 2),\n            c i * ((↑n : ℝ) - 2 * ((↑(↑i : ℕ) : ℝ) + 1)) *\n              Real.sin (2 * Real.pi * (↑r : ℝ) * ((↑(↑i : ℕ) : ℝ) + 1) / (↑n : ℝ)) =\n          0}"
+    },
+    {
+      "equations": [
+        {
+          "name": "MandelRobinsBoundingErrorAndExactness.il.eq_1",
+          "statement": "∀ (n : ℕ) (p : Polynomial ℝ), MandelRobinsBoundingErrorAndExactness.il n p = (Finset.range (n / 2 + 1)).sup' ⋯ fun (r : ℕ) => MandelRobinsBoundingErrorAndExactness.interlaceFun n r p"
+        }
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.il",
+      "type": "ℕ → Polynomial ℝ → ℝ",
+      "value": "fun (n : ℕ) (p : Polynomial ℝ) =>\n  (Finset.range (n / 2 + 1)).sup' ⋯ fun (r : ℕ) => MandelRobinsBoundingErrorAndExactness.interlaceFun n r p"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.indComplex",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (s : Finset V) => s.Nonempty ∧ G.IsIndepSet ↑s",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) (s : Finset V) => s.Nonempty ∧ G.IsIndepSet (↑s : Set V)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.indPath",
+      "type": "(t : ℕ) → Set (Fin t → ℝ)",
+      "value": "fun (t : ℕ) =>\n  MandelRobinsBoundingErrorAndExactness.realization (Fin t)\n    (MandelRobinsBoundingErrorAndExactness.indComplex (SimpleGraph.pathGraph t))"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.indPathJoin",
+      "type": "(a b : ℕ) → Set (Fin a ⊕ Fin b → ℝ)",
+      "value": "fun (a b : ℕ) =>\n  MandelRobinsBoundingErrorAndExactness.realization (Fin a ⊕ Fin b)\n    (MandelRobinsBoundingErrorAndExactness.indComplex (SimpleGraph.pathGraph a ⊕g SimpleGraph.pathGraph b))"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.interlaceFun",
+      "type": "ℕ → ℕ → Polynomial ℝ → ℝ",
+      "value": "fun (n r : ℕ) (p : Polynomial ℝ) =>\n  -(1 / 2) * ((Polynomial.aeval (MandelRobinsBoundingErrorAndExactness.theta n ^ r)) p).re",
+      "value_typed": "fun (n r : ℕ) (p : Polynomial ℝ) =>\n  -(1 / 2) * ((Polynomial.aeval (MandelRobinsBoundingErrorAndExactness.theta n ^ r) : Polynomial ℝ → ℂ) p).re"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.jordan",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (k n : ℕ) => ↑n ^ k * ∏ q ∈ n.primeFactors, (1 - (↑q ^ k)⁻¹)",
+      "value_typed": "fun (k n : ℕ) => (↑n : ℝ) ^ k * ∏ q ∈ n.primeFactors, (1 - ((↑q : ℝ) ^ k)⁻¹)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.numComponents",
+      "type": "{Y : Type u_1} → [TopologicalSpace Y] → Set Y → ℕ∞",
+      "value": "fun {Y : Type u_1} [TopologicalSpace Y] (s : Set Y) => (connectedComponentIn s '' s).encard"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.numL",
+      "type": "ℕ → ℕ → ℤ",
+      "value": "fun (n j : ℕ) => if Even n then ↑(n / 2 - j) - 1 else ↑(n / 2 - j) - 2",
+      "value_typed": "fun (n j : ℕ) => if Even n then (↑(n / 2 - j) : ℤ) - 1 else (↑(n / 2 - j) : ℤ) - 2"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.numN",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if Even n then n / 2 + 1 else (n - 1) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.ofCoeffs",
+      "type": "(n : ℕ) → (Fin (n / 2) → ℝ) → Polynomial ℝ",
+      "value": "fun (n : ℕ) (c : Fin (n / 2) → ℝ) =>\n  ∑ i : Fin (n / 2), Polynomial.C (c i) * MandelRobinsBoundingErrorAndExactness.sigmaBasis n (↑i + 1)",
+      "value_typed": "fun (n : ℕ) (c : Fin (n / 2) → ℝ) =>\n  ∑ i : Fin (n / 2),\n    (Polynomial.C : ℝ → Polynomial ℝ) (c i) * MandelRobinsBoundingErrorAndExactness.sigmaBasis n ((↑i : ℕ) + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.orderSet",
+      "type": "ℕ → ℕ → Finset ℕ",
+      "value": "fun (n d : ℕ) => {r ∈ Finset.Ico 1 (n / 2) | n / n.gcd r = d}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.pencil",
+      "type": "ℕ → Polynomial ℝ → ℝ → Polynomial ℝ",
+      "value": "fun (n : ℕ) (p : Polynomial ℝ) (α : ℝ) => Polynomial.C α * (Polynomial.X ^ n + 1) + p",
+      "value_typed": "fun (n : ℕ) (p : Polynomial ℝ) (α : ℝ) => (Polynomial.C : ℝ → Polynomial ℝ) α * (Polynomial.X ^ n + 1) + p"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.pencilTrig",
+      "type": "ℕ → ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n k : ℕ) (α θ : ℝ) =>\n  (Complex.exp (-(↑n * ↑θ / 2) * Complex.I) *\n      (Polynomial.aeval (Complex.exp (↑θ * Complex.I)))\n        (MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.tgcd n k) α)).re",
+      "value_typed": "fun (n k : ℕ) (α θ : ℝ) =>\n  (Complex.exp (-((↑n : ℂ) * (↑θ : ℂ) / 2) * Complex.I) *\n      (Polynomial.aeval (Complex.exp ((↑θ : ℂ) * Complex.I)) : Polynomial ℝ → ℂ)\n        (MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.tgcd n k) α)).re"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.poly6",
+      "type": "ℝ → ℝ → ℝ → Polynomial ℝ",
+      "value": "fun (a b c : ℝ) =>\n  Polynomial.C a * (Polynomial.X ^ 5 + Polynomial.X) + Polynomial.C b * (Polynomial.X ^ 4 + Polynomial.X ^ 2) +\n    Polynomial.C c * Polynomial.X ^ 3",
+      "value_typed": "fun (a b c : ℝ) =>\n  (Polynomial.C : ℝ → Polynomial ℝ) a * (Polynomial.X ^ 5 + Polynomial.X) +\n      (Polynomial.C : ℝ → Polynomial ℝ) b * (Polynomial.X ^ 4 + Polynomial.X ^ 2) +\n    (Polynomial.C : ℝ → Polynomial ℝ) c * Polynomial.X ^ 3"
+    },
+    {
+      "equations": [
+        {
+          "name": "MandelRobinsBoundingErrorAndExactness.poly8.eq_1",
+          "statement": "MandelRobinsBoundingErrorAndExactness.poly8 = -(Polynomial.X ^ 7 + Polynomial.X) + (Polynomial.C : ℝ → Polynomial ℝ) 3 * (Polynomial.X ^ 5 + Polynomial.X ^ 3) + (Polynomial.C : ℝ → Polynomial ℝ) 5 * Polynomial.X ^ 4"
+        }
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.poly8",
+      "type": "Polynomial ℝ",
+      "value": "-(Polynomial.X ^ 7 + Polynomial.X) + Polynomial.C 3 * (Polynomial.X ^ 5 + Polynomial.X ^ 3) +\n  Polynomial.C 5 * Polynomial.X ^ 4",
+      "value_typed": "-(Polynomial.X ^ 7 + Polynomial.X) + (Polynomial.C : ℝ → Polynomial ℝ) 3 * (Polynomial.X ^ 5 + Polynomial.X ^ 3) +\n  (Polynomial.C : ℝ → Polynomial ℝ) 5 * Polynomial.X ^ 4"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.realization",
+      "type": "(V : Type u_1) → [Fintype V] → (Finset V → Prop) → Set (V → ℝ)",
+      "value": "fun (V : Type u_1) [Fintype V] (K : Finset V → Prop) =>\n  {x : V → ℝ | (∀ (w : V), 0 ≤ x w) ∧ ∑ w : V, x w = 1 ∧ K {w : V | x w ≠ 0}}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.ridgeR",
+      "type": "(n : ℕ) → ℕ → Set (Fin (n / 2) → ℝ)",
+      "value": "fun (n k : ℕ) =>\n  {u : Fin (n / 2) → ℝ |\n    u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n ∧\n      ∀ (i : Fin (n / 2)), ↑i + 1 = k ∨ ↑i = k → u i = MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2 - k)}",
+      "value_typed": "fun (n k : ℕ) =>\n  {u : Fin (n / 2) → ℝ |\n    u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n ∧\n      ∀ (i : Fin (n / 2)),\n        (↑i : ℕ) + 1 = k ∨ (↑i : ℕ) = k → u i = MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2 - k)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.sector",
+      "type": "ℕ → ℕ → Set ℂ",
+      "value": "fun (n r : ℕ) =>\n  {z : ℂ |\n    ∃ (t : ℝ),\n      0 < t ∧\n        ∃ φ ∈ Set.Ioo (2 * Real.pi * ↑r / ↑n) (2 * Real.pi * (↑r + 1) / ↑n), z = ↑t * Complex.exp (↑φ * Complex.I)}",
+      "value_typed": "fun (n r : ℕ) =>\n  {z : ℂ |\n    ∃ (t : ℝ),\n      0 < t ∧\n        ∃ φ ∈ Set.Ioo (2 * Real.pi * (↑r : ℝ) / (↑n : ℝ)) (2 * Real.pi * ((↑r : ℝ) + 1) / (↑n : ℝ)),\n          z = (↑t : ℂ) * Complex.exp ((↑φ : ℂ) * Complex.I)}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.sigmaBasis",
+      "type": "ℕ → ℕ → Polynomial ℝ",
+      "value": "fun (n j : ℕ) => Polynomial.X ^ j + Polynomial.X ^ (n - j)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.sinePoly",
+      "type": "ℕ → Polynomial ℝ",
+      "value": "fun (n : ℕ) => ∑ j ∈ Finset.Ioo 0 n, Polynomial.C (Real.sin (↑j * Real.pi / ↑n)) * Polynomial.X ^ j",
+      "value_typed": "fun (n : ℕ) =>\n  ∑ j ∈ Finset.Ioo 0 n, (Polynomial.C : ℝ → Polynomial ℝ) (Real.sin ((↑j : ℝ) * Real.pi / (↑n : ℝ))) * Polynomial.X ^ j"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.sphereS",
+      "type": "(d : ℕ) → Set (EuclideanSpace ℝ (Fin (d + 1)))",
+      "value": "fun (d : ℕ) => Metric.sphere 0 1"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.takenSlots",
+      "type": "ℕ → ℕ → Finset ℕ",
+      "value": "fun (n d : ℕ) => (MandelRobinsBoundingErrorAndExactness.orderSet n d).biUnion fun (r : ℕ) => {n / 2 - r - 1, n / 2 - r}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.tgcd",
+      "type": "ℕ → ℕ → Polynomial ℝ",
+      "value": "fun (n k : ℕ) => MandelRobinsBoundingErrorAndExactness.trimPoly n (MandelRobinsBoundingErrorAndExactness.gcdPoly n k)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℂ"
+          ],
+          "name": "MandelRobinsBoundingErrorAndExactness.theta.eq_1",
+          "statement": "∀ (n : ℕ), MandelRobinsBoundingErrorAndExactness.theta n = Complex.exp (2 * (↑Real.pi : ℂ) * Complex.I / (↑n : ℂ))"
+        }
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.theta",
+      "type": "ℕ → ℂ",
+      "value": "fun (n : ℕ) => Complex.exp (2 * ↑Real.pi * Complex.I / ↑n)",
+      "value_typed": "fun (n : ℕ) => Complex.exp (2 * (↑Real.pi : ℂ) * Complex.I / (↑n : ℂ))"
+    },
+    {
+      "equations": [
+        {
+          "name": "MandelRobinsBoundingErrorAndExactness.triangle6.eq_1",
+          "statement": "MandelRobinsBoundingErrorAndExactness.triangle6 = {x : ℝ × ℝ | -4 ≤ 3 * x.1 + x.2 ∧ x.2 ≤ 2 ∧ x.1 ≤ x.2}"
+        }
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.triangle6",
+      "type": "Set (ℝ × ℝ)",
+      "value": "{x : ℝ × ℝ | -4 ≤ 3 * x.1 + x.2 ∧ x.2 ≤ 2 ∧ x.1 ≤ x.2}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.trimPoly",
+      "type": "ℕ → Polynomial ℝ → Polynomial ℝ",
+      "value": "fun (n : ℕ) (f : Polynomial ℝ) => ∑ j ∈ Finset.Ioo 0 n, Polynomial.C (f.coeff j) * Polynomial.X ^ j",
+      "value_typed": "fun (n : ℕ) (f : Polynomial ℝ) =>\n  ∑ j ∈ Finset.Ioo 0 n, (Polynomial.C : ℝ → Polynomial ℝ) ((f.coeff : ℕ → ℝ) j) * Polynomial.X ^ j"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.tripod6",
+      "type": "Set (ℝ × ℝ)",
+      "value": "segment ℝ (-2, 2) (-1, -1) ∪ segment ℝ (-1, -1) (2, 2) ∪ segment ℝ (-1, 2) (0, 0)"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.unityRoots",
+      "type": "ℕ → Set ℂ",
+      "value": "fun (n : ℕ) => {z : ℂ | ∃ r < n, z = MandelRobinsBoundingErrorAndExactness.theta n ^ r}"
+    },
+    {
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.upperRoots",
+      "type": "ℕ → Set ℂ",
+      "value": "fun (n : ℕ) => {z : ℂ | ∃ r ≤ n / 2, z = MandelRobinsBoundingErrorAndExactness.theta n ^ r}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.wedgeDim",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (n j : ℕ) => ((↑j - 1 + MandelRobinsBoundingErrorAndExactness.numL n j) / 3).toNat",
+      "value_typed": "fun (n j : ℕ) => (((↑j : ℤ) - 1 + MandelRobinsBoundingErrorAndExactness.numL n j) / 3).toNat"
+    },
+    {
+      "equations": [
+        {
+          "name": "MandelRobinsBoundingErrorAndExactness.wedgeS.eq_1",
+          "statement": "∀ (d : ℕ), MandelRobinsBoundingErrorAndExactness.wedgeS d = Metric.sphere (EuclideanSpace.single 0 1) 1 ∪ Metric.sphere (-EuclideanSpace.single 0 1) 1"
+        }
+      ],
+      "kind": "def",
+      "name": "MandelRobinsBoundingErrorAndExactness.wedgeS",
+      "type": "(d : ℕ) → Set (EuclideanSpace ℝ (Fin (d + 1)))",
+      "value": "fun (d : ℕ) => Metric.sphere (EuclideanSpace.single 0 1) 1 ∪ Metric.sphere (-EuclideanSpace.single 0 1) 1"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.BE",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.IsFamilyPoint",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.IsFamilyPoint",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.IsFoicFace",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.IsInterlaceCert",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.IstarBdry",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.Phi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.Phi",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.Tspace",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.WedgeCase",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.WedgeCase",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.be",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cFour",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.certConeHalf",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cn",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.coprimeSet",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Polynomial"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.coprimeSet",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cor_I_1_five",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cor_I_1_five",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cor_I_1_four",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cosNode",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cotSum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cubeB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cubeB",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.darga",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_Tspace_sigma_basis",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_Tspace_trim_palindromic",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_il_unity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_pencilTrig_delta",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_pencil_degree",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_roots_nodes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.deltaFour",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.deltaFour",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.deltaR",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.deltaR",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.exactConePunct",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.exactPunct",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.faceF0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.faceFm",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.hyperplaneH",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.il",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.interlaceFun",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.jordan",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.numComponents",
+      "details": [
+        "Set.encard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.numL",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.numL",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.numN",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.numN",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.ofCoeffs",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.orderSet",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.pencilTrig",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.problem8_negative",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.ridgeR",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.ridgeR",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.sector",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.sigmaBasis",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.sinePoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.takenSlots",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.takenSlots",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.theta",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_a",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_b",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_b",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_c",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_c",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_i",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_i_ii",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_ii",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_ii_fails",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_iii",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_iv",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_limsup",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_3",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_2_a_cones",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_2_b",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_2_b",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a_connected",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_boundary_cones",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_connected",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_middle",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_middle",
+      "details": [
+        "HSub.hSub at Nat",
+        "Int.toNat",
+        "Int.toNat at HAdd.hAdd",
+        "Int.toNat at Max.max"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_odd_last",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_odd_last",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_types",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_a",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_eight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_eight",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_family",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_family",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_single_ray",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_single_ray",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_c",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_c_five_seven",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_1_asymptotic",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_1_attained",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_1_value",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_2_sharp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_2_upper",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.upperRoots",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.wedgeDim",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MandelRobinsBoundingErrorAndExactness.wedgeDim",
+      "details": [
+        "Int.toNat",
+        "Int.toNat at HDiv.hDiv"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "MandelRobinsBoundingErrorAndExactness.Spec",
+  "theorems": [
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.cor_II_4_1",
+      "statement": "∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → MandelRobinsBoundingErrorAndExactness.cn n (MandelRobinsBoundingErrorAndExactness.tgcd n k) < MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k) ∧ 0 < MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.tgcd n k) ∧ MandelRobinsBoundingErrorAndExactness.tgcd n k ∉ MandelRobinsBoundingErrorAndExactness.exactSet n",
+      "statement_sha256": "3727e92ee50bf5a0192dec7ebab33264b1f0bf3c779cec6af9a4bd4a63277675"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.cor_II_4_1_edges",
+      "statement": "∀ (k : ℕ), MandelRobinsBoundingErrorAndExactness.tgcd 2 k = Polynomial.X ∧ MandelRobinsBoundingErrorAndExactness.tgcd 2 k ∈ MandelRobinsBoundingErrorAndExactness.exactSet 2 ∧ ∀ (n : ℕ), MandelRobinsBoundingErrorAndExactness.tgcd n 0 = ∑ j ∈ Finset.Ioo 0 n, Polynomial.X ^ j",
+      "statement_sha256": "41d1c83a5748a534f7f050228276641a597a343c22927c7fc14a5d21b121dbf1"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.cor_I_1_five",
+      "statement": "MandelRobinsBoundingErrorAndExactness.BE 5 = (3 + √5) / 2 ∧ IsGreatest (MandelRobinsBoundingErrorAndExactness.beSet 5) ((3 + √5) / 2) ∧ (∃ (c : ℝ), 0 < c ∧ Polynomial.C ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2) = Polynomial.C c * MandelRobinsBoundingErrorAndExactness.sinePoly 5) ∧ Polynomial.C ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2) ∈ MandelRobinsBoundingErrorAndExactness.Tspace 5 ∧ gcd (Polynomial.C ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2)) (Polynomial.X ^ 5 + 1) = (Polynomial.X + 1) * (Polynomial.X ^ 2 + Polynomial.C ((√5 - 1) / 2) * Polynomial.X + 1) ∧ MandelRobinsBoundingErrorAndExactness.cn 5 (Polynomial.C ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2)) = (3 * √5 - 5) / 10 ∧ MandelRobinsBoundingErrorAndExactness.il 5 (Polynomial.C ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2)) = (√5 - 1) / 2 ∧ MandelRobinsBoundingErrorAndExactness.be 5 (Polynomial.C ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2)) = (3 + √5) / 2",
+      "statement_sha256": "ecea5869b64e6eca368b43471b6da5c02e8d119cc9b62e9edae106f23046ba66",
+      "statement_typed": "MandelRobinsBoundingErrorAndExactness.BE 5 = (3 + √5) / 2 ∧ IsGreatest (MandelRobinsBoundingErrorAndExactness.beSet 5) ((3 + √5) / 2) ∧ (∃ (c : ℝ), 0 < c ∧ (Polynomial.C : ℝ → Polynomial ℝ) ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2) = (Polynomial.C : ℝ → Polynomial ℝ) c * MandelRobinsBoundingErrorAndExactness.sinePoly 5) ∧ (Polynomial.C : ℝ → Polynomial ℝ) ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2) ∈ MandelRobinsBoundingErrorAndExactness.Tspace 5 ∧ gcd ((Polynomial.C : ℝ → Polynomial ℝ) ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2)) (Polynomial.X ^ 5 + 1) = (Polynomial.X + 1) * (Polynomial.X ^ 2 + (Polynomial.C : ℝ → Polynomial ℝ) ((√5 - 1) / 2) * Polynomial.X + 1) ∧ MandelRobinsBoundingErrorAndExactness.cn 5 ((Polynomial.C : ℝ → Polynomial ℝ) ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2)) = (3 * √5 - 5) / 10 ∧ MandelRobinsBoundingErrorAndExactness.il 5 ((Polynomial.C : ℝ → Polynomial ℝ) ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2)) = (√5 - 1) / 2 ∧ MandelRobinsBoundingErrorAndExactness.be 5 ((Polynomial.C : ℝ → Polynomial ℝ) ((√5 - 1) / 2) * (Polynomial.X ^ 4 + Polynomial.X) + (Polynomial.X ^ 3 + Polynomial.X ^ 2)) = (3 + √5) / 2"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.cor_I_1_four",
+      "statement": "MandelRobinsBoundingErrorAndExactness.BE 4 = √2 ∧ IsGreatest (MandelRobinsBoundingErrorAndExactness.beSet 4) √2 ∧ Polynomial.C √2 * (Polynomial.X ^ 3 + Polynomial.X) + Polynomial.C 2 * Polynomial.X ^ 2 = Polynomial.C 2 * MandelRobinsBoundingErrorAndExactness.sinePoly 4 ∧ Polynomial.C √2 * (Polynomial.X ^ 3 + Polynomial.X) + Polynomial.C 2 * Polynomial.X ^ 2 ∈ MandelRobinsBoundingErrorAndExactness.Tspace 4 ∧ gcd (Polynomial.C √2 * (Polynomial.X ^ 3 + Polynomial.X) + Polynomial.C 2 * Polynomial.X ^ 2) (Polynomial.X ^ 4 + 1) = Polynomial.X ^ 2 + Polynomial.C √2 * Polynomial.X + 1 ∧ MandelRobinsBoundingErrorAndExactness.cn 4 (Polynomial.C √2 * (Polynomial.X ^ 3 + Polynomial.X) + Polynomial.C 2 * Polynomial.X ^ 2) = √2 - 1 ∧ MandelRobinsBoundingErrorAndExactness.il 4 (Polynomial.C √2 * (Polynomial.X ^ 3 + Polynomial.X) + Polynomial.C 2 * Polynomial.X ^ 2) = 1 ∧ MandelRobinsBoundingErrorAndExactness.be 4 (Polynomial.C √2 * (Polynomial.X ^ 3 + Polynomial.X) + Polynomial.C 2 * Polynomial.X ^ 2) = √2",
+      "statement_sha256": "2e763bfbd3c52c4a2c944cf5549aa23f7e5896d4a89e9e804ca66c934c88fd06",
+      "statement_typed": "MandelRobinsBoundingErrorAndExactness.BE 4 = √2 ∧ IsGreatest (MandelRobinsBoundingErrorAndExactness.beSet 4) √2 ∧ (Polynomial.C : ℝ → Polynomial ℝ) √2 * (Polynomial.X ^ 3 + Polynomial.X) + (Polynomial.C : ℝ → Polynomial ℝ) 2 * Polynomial.X ^ 2 = (Polynomial.C : ℝ → Polynomial ℝ) 2 * MandelRobinsBoundingErrorAndExactness.sinePoly 4 ∧ (Polynomial.C : ℝ → Polynomial ℝ) √2 * (Polynomial.X ^ 3 + Polynomial.X) + (Polynomial.C : ℝ → Polynomial ℝ) 2 * Polynomial.X ^ 2 ∈ MandelRobinsBoundingErrorAndExactness.Tspace 4 ∧ gcd ((Polynomial.C : ℝ → Polynomial ℝ) √2 * (Polynomial.X ^ 3 + Polynomial.X) + (Polynomial.C : ℝ → Polynomial ℝ) 2 * Polynomial.X ^ 2) (Polynomial.X ^ 4 + 1) = Polynomial.X ^ 2 + (Polynomial.C : ℝ → Polynomial ℝ) √2 * Polynomial.X + 1 ∧ MandelRobinsBoundingErrorAndExactness.cn 4 ((Polynomial.C : ℝ → Polynomial ℝ) √2 * (Polynomial.X ^ 3 + Polynomial.X) + (Polynomial.C : ℝ → Polynomial ℝ) 2 * Polynomial.X ^ 2) = √2 - 1 ∧ MandelRobinsBoundingErrorAndExactness.il 4 ((Polynomial.C : ℝ → Polynomial ℝ) √2 * (Polynomial.X ^ 3 + Polynomial.X) + (Polynomial.C : ℝ → Polynomial ℝ) 2 * Polynomial.X ^ 2) = 1 ∧ MandelRobinsBoundingErrorAndExactness.be 4 ((Polynomial.C : ℝ → Polynomial ℝ) √2 * (Polynomial.X ^ 3 + Polynomial.X) + (Polynomial.C : ℝ → Polynomial ℝ) 2 * Polynomial.X ^ 2) = √2"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.cor_I_2",
+      "statement": "∀ (n : ℕ), 4 ≤ n → (∀ p ∈ MandelRobinsBoundingErrorAndExactness.coprimeSet n, MandelRobinsBoundingErrorAndExactness.be n p < MandelRobinsBoundingErrorAndExactness.BE n) ∧ IsLUB (MandelRobinsBoundingErrorAndExactness.be n '' MandelRobinsBoundingErrorAndExactness.coprimeSet n) (MandelRobinsBoundingErrorAndExactness.BE n)",
+      "statement_sha256": "62f881bc00a9fd4f0dd6afcf4f2c34e6013c7e69442e932a3b3be2991c95bc28"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.cor_I_3",
+      "statement": "∀ (n : ℕ), 2 ≤ n → MandelRobinsBoundingErrorAndExactness.BE n < MandelRobinsBoundingErrorAndExactness.BE (n + 1)",
+      "statement_sha256": "e3572671cd004c7332a3143ac89c7d28c03fd1cc5e6ddaa9a869f81f4c3393c9"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.def_Tspace_sigma_basis",
+      "statement": "∀ (n : ℕ), 2 ≤ n → Set.BijOn (MandelRobinsBoundingErrorAndExactness.ofCoeffs n) Set.univ (MandelRobinsBoundingErrorAndExactness.Tspace n) ∧ (Even n → MandelRobinsBoundingErrorAndExactness.sigmaBasis n (n / 2) = Polynomial.C 2 * Polynomial.X ^ (n / 2))",
+      "statement_sha256": "a9273e09a16d21ed9210d22ddf22924a6bec65fade3dbfc782cd04aa2b047597",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → Set.BijOn (MandelRobinsBoundingErrorAndExactness.ofCoeffs n) Set.univ (MandelRobinsBoundingErrorAndExactness.Tspace n) ∧ (Even n → MandelRobinsBoundingErrorAndExactness.sigmaBasis n (n / 2) = (Polynomial.C : ℝ → Polynomial ℝ) 2 * Polynomial.X ^ (n / 2))"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.def_Tspace_trim_palindromic",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (p : Polynomial ℝ), p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ↔ p = 0 ∨ MandelRobinsBoundingErrorAndExactness.darga p = n ∧ (∀ j ≤ n, p.coeff j = p.coeff (n - j)) ∧ p.coeff 0 = 0 ∧ p.coeff n = 0",
+      "statement_sha256": "b0a4a02b0a7aa9a2f603bf30d454bd6b2a123e9f2bee955f25ea76d952419d81",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ (p : Polynomial ℝ), p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ↔ p = 0 ∨ MandelRobinsBoundingErrorAndExactness.darga p = n ∧ (∀ j ≤ n, (p.coeff : ℕ → ℝ) j = (p.coeff : ℕ → ℝ) (n - j)) ∧ (p.coeff : ℕ → ℝ) 0 = 0 ∧ (p.coeff : ℕ → ℝ) n = 0"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.def_cn_il_be",
+      "statement": "∀ (n : ℕ), 2 ≤ n → MandelRobinsBoundingErrorAndExactness.cn n 0 = 0 ∧ MandelRobinsBoundingErrorAndExactness.il n 0 = 0 ∧ (∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 → 0 < MandelRobinsBoundingErrorAndExactness.cn n p ∧ MandelRobinsBoundingErrorAndExactness.cn n p ≤ MandelRobinsBoundingErrorAndExactness.il n p ∧ 0 ≤ MandelRobinsBoundingErrorAndExactness.be n p) ∧ 0 ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ ∀ p ∈ MandelRobinsBoundingErrorAndExactness.exactSet n, ∀ (c : ℝ), 0 < c → Polynomial.C c * p ∈ MandelRobinsBoundingErrorAndExactness.exactSet n",
+      "statement_sha256": "491efdbc85af5b8e33f512310884fa4a8af191360db41c043c485d3a46eeff22",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → MandelRobinsBoundingErrorAndExactness.cn n 0 = 0 ∧ MandelRobinsBoundingErrorAndExactness.il n 0 = 0 ∧ (∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 → 0 < MandelRobinsBoundingErrorAndExactness.cn n p ∧ MandelRobinsBoundingErrorAndExactness.cn n p ≤ MandelRobinsBoundingErrorAndExactness.il n p ∧ 0 ≤ MandelRobinsBoundingErrorAndExactness.be n p) ∧ 0 ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ ∀ p ∈ MandelRobinsBoundingErrorAndExactness.exactSet n, ∀ (c : ℝ), 0 < c → (Polynomial.C : ℝ → Polynomial ℝ) c * p ∈ MandelRobinsBoundingErrorAndExactness.exactSet n"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.def_il_interlace_formula",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 → IsGLB {α : ℝ | 0 < α ∧ MandelRobinsBoundingErrorAndExactness.StrictlyAngleInterlaces n (MandelRobinsBoundingErrorAndExactness.pencil n p α)} (MandelRobinsBoundingErrorAndExactness.il n p)",
+      "statement_sha256": "e8e7dda83e326b5df50129942f6690303316cd1683a09dd3e000653e6c82f6b1"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.def_il_unity",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, (∀ (r : ℕ), ((Polynomial.aeval (MandelRobinsBoundingErrorAndExactness.theta n ^ r)) p).im = 0) ∧ IsGreatest {x : ℝ | ∃ ω ∈ MandelRobinsBoundingErrorAndExactness.unityRoots n, x = 1 / 2 * -((Polynomial.aeval ω) p).re} (MandelRobinsBoundingErrorAndExactness.il n p)",
+      "statement_sha256": "96b9ccc9f4c76ce7c67d9791b58aa6cf61a2453549072fa6f8109eb5cbf2d8dd",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, (∀ (r : ℕ), ((Polynomial.aeval (MandelRobinsBoundingErrorAndExactness.theta n ^ r) : Polynomial ℝ → ℂ) p).im = 0) ∧ IsGreatest {x : ℝ | ∃ ω ∈ MandelRobinsBoundingErrorAndExactness.unityRoots n, x = 1 / 2 * -((Polynomial.aeval ω : Polynomial ℝ → ℂ) p).re} (MandelRobinsBoundingErrorAndExactness.il n p)"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type",
+      "statement": "∀ (t : ℕ), MandelRobinsBoundingErrorAndExactness.indPath 0 = ∅ ∧ (t % 3 = 1 → Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.indPath t)) Unit)) ∧ (t % 3 = 0 ∨ t % 3 = 2 → 2 ≤ t → Nonempty (ContinuousMap.HomotopyEquiv ↑(MandelRobinsBoundingErrorAndExactness.indPath t) ↑(MandelRobinsBoundingErrorAndExactness.sphereS ((t + 1) / 3 - 1))))",
+      "statement_sha256": "865205e176a57aa407827bd2f4fa740f86567c7d16dcba33a0fc2c1eafc763a5",
+      "statement_typed": "∀ (t : ℕ), MandelRobinsBoundingErrorAndExactness.indPath 0 = ∅ ∧ (t % 3 = 1 → Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.indPath t) : Type) Unit)) ∧ (t % 3 = 0 ∨ t % 3 = 2 → 2 ≤ t → Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.indPath t) : Type) (↑(MandelRobinsBoundingErrorAndExactness.sphereS ((t + 1) / 3 - 1)) : Type)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.def_pencilTrig_delta",
+      "statement": "∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → (∀ (α θ : ℝ), (Complex.exp (-(↑n * ↑θ / 2) * Complex.I) * (Polynomial.aeval (Complex.exp (↑θ * Complex.I))) (MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.tgcd n k) α)).im = 0) ∧ ∀ r < n, 0 ≤ MandelRobinsBoundingErrorAndExactness.deltaR n k r",
+      "statement_sha256": "947e62f9778b18f93e6d7e163c3498514d96a56cc934b7741860c9eda7b238dc",
+      "statement_typed": "∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → (∀ (α θ : ℝ), (Complex.exp (-((↑n : ℂ) * (↑θ : ℂ) / 2) * Complex.I) * (Polynomial.aeval (Complex.exp ((↑θ : ℂ) * Complex.I)) : Polynomial ℝ → ℂ) (MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.tgcd n k) α)).im = 0) ∧ ∀ r < n, 0 ≤ MandelRobinsBoundingErrorAndExactness.deltaR n k r"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.def_pencil_degree",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, ∀ (α : ℝ), α ≠ 0 → (MandelRobinsBoundingErrorAndExactness.pencil n p α).natDegree = n",
+      "statement_sha256": "c0479bcc5611e27c313574217cdfb8e9172f81ca995b46a811e05608017c416a"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.def_roots_nodes",
+      "statement": "∀ (n : ℕ), 2 ≤ n → MandelRobinsBoundingErrorAndExactness.upperRoots n = MandelRobinsBoundingErrorAndExactness.unityRoots n ∩ {z : ℂ | 0 ≤ z.im} ∧ MandelRobinsBoundingErrorAndExactness.cosNode n 0 = 1 ∧ (∀ r < n / 2, MandelRobinsBoundingErrorAndExactness.cosNode n (r + 1) < MandelRobinsBoundingErrorAndExactness.cosNode n r) ∧ -1 ≤ MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2) ∧ (MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2) = -1 ↔ Even n) ∧ MandelRobinsBoundingErrorAndExactness.cubeB n ⊆ {u : Fin (n / 2) → ℝ | ∀ (i : Fin (n / 2)), -1 ≤ u i ∧ u i ≤ 1}",
+      "statement_sha256": "c1890882924ae93406be67b562bd0ba44d6d2a2ca69ef48ae765e5eeedad86f6"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.def_tgcd",
+      "statement": "∀ (n k : ℕ), 2 ≤ n → MandelRobinsBoundingErrorAndExactness.tgcd n k = ∑ j ∈ Finset.Ioo 0 n, Polynomial.C (↑(n.gcd j) ^ k) * Polynomial.X ^ j ∧ MandelRobinsBoundingErrorAndExactness.tgcd n k ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧ (∀ (j : ℕ), ∃ (z : ℤ), (MandelRobinsBoundingErrorAndExactness.tgcd n k).coeff j = ↑z) ∧ ∀ (m : ℕ), MandelRobinsBoundingErrorAndExactness.jordan 1 m = ↑m.totient",
+      "statement_sha256": "a6caad324a4f978bcf229bd47f07bf8b7b53cf6d4f08bd075da6b9c94f57a6e9",
+      "statement_typed": "∀ (n k : ℕ), 2 ≤ n → MandelRobinsBoundingErrorAndExactness.tgcd n k = ∑ j ∈ Finset.Ioo 0 n, (Polynomial.C : ℝ → Polynomial ℝ) ((↑(n.gcd j) : ℝ) ^ k) * Polynomial.X ^ j ∧ MandelRobinsBoundingErrorAndExactness.tgcd n k ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧ (∀ (j : ℕ), ∃ (z : ℤ), ((MandelRobinsBoundingErrorAndExactness.tgcd n k).coeff : ℕ → ℝ) j = (↑z : ℝ)) ∧ ∀ (m : ℕ), MandelRobinsBoundingErrorAndExactness.jordan 1 m = (↑m.totient : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.problem8_negative",
+      "statement": "(∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → MandelRobinsBoundingErrorAndExactness.tgcd n k ∉ MandelRobinsBoundingErrorAndExactness.exactSet n) ∧ (∀ (k : ℕ), MandelRobinsBoundingErrorAndExactness.tgcd 2 k ∈ MandelRobinsBoundingErrorAndExactness.exactSet 2) ∧ ∀ (k : ℕ), 1 ≤ k → ¬(fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) =O[Filter.atTop] fun (n : ℕ) => 1 / ↑n",
+      "statement_sha256": "b1c6b44c125d1c02b63e1d3d49365b051b2b72d6dba8410d33cd04f464c4a600",
+      "statement_typed": "(∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → MandelRobinsBoundingErrorAndExactness.tgcd n k ∉ MandelRobinsBoundingErrorAndExactness.exactSet n) ∧ (∀ (k : ℕ), MandelRobinsBoundingErrorAndExactness.tgcd 2 k ∈ MandelRobinsBoundingErrorAndExactness.exactSet 2) ∧ ∀ (k : ℕ), 1 ≤ k → ¬(fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) =O[Filter.atTop] fun (n : ℕ) => 1 / (↑n : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_1_a",
+      "statement": "∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → (∀ (α θ : ℝ), (∀ (z : ℤ), θ ≠ 2 * Real.pi * ↑z / ↑n) → MandelRobinsBoundingErrorAndExactness.pencilTrig n k α θ = 2 * (α - MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) * Real.cos (↑n * θ / 2) + Real.sin (↑n * θ / 2) * MandelRobinsBoundingErrorAndExactness.cotSum n k θ) ∧ (∀ (α : ℝ) (r : ℤ), (-1) ^ r * MandelRobinsBoundingErrorAndExactness.pencilTrig n k α (2 * Real.pi * ↑r / ↑n) = 2 * (α - MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) + ∑ c ∈ (r.gcd ↑n).divisors with 1 < c, ↑c * MandelRobinsBoundingErrorAndExactness.jordan k (n / c)) ∧ MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k) = (↑n ^ k - MandelRobinsBoundingErrorAndExactness.jordan k n) / 2 ∧ ∀ (ω : ℂ), MandelRobinsBoundingErrorAndExactness.IsInterlaceCert n (MandelRobinsBoundingErrorAndExactness.tgcd n k) ω ↔ IsPrimitiveRoot ω n",
+      "statement_sha256": "1c8a29b9fea45fc8dbe1d9257e0f1d991004d7d49f6f66ef42ea9f23b9b8f4ac",
+      "statement_typed": "∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → (∀ (α θ : ℝ), (∀ (z : ℤ), θ ≠ 2 * Real.pi * (↑z : ℝ) / (↑n : ℝ)) → MandelRobinsBoundingErrorAndExactness.pencilTrig n k α θ = 2 * (α - MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) * Real.cos ((↑n : ℝ) * θ / 2) + Real.sin ((↑n : ℝ) * θ / 2) * MandelRobinsBoundingErrorAndExactness.cotSum n k θ) ∧ (∀ (α : ℝ) (r : ℤ), (-1) ^ r * MandelRobinsBoundingErrorAndExactness.pencilTrig n k α (2 * Real.pi * (↑r : ℝ) / (↑n : ℝ)) = 2 * (α - MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) + ∑ c ∈ (r.gcd (↑n : ℤ)).divisors with 1 < c, (↑c : ℝ) * MandelRobinsBoundingErrorAndExactness.jordan k (n / c)) ∧ MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k) = ((↑n : ℝ) ^ k - MandelRobinsBoundingErrorAndExactness.jordan k n) / 2 ∧ ∀ (ω : ℂ), MandelRobinsBoundingErrorAndExactness.IsInterlaceCert n (MandelRobinsBoundingErrorAndExactness.tgcd n k) ω ↔ IsPrimitiveRoot ω n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_1_b",
+      "statement": "∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → 1 / ↑n ≤ MandelRobinsBoundingErrorAndExactness.cn n (MandelRobinsBoundingErrorAndExactness.tgcd n k) ∧ ↑(MandelRobinsBoundingErrorAndExactness.cn n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) ≤ ↑(MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) - ⨅ (r : Fin n), MandelRobinsBoundingErrorAndExactness.deltaR n k ↑r ∧ ⨅ (r : Fin n), MandelRobinsBoundingErrorAndExactness.deltaR n k ↑r < ⊤",
+      "statement_sha256": "4dfc66c9510e4040eecc1e298e829e9e715c74717639df0bab2c3be3502ea244",
+      "statement_typed": "∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → 1 / (↑n : ℝ) ≤ MandelRobinsBoundingErrorAndExactness.cn n (MandelRobinsBoundingErrorAndExactness.tgcd n k) ∧ (↑(MandelRobinsBoundingErrorAndExactness.cn n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) : EReal) ≤ (↑(MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) : EReal) - ⨅ (r : Fin n), MandelRobinsBoundingErrorAndExactness.deltaR n k (↑r : ℕ) ∧ ⨅ (r : Fin n), MandelRobinsBoundingErrorAndExactness.deltaR n k (↑r : ℕ) < ⊤"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_1_c",
+      "statement": "∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → ∀ r < n, MandelRobinsBoundingErrorAndExactness.deltaR n k r = ⨅ (r' : Fin n), MandelRobinsBoundingErrorAndExactness.deltaR n k ↑r' → r.Coprime n → 0 < MandelRobinsBoundingErrorAndExactness.cotSum n k ((2 * Real.pi * ↑r - Real.pi) / ↑n) → MandelRobinsBoundingErrorAndExactness.cotSum n k ((2 * Real.pi * ↑r + Real.pi) / ↑n) < 0 → (∃ u ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2), ↑(1 / 2 * ((-1) ^ r * MandelRobinsBoundingErrorAndExactness.pencilTrig n k (MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) ((2 * Real.pi * ↑r + 2 * u) / ↑n) / Real.cos u)) = MandelRobinsBoundingErrorAndExactness.deltaR n k r) ∧ MandelRobinsBoundingErrorAndExactness.deltaR n k r ≠ ⊤ ∧ MandelRobinsBoundingErrorAndExactness.deltaR n k r ≠ ⊥ ∧ ∃ (αc : ℝ), αc = MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k) - (MandelRobinsBoundingErrorAndExactness.deltaR n k r).toReal ∧ 1 / ↑n ≤ αc ∧ (∃ (z : ℂ), ‖z‖ = 1 ∧ 2 ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) (MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.tgcd n k) αc)) ∧ Even (Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) (MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.tgcd n k) αc)))) ∧ (∃ (ε : ℝ), 0 < ε ∧ ∀ α ∈ Set.Ioo (αc - ε) αc, ¬MandelRobinsBoundingErrorAndExactness.CircleRooted (MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.tgcd n k) α)) ∧ MandelRobinsBoundingErrorAndExactness.cn n (MandelRobinsBoundingErrorAndExactness.tgcd n k) = αc",
+      "statement_sha256": "304e892dcc5b7a49233dfb4ee2acc5a2e917c2877b368da07818d0321546728d",
+      "statement_typed": "∀ (n k : ℕ), 3 ≤ n → 1 ≤ k → ∀ r < n, MandelRobinsBoundingErrorAndExactness.deltaR n k r = ⨅ (r' : Fin n), MandelRobinsBoundingErrorAndExactness.deltaR n k (↑r' : ℕ) → r.Coprime n → 0 < MandelRobinsBoundingErrorAndExactness.cotSum n k ((2 * Real.pi * (↑r : ℝ) - Real.pi) / (↑n : ℝ)) → MandelRobinsBoundingErrorAndExactness.cotSum n k ((2 * Real.pi * (↑r : ℝ) + Real.pi) / (↑n : ℝ)) < 0 → (∃ u ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2), (↑(1 / 2 * ((-1) ^ r * MandelRobinsBoundingErrorAndExactness.pencilTrig n k (MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k)) ((2 * Real.pi * (↑r : ℝ) + 2 * u) / (↑n : ℝ)) / Real.cos u)) : EReal) = MandelRobinsBoundingErrorAndExactness.deltaR n k r) ∧ MandelRobinsBoundingErrorAndExactness.deltaR n k r ≠ ⊤ ∧ MandelRobinsBoundingErrorAndExactness.deltaR n k r ≠ ⊥ ∧ ∃ (αc : ℝ), αc = MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.tgcd n k) - (MandelRobinsBoundingErrorAndExactness.deltaR n k r).toReal ∧ 1 / (↑n : ℝ) ≤ αc ∧ (∃ (z : ℂ), ‖z‖ = 1 ∧ 2 ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) (MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.tgcd n k) αc)) ∧ Even (Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) (MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.tgcd n k) αc)))) ∧ (∃ (ε : ℝ), 0 < ε ∧ ∀ α ∈ Set.Ioo (αc - ε) αc, ¬MandelRobinsBoundingErrorAndExactness.CircleRooted (MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.tgcd n k) α)) ∧ MandelRobinsBoundingErrorAndExactness.cn n (MandelRobinsBoundingErrorAndExactness.tgcd n k) = αc"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_2_i",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 17 ≤ p → 94 / 100000 < MandelRobinsBoundingErrorAndExactness.be (4 * p) (MandelRobinsBoundingErrorAndExactness.tgcd (4 * p) 1) ∧ 1 / 1100 < 94 / 100000",
+      "statement_sha256": "e4ee49b5cb9c0cd19d6e26ca68a9fb485d5f195efb3d82a4ebace3171e5ab8d1"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_2_i_ii",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 3 ≤ p → 94 / 100000 < MandelRobinsBoundingErrorAndExactness.be (4 * p) (MandelRobinsBoundingErrorAndExactness.tgcd (4 * p) 1)",
+      "statement_sha256": "a08e85880ce3184dfa0a8cd0a40b3e719d710f8828dd1eaa18a0365b56c6f99e"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_2_ii",
+      "statement": "∀ p ∈ {3, 5, 7, 11, 13}, 184 / 100000 < MandelRobinsBoundingErrorAndExactness.be (4 * p) (MandelRobinsBoundingErrorAndExactness.tgcd (4 * p) 1)",
+      "statement_sha256": "f7c8dad3d31b17d80ed12c6cda9aa2b5dedaf0cc313ccb0b9eee0d6d8d2d94cb"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_2_ii_fails",
+      "statement": "MandelRobinsBoundingErrorAndExactness.be (4 * 17) (MandelRobinsBoundingErrorAndExactness.tgcd (4 * 17) 1) ≤ 184 / 100000 ∧ MandelRobinsBoundingErrorAndExactness.be (4 * 19) (MandelRobinsBoundingErrorAndExactness.tgcd (4 * 19) 1) ≤ 184 / 100000",
+      "statement_sha256": "527f4e82f6adf00358e163bcf2e5673663ce04351d534fc95c251cd70005a6f5"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_2_iii",
+      "statement": "IsGreatest ((fun (u : ℝ) => Real.tan u * (8 / (3 * Real.pi + u) - Real.cot ((Real.pi - u) / 4) - Real.tan (u / 2))) '' Set.Ioc (-(Real.pi / 2)) 0) (2 * MandelRobinsBoundingErrorAndExactness.deltaFour) ∧ Filter.Tendsto (fun (p : ℕ) => MandelRobinsBoundingErrorAndExactness.be (4 * p) (MandelRobinsBoundingErrorAndExactness.tgcd (4 * p) 1)) (Filter.atTop ⊓ Filter.principal {p : ℕ | Nat.Prime p}) (nhds MandelRobinsBoundingErrorAndExactness.cFour) ∧ 0 < MandelRobinsBoundingErrorAndExactness.cFour ∧ MandelRobinsBoundingErrorAndExactness.deltaFour < 31 / 10000 ∧ |MandelRobinsBoundingErrorAndExactness.cFour - 265056 / 100000000| ≤ 5 / 1000000000 ∧ |MandelRobinsBoundingErrorAndExactness.deltaFour - 264356 / 100000000| ≤ 5 / 1000000000",
+      "statement_sha256": "5051064f62fa6cccf1f73952346290e5f93318acd3278ead0a30d1d1e9e976f4"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_2_iv",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 3 ≤ p → p ≤ 31 → 17 / 10000 < MandelRobinsBoundingErrorAndExactness.be (4 * p) (MandelRobinsBoundingErrorAndExactness.tgcd (4 * p) 1)",
+      "statement_sha256": "1392b5540b5c29aa75a7fdee8c4ba5079580ce907391b9bbc2fd7939161a3fbd"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_2_limsup",
+      "statement": "(∀ (ε : ℝ), 0 < ε → ∃ᶠ (n : ℕ) in Filter.atTop, MandelRobinsBoundingErrorAndExactness.cFour - ε < MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.tgcd n 1)) ∧ 0 < MandelRobinsBoundingErrorAndExactness.cFour ∧ (¬(fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.tgcd n 1)) =O[Filter.atTop] fun (n : ℕ) => 1 / ↑n) ∧ ¬Filter.Tendsto (fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.tgcd n 1)) Filter.atTop (nhds 0)",
+      "statement_sha256": "188dc47426a43a7efcd8825d0c97309ed5f9ad297a709bfee2127b7f800b0c25",
+      "statement_typed": "(∀ (ε : ℝ), 0 < ε → ∃ᶠ (n : ℕ) in Filter.atTop, MandelRobinsBoundingErrorAndExactness.cFour - ε < MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.tgcd n 1)) ∧ 0 < MandelRobinsBoundingErrorAndExactness.cFour ∧ (¬(fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.tgcd n 1)) =O[Filter.atTop] fun (n : ℕ) => 1 / (↑n : ℝ)) ∧ ¬Filter.Tendsto (fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.tgcd n 1)) Filter.atTop (nhds 0)"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_3",
+      "statement": "∀ (k m : ℕ), 2 ≤ k → 2 ≤ m → 15 / 1000 * (4 ^ k)⁻¹ < MandelRobinsBoundingErrorAndExactness.be (2 ^ m) (MandelRobinsBoundingErrorAndExactness.tgcd (2 ^ m) k) ∧ 0 < 15 / 1000 * (4 ^ k)⁻¹",
+      "statement_sha256": "701deeb77b84ef50d4d30174234b21f4757015675f089c710c272540eea25dc6"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_3_limsup",
+      "statement": "∀ (k : ℕ), 1 ≤ k → ∃ (c : ℝ), 0 < c ∧ ∃ᶠ (n : ℕ) in Filter.atTop, c < MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.tgcd n k)",
+      "statement_sha256": "ed99843b3250cf696059ce3ab9c67f348b8a5d640f177019b6cc4a059fbf50ea"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_III_4",
+      "statement": "((fun (p : ℕ) => MandelRobinsBoundingErrorAndExactness.be (2 * p) (MandelRobinsBoundingErrorAndExactness.tgcd (2 * p) 1) - 2 * Real.pi ^ 2 / (9 * ↑p ^ 4)) =O[Filter.atTop ⊓ Filter.principal {p : ℕ | Nat.Prime p}] fun (p : ℕ) => (↑p ^ 5)⁻¹) ∧ (fun (p : ℕ) => MandelRobinsBoundingErrorAndExactness.be (2 * p) (MandelRobinsBoundingErrorAndExactness.tgcd (2 * p) 1) - 32 * Real.pi ^ 2 / (9 * ↑(2 * p) ^ 4)) =O[Filter.atTop ⊓ Filter.principal {p : ℕ | Nat.Prime p}] fun (p : ℕ) => (↑(2 * p) ^ 5)⁻¹",
+      "statement_sha256": "acbb43f19f9561c6732e676ee1af5428807174fcb41e00029923d5b2776a25dc",
+      "statement_typed": "((fun (p : ℕ) => MandelRobinsBoundingErrorAndExactness.be (2 * p) (MandelRobinsBoundingErrorAndExactness.tgcd (2 * p) 1) - 2 * Real.pi ^ 2 / (9 * (↑p : ℝ) ^ 4)) =O[Filter.atTop ⊓ Filter.principal {p : ℕ | Nat.Prime p}] fun (p : ℕ) => ((↑p : ℝ) ^ 5)⁻¹) ∧ (fun (p : ℕ) => MandelRobinsBoundingErrorAndExactness.be (2 * p) (MandelRobinsBoundingErrorAndExactness.tgcd (2 * p) 1) - 32 * Real.pi ^ 2 / (9 * (↑(2 * p) : ℝ) ^ 4)) =O[Filter.atTop ⊓ Filter.principal {p : ℕ | Nat.Prime p}] fun (p : ℕ) => ((↑(2 * p) : ℝ) ^ 5)⁻¹"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_1",
+      "statement": "∀ (n : ℕ), 2 ≤ n → (∀ u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n, MandelRobinsBoundingErrorAndExactness.Phi n u ∈ MandelRobinsBoundingErrorAndExactness.Tspace n) ∧ (∃ (e : ↑(MandelRobinsBoundingErrorAndExactness.cubeB n) ≃ₜ ↑(MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' MandelRobinsBoundingErrorAndExactness.Istar n)), ∀ (u : ↑(MandelRobinsBoundingErrorAndExactness.cubeB n)), MandelRobinsBoundingErrorAndExactness.ofCoeffs n ↑(e u) = MandelRobinsBoundingErrorAndExactness.Phi n ↑u) ∧ MandelRobinsBoundingErrorAndExactness.Phi n '' frontier (MandelRobinsBoundingErrorAndExactness.cubeB n) = MandelRobinsBoundingErrorAndExactness.IstarBdry n ∧ MandelRobinsBoundingErrorAndExactness.IstarBdry n = {p : Polynomial ℝ | p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧ MandelRobinsBoundingErrorAndExactness.il n p = 1} ∧ ∀ u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n, (MandelRobinsBoundingErrorAndExactness.interlaceFun n 0 (MandelRobinsBoundingErrorAndExactness.Phi n u) = 1 ↔ ∃ (i : Fin (n / 2)), ↑i + 1 = n / 2 ∧ u i = 1) ∧ (MandelRobinsBoundingErrorAndExactness.interlaceFun n (n / 2) (MandelRobinsBoundingErrorAndExactness.Phi n u) = 1 ↔ ∃ (i : Fin (n / 2)), ↑i = 0 ∧ u i = MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2)) ∧ ∀ (r : ℕ), 1 ≤ r → r < n / 2 → (MandelRobinsBoundingErrorAndExactness.interlaceFun n r (MandelRobinsBoundingErrorAndExactness.Phi n u) = 1 ↔ ∃ (i : Fin (n / 2)), (↑i + r + 1 = n / 2 ∨ ↑i + r = n / 2) ∧ u i = MandelRobinsBoundingErrorAndExactness.cosNode n r)",
+      "statement_sha256": "8337ea52724d871adb710656f209299e55fc0fa9047018bc17e44b4ef87e775a",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → (∀ u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n, MandelRobinsBoundingErrorAndExactness.Phi n u ∈ MandelRobinsBoundingErrorAndExactness.Tspace n) ∧ (∃ (e : (↑(MandelRobinsBoundingErrorAndExactness.cubeB n) : Type) ≃ₜ (↑(MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' MandelRobinsBoundingErrorAndExactness.Istar n) : Type)), ∀ (u : (↑(MandelRobinsBoundingErrorAndExactness.cubeB n) : Type)), MandelRobinsBoundingErrorAndExactness.ofCoeffs n (↑((e : (↑(MandelRobinsBoundingErrorAndExactness.cubeB n) : Type) → (↑(MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' MandelRobinsBoundingErrorAndExactness.Istar n) : Type)) u) : Fin (n / 2) → ℝ) = MandelRobinsBoundingErrorAndExactness.Phi n (↑u : Fin (n / 2) → ℝ)) ∧ MandelRobinsBoundingErrorAndExactness.Phi n '' frontier (MandelRobinsBoundingErrorAndExactness.cubeB n) = MandelRobinsBoundingErrorAndExactness.IstarBdry n ∧ MandelRobinsBoundingErrorAndExactness.IstarBdry n = {p : Polynomial ℝ | p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧ MandelRobinsBoundingErrorAndExactness.il n p = 1} ∧ ∀ u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n, (MandelRobinsBoundingErrorAndExactness.interlaceFun n 0 (MandelRobinsBoundingErrorAndExactness.Phi n u) = 1 ↔ ∃ (i : Fin (n / 2)), (↑i : ℕ) + 1 = n / 2 ∧ u i = 1) ∧ (MandelRobinsBoundingErrorAndExactness.interlaceFun n (n / 2) (MandelRobinsBoundingErrorAndExactness.Phi n u) = 1 ↔ ∃ (i : Fin (n / 2)), (↑i : ℕ) = 0 ∧ u i = MandelRobinsBoundingErrorAndExactness.cosNode n (n / 2)) ∧ ∀ (r : ℕ), 1 ≤ r → r < n / 2 → (MandelRobinsBoundingErrorAndExactness.interlaceFun n r (MandelRobinsBoundingErrorAndExactness.Phi n u) = 1 ↔ ∃ (i : Fin (n / 2)), ((↑i : ℕ) + r + 1 = n / 2 ∨ (↑i : ℕ) + r = n / 2) ∧ u i = MandelRobinsBoundingErrorAndExactness.cosNode n r)"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_2_a",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 → (p ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ↔ ∃ (ω : ℂ), MandelRobinsBoundingErrorAndExactness.IsInterlaceCert n p ω ∧ Polynomial.rootMultiplicity ω (Polynomial.map (algebraMap ℝ ℂ) (MandelRobinsBoundingErrorAndExactness.pencil n p (MandelRobinsBoundingErrorAndExactness.il n p))) = 2) ∧ ∀ (z : ℂ), 2 ≤ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) (MandelRobinsBoundingErrorAndExactness.pencil n p (MandelRobinsBoundingErrorAndExactness.il n p))) → z ∈ MandelRobinsBoundingErrorAndExactness.unityRoots n ∧ MandelRobinsBoundingErrorAndExactness.IsInterlaceCert n p z ∧ Polynomial.rootMultiplicity z (Polynomial.map (algebraMap ℝ ℂ) (MandelRobinsBoundingErrorAndExactness.pencil n p (MandelRobinsBoundingErrorAndExactness.il n p))) = 2",
+      "statement_sha256": "b49171b06bd1b10e870b20fa9ceb96a437e8257a88e238d6bdec65721adf8daa"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_2_a_cones",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ j ≤ n / 2, MandelRobinsBoundingErrorAndExactness.exactSet n ∩ MandelRobinsBoundingErrorAndExactness.certCone n j = MandelRobinsBoundingErrorAndExactness.certCone n j ∩ MandelRobinsBoundingErrorAndExactness.certCone n 0 ∪ MandelRobinsBoundingErrorAndExactness.certCone n j ∩ MandelRobinsBoundingErrorAndExactness.certConeHalf n ∪ ⋃ r ∈ Finset.Ico 1 (n / 2), MandelRobinsBoundingErrorAndExactness.certCone n j ∩ MandelRobinsBoundingErrorAndExactness.certCone n r ∩ MandelRobinsBoundingErrorAndExactness.hyperplaneH n r ∧ ∀ p ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∩ MandelRobinsBoundingErrorAndExactness.certCone n j, p ≠ 0 → ∃ (ω : ℂ), MandelRobinsBoundingErrorAndExactness.IsInterlaceCert n p ω ∧ Polynomial.rootMultiplicity ω (Polynomial.map (algebraMap ℝ ℂ) (MandelRobinsBoundingErrorAndExactness.pencil n p (MandelRobinsBoundingErrorAndExactness.il n p))) = 2",
+      "statement_sha256": "b8ce8ae6d99996dc98353b3b3fba18bfc44d0aa152bc3206deefd3da0cddc2ed"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_2_b",
+      "statement": "∀ (n : ℕ), 2 ≤ n → MandelRobinsBoundingErrorAndExactness.exactSet n = MandelRobinsBoundingErrorAndExactness.certCone n 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf n ∪ ⋃ r ∈ Finset.Ico 1 (n / 2), MandelRobinsBoundingErrorAndExactness.certCone n r ∩ MandelRobinsBoundingErrorAndExactness.hyperplaneH n r ∧ (Odd n → MandelRobinsBoundingErrorAndExactness.certCone n (n / 2) ∩ MandelRobinsBoundingErrorAndExactness.hyperplaneH n (n / 2) = {0}) ∧ {u : Fin (n / 2) → ℝ | u ∈ MandelRobinsBoundingErrorAndExactness.cubeB n ∧ MandelRobinsBoundingErrorAndExactness.Phi n u ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry n} = MandelRobinsBoundingErrorAndExactness.faceFm n ∪ {u : Fin (n / 2) → ℝ | Even n ∧ u ∈ MandelRobinsBoundingErrorAndExactness.faceF0 n} ∪ ⋃ k ∈ Finset.Ico 1 (n / 2), MandelRobinsBoundingErrorAndExactness.ridgeR n k ∧ MandelRobinsBoundingErrorAndExactness.faceFm n ∪ {u : Fin (n / 2) → ℝ | Even n ∧ u ∈ MandelRobinsBoundingErrorAndExactness.faceF0 n} ∪ ⋃ k ∈ Finset.Ico 1 (n / 2), MandelRobinsBoundingErrorAndExactness.ridgeR n k ⊆ frontier (MandelRobinsBoundingErrorAndExactness.cubeB n) ∧ MandelRobinsBoundingErrorAndExactness.Phi n '' MandelRobinsBoundingErrorAndExactness.faceFm n = MandelRobinsBoundingErrorAndExactness.certCone n 0 ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry n ∧ (Even n → MandelRobinsBoundingErrorAndExactness.Phi n '' MandelRobinsBoundingErrorAndExactness.faceF0 n = MandelRobinsBoundingErrorAndExactness.certCone n (n / 2) ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry n) ∧ ∀ (r : ℕ), 1 ≤ r → r < n / 2 → MandelRobinsBoundingErrorAndExactness.Phi n '' MandelRobinsBoundingErrorAndExactness.ridgeR n (n / 2 - r) = MandelRobinsBoundingErrorAndExactness.certCone n r ∩ MandelRobinsBoundingErrorAndExactness.hyperplaneH n r ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry n",
+      "statement_sha256": "7a244e0e92f91c9dd0277034fa3cc38ef36a26b5ba2f7aeed9fa68e0dc9ea7da"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a",
+      "statement": "∀ (n : ℕ), 2 ≤ n → Nonempty (ContinuousMap.HomotopyEquiv ↑(MandelRobinsBoundingErrorAndExactness.exactPunct n) ↑(MandelRobinsBoundingErrorAndExactness.indPath (MandelRobinsBoundingErrorAndExactness.numN n))) ∧ (MandelRobinsBoundingErrorAndExactness.numN n % 3 = 1 → Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactPunct n)) Unit)) ∧ (MandelRobinsBoundingErrorAndExactness.numN n % 3 ≠ 1 → Nonempty (ContinuousMap.HomotopyEquiv ↑(MandelRobinsBoundingErrorAndExactness.exactPunct n) ↑(MandelRobinsBoundingErrorAndExactness.sphereS ((MandelRobinsBoundingErrorAndExactness.numN n + 1) / 3 - 1))))",
+      "statement_sha256": "af8769bc23cd57e84320f861fb0af28e58d247df3ae41fe9d79760e6b607fe44",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactPunct n) : Type) (↑(MandelRobinsBoundingErrorAndExactness.indPath (MandelRobinsBoundingErrorAndExactness.numN n)) : Type)) ∧ (MandelRobinsBoundingErrorAndExactness.numN n % 3 = 1 → Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactPunct n) : Type) Unit)) ∧ (MandelRobinsBoundingErrorAndExactness.numN n % 3 ≠ 1 → Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactPunct n) : Type) (↑(MandelRobinsBoundingErrorAndExactness.sphereS ((MandelRobinsBoundingErrorAndExactness.numN n + 1) / 3 - 1)) : Type)))"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a_connected",
+      "statement": "∀ (n : ℕ), 2 ≤ n → (n = 3 ∨ n = 6 ∨ 8 ≤ n → IsPathConnected (MandelRobinsBoundingErrorAndExactness.exactPunct n)) ∧ (¬IsConnected (MandelRobinsBoundingErrorAndExactness.exactPunct n) ↔ n ∈ {2, 4, 5, 7}) ∧ (n ∈ {2, 4, 5, 7} → Nonempty (ContinuousMap.HomotopyEquiv ↑(MandelRobinsBoundingErrorAndExactness.exactPunct n) ↑(MandelRobinsBoundingErrorAndExactness.sphereS 0)) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.exactPunct n) = 2 ∧ ∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactPunct n, ContractibleSpace ↑(connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactPunct n) c))",
+      "statement_sha256": "5d2e9f73b799617bd3c533ac207d41af467354d8f85641f006322049b5e6ba5e",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → (n = 3 ∨ n = 6 ∨ 8 ≤ n → IsPathConnected (MandelRobinsBoundingErrorAndExactness.exactPunct n)) ∧ (¬IsConnected (MandelRobinsBoundingErrorAndExactness.exactPunct n) ↔ n ∈ {2, 4, 5, 7}) ∧ (n ∈ {2, 4, 5, 7} → Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactPunct n) : Type) (↑(MandelRobinsBoundingErrorAndExactness.sphereS 0) : Type)) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.exactPunct n) = 2 ∧ ∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactPunct n, ContractibleSpace (↑(connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactPunct n) c) : Type))"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_boundary_cones",
+      "statement": "∀ (n : ℕ), 2 ≤ n → MandelRobinsBoundingErrorAndExactness.certCone n 0 \\ {0} ⊆ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ ContractibleSpace ↑(MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' (MandelRobinsBoundingErrorAndExactness.certCone n 0 \\ {0})) ∧ (Even n → MandelRobinsBoundingErrorAndExactness.certCone n (n / 2) \\ {0} ⊆ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ ContractibleSpace ↑(MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' (MandelRobinsBoundingErrorAndExactness.certCone n (n / 2) \\ {0})))",
+      "statement_sha256": "5f17531cd688dc630591d447f3969e0c57d7fe567fa1efe7c7e391b60ae9cdca",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → MandelRobinsBoundingErrorAndExactness.certCone n 0 \\ {0} ⊆ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ ContractibleSpace (↑(MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' (MandelRobinsBoundingErrorAndExactness.certCone n 0 \\ {0})) : Type) ∧ (Even n → MandelRobinsBoundingErrorAndExactness.certCone n (n / 2) \\ {0} ⊆ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ ContractibleSpace (↑(MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' (MandelRobinsBoundingErrorAndExactness.certCone n (n / 2) \\ {0})) : Type))"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_connected",
+      "statement": "(∀ (n : ℕ), 2 ≤ n → ((∀ j ≤ n / 2, IsPathConnected (MandelRobinsBoundingErrorAndExactness.exactConePunct n j)) ↔ n = 2 ∨ n = 8 ∨ 10 ≤ n)) ∧ {nj : ℕ × ℕ | 2 ≤ nj.1 ∧ nj.2 ≤ nj.1 / 2 ∧ ¬IsPathConnected (MandelRobinsBoundingErrorAndExactness.exactConePunct nj.1 nj.2)} = ↑MandelRobinsBoundingErrorAndExactness.badPairs ∧ MandelRobinsBoundingErrorAndExactness.exactConePunct 3 1 = ∅ ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.exactConePunct 4 1) = 3 ∧ (∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactConePunct 4 1, ContractibleSpace ↑(connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactConePunct 4 1) c)) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.exactConePunct 7 1) = 3 ∧ (∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactConePunct 7 1, ContractibleSpace ↑(connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactConePunct 7 1) c)) ∧ ∀ nj ∈ {(5, 1), (6, 1), (6, 2), (7, 2), (7, 3), (9, 1), (9, 2), (9, 4)}, MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.exactConePunct nj.1 nj.2) = 2 ∧ ∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactConePunct nj.1 nj.2, ContractibleSpace ↑(connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactConePunct nj.1 nj.2) c)",
+      "statement_sha256": "d78e162c196c6e017506c720512e5017a5dbf0aa4c3deff94c7599a40aed3056",
+      "statement_typed": "(∀ (n : ℕ), 2 ≤ n → ((∀ j ≤ n / 2, IsPathConnected (MandelRobinsBoundingErrorAndExactness.exactConePunct n j)) ↔ n = 2 ∨ n = 8 ∨ 10 ≤ n)) ∧ {nj : ℕ × ℕ | 2 ≤ nj.1 ∧ nj.2 ≤ nj.1 / 2 ∧ ¬IsPathConnected (MandelRobinsBoundingErrorAndExactness.exactConePunct nj.1 nj.2)} = (↑MandelRobinsBoundingErrorAndExactness.badPairs : Set (ℕ × ℕ)) ∧ MandelRobinsBoundingErrorAndExactness.exactConePunct 3 1 = ∅ ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.exactConePunct 4 1) = 3 ∧ (∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactConePunct 4 1, ContractibleSpace (↑(connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactConePunct 4 1) c) : Type)) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.exactConePunct 7 1) = 3 ∧ (∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactConePunct 7 1, ContractibleSpace (↑(connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactConePunct 7 1) c) : Type)) ∧ ∀ nj ∈ {(5, 1), (6, 1), (6, 2), (7, 2), (7, 3), (9, 1), (9, 2), (9, 4)}, MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.exactConePunct nj.1 nj.2) = 2 ∧ ∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactConePunct nj.1 nj.2, ContractibleSpace (↑(connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactConePunct nj.1 nj.2) c) : Type)"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_middle",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (j : ℕ), 1 ≤ j → j < n / 2 → ∃ (XA : Set (Fin (n / 2) → ℝ)) (XB : Set (Fin (n / 2) → ℝ)), XA ⊆ MandelRobinsBoundingErrorAndExactness.cubeB n ∧ XB ⊆ MandelRobinsBoundingErrorAndExactness.cubeB n ∧ IsClosed XA ∧ IsClosed XB ∧ XA ∩ XB = MandelRobinsBoundingErrorAndExactness.ridgeR n (n / 2 - j) ∧ ContractibleSpace ↑(MandelRobinsBoundingErrorAndExactness.ridgeR n (n / 2 - j)) ∧ Nonempty (↑(XA ∪ XB) ≃ₜ ↑(MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' (MandelRobinsBoundingErrorAndExactness.exactSet n ∩ MandelRobinsBoundingErrorAndExactness.certCone n j ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry n))) ∧ Nonempty (ContinuousMap.HomotopyEquiv ↑XA ↑(MandelRobinsBoundingErrorAndExactness.indPathJoin (max 0 (MandelRobinsBoundingErrorAndExactness.numL n j)).toNat (j + 1))) ∧ Nonempty (ContinuousMap.HomotopyEquiv ↑XB ↑(MandelRobinsBoundingErrorAndExactness.indPathJoin (MandelRobinsBoundingErrorAndExactness.numL n j + 2).toNat (j - 1)))",
+      "statement_sha256": "0e409346f5368b671b8ef48fee76429a8b6f2e874ede5654d3fd2d2bf30453d8",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ (j : ℕ), 1 ≤ j → j < n / 2 → ∃ (XA : Set (Fin (n / 2) → ℝ)) (XB : Set (Fin (n / 2) → ℝ)), XA ⊆ MandelRobinsBoundingErrorAndExactness.cubeB n ∧ XB ⊆ MandelRobinsBoundingErrorAndExactness.cubeB n ∧ IsClosed XA ∧ IsClosed XB ∧ XA ∩ XB = MandelRobinsBoundingErrorAndExactness.ridgeR n (n / 2 - j) ∧ ContractibleSpace (↑(MandelRobinsBoundingErrorAndExactness.ridgeR n (n / 2 - j)) : Type) ∧ Nonempty ((↑(XA ∪ XB) : Type) ≃ₜ (↑(MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' (MandelRobinsBoundingErrorAndExactness.exactSet n ∩ MandelRobinsBoundingErrorAndExactness.certCone n j ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry n)) : Type)) ∧ Nonempty (ContinuousMap.HomotopyEquiv (↑XA : Type) (↑(MandelRobinsBoundingErrorAndExactness.indPathJoin (max 0 (MandelRobinsBoundingErrorAndExactness.numL n j)).toNat (j + 1)) : Type)) ∧ Nonempty (ContinuousMap.HomotopyEquiv (↑XB : Type) (↑(MandelRobinsBoundingErrorAndExactness.indPathJoin (MandelRobinsBoundingErrorAndExactness.numL n j + 2).toNat (j - 1)) : Type))"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_odd_last",
+      "statement": "∀ (n : ℕ), 2 ≤ n → Odd n → Nonempty (ContinuousMap.HomotopyEquiv ↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n (n / 2)) ↑(MandelRobinsBoundingErrorAndExactness.indPath (n / 2 - 1)))",
+      "statement_sha256": "139d6d1b09660217cf2b18cca69aced79b616040e585332378bbf44fe04d5e16",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → Odd n → Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n (n / 2)) : Type) (↑(MandelRobinsBoundingErrorAndExactness.indPath (n / 2 - 1)) : Type))"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_types",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ j ≤ n / 2, (MandelRobinsBoundingErrorAndExactness.exactConePunct n j = ∅ ↔ n = 3 ∧ j = 1) ∧ (MandelRobinsBoundingErrorAndExactness.exactConePunct n j = ∅ ∨ Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j)) Unit) ∨ (∃ (d : ℕ), 1 ≤ d ∧ Nonempty (ContinuousMap.HomotopyEquiv ↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) ↑(MandelRobinsBoundingErrorAndExactness.sphereS d))) ∨ (∃ (d : ℕ), 1 ≤ d ∧ Nonempty (ContinuousMap.HomotopyEquiv ↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) ↑(MandelRobinsBoundingErrorAndExactness.wedgeS d))) ∨ Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j)) (Fin 2)) ∨ Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j)) (Fin 3))) ∧ ((∃ (d : ℕ), 1 ≤ d ∧ Nonempty (ContinuousMap.HomotopyEquiv ↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) ↑(MandelRobinsBoundingErrorAndExactness.wedgeS d))) ↔ MandelRobinsBoundingErrorAndExactness.WedgeCase n j) ∧ (MandelRobinsBoundingErrorAndExactness.WedgeCase n j → Nonempty (ContinuousMap.HomotopyEquiv ↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) ↑(MandelRobinsBoundingErrorAndExactness.wedgeS (MandelRobinsBoundingErrorAndExactness.wedgeDim n j))))",
+      "statement_sha256": "da1c8115b121e86b31c385d1b2896bcea9bc7118e3273fa0d2b5d282e366568f",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ j ≤ n / 2, (MandelRobinsBoundingErrorAndExactness.exactConePunct n j = ∅ ↔ n = 3 ∧ j = 1) ∧ (MandelRobinsBoundingErrorAndExactness.exactConePunct n j = ∅ ∨ Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) : Type) Unit) ∨ (∃ (d : ℕ), 1 ≤ d ∧ Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) : Type) (↑(MandelRobinsBoundingErrorAndExactness.sphereS d) : Type))) ∨ (∃ (d : ℕ), 1 ≤ d ∧ Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) : Type) (↑(MandelRobinsBoundingErrorAndExactness.wedgeS d) : Type))) ∨ Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) : Type) (Fin 2)) ∨ Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) : Type) (Fin 3))) ∧ ((∃ (d : ℕ), 1 ≤ d ∧ Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) : Type) (↑(MandelRobinsBoundingErrorAndExactness.wedgeS d) : Type))) ↔ MandelRobinsBoundingErrorAndExactness.WedgeCase n j) ∧ (MandelRobinsBoundingErrorAndExactness.WedgeCase n j → Nonempty (ContinuousMap.HomotopyEquiv (↑(MandelRobinsBoundingErrorAndExactness.exactConePunct n j) : Type) (↑(MandelRobinsBoundingErrorAndExactness.wedgeS (MandelRobinsBoundingErrorAndExactness.wedgeDim n j)) : Type)))"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_3_c_param",
+      "statement": "(∀ (a b c : ℝ), MandelRobinsBoundingErrorAndExactness.poly6 a b c ∈ MandelRobinsBoundingErrorAndExactness.certCone 6 1 ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry 6 ↔ c = 2 + a - b ∧ (a, b) ∈ MandelRobinsBoundingErrorAndExactness.triangle6) ∧ ∀ (a b : ℝ), (a, b) ∈ MandelRobinsBoundingErrorAndExactness.triangle6 → (∃ (q4 : Polynomial ℝ), MandelRobinsBoundingErrorAndExactness.pencil 6 (MandelRobinsBoundingErrorAndExactness.poly6 a b (2 + a - b)) 1 = (Polynomial.X ^ 2 - Polynomial.X + 1) * q4 ∧ ∀ (θ : ℝ), (Polynomial.aeval (Complex.exp (↑θ * Complex.I))) q4 = Complex.exp (2 * ↑θ * Complex.I) * ↑(4 * Real.cos θ ^ 2 + 2 * (a + 1) * Real.cos θ + (a + b - 2))) ∧ discrim 4 (2 * (a + 1)) (a + b - 2) = 4 * ((a - 1) ^ 2 + 4 * (2 - b))",
+      "statement_sha256": "e34e600045dc6c9e0948047a27b32b1addf544c0a9ca37c4a8b6b4bef11dc0d1",
+      "statement_typed": "(∀ (a b c : ℝ), MandelRobinsBoundingErrorAndExactness.poly6 a b c ∈ MandelRobinsBoundingErrorAndExactness.certCone 6 1 ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry 6 ↔ c = 2 + a - b ∧ (a, b) ∈ MandelRobinsBoundingErrorAndExactness.triangle6) ∧ ∀ (a b : ℝ), (a, b) ∈ MandelRobinsBoundingErrorAndExactness.triangle6 → (∃ (q4 : Polynomial ℝ), MandelRobinsBoundingErrorAndExactness.pencil 6 (MandelRobinsBoundingErrorAndExactness.poly6 a b (2 + a - b)) 1 = (Polynomial.X ^ 2 - Polynomial.X + 1) * q4 ∧ ∀ (θ : ℝ), (Polynomial.aeval (Complex.exp ((↑θ : ℂ) * Complex.I)) : Polynomial ℝ → ℂ) q4 = Complex.exp (2 * (↑θ : ℂ) * Complex.I) * (↑(4 * Real.cos θ ^ 2 + 2 * (a + 1) * Real.cos θ + (a + b - 2)) : ℂ)) ∧ discrim 4 (2 * (a + 1)) (a + b - 2) = 4 * ((a - 1) ^ 2 + 4 * (2 - b))"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_3_c_set",
+      "statement": "{ab : ℝ × ℝ | MandelRobinsBoundingErrorAndExactness.poly6 ab.1 ab.2 (2 + ab.1 - ab.2) ∈ MandelRobinsBoundingErrorAndExactness.exactSet 6 ∩ MandelRobinsBoundingErrorAndExactness.certCone 6 1 ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry 6} = MandelRobinsBoundingErrorAndExactness.tripod6 ∪ {(1, 2)} ∧ (1, 2) ∉ closure MandelRobinsBoundingErrorAndExactness.tripod6 ∧ MandelRobinsBoundingErrorAndExactness.poly6 1 2 1 = Polynomial.X ^ 5 + Polynomial.C 2 * Polynomial.X ^ 4 + Polynomial.X ^ 3 + Polynomial.C 2 * Polynomial.X ^ 2 + Polynomial.X ∧ (fun (p : Polynomial ℝ) => p.comp (-Polynomial.X)) '' (MandelRobinsBoundingErrorAndExactness.exactSet 6 ∩ MandelRobinsBoundingErrorAndExactness.certCone 6 1 ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry 6) = MandelRobinsBoundingErrorAndExactness.exactSet 6 ∩ MandelRobinsBoundingErrorAndExactness.certCone 6 2 ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry 6",
+      "statement_sha256": "fa37f759550e7d7fdf317f3ea8e24eb260dd2b26bde2e2e50445d6174fbc65e4",
+      "statement_typed": "{ab : ℝ × ℝ | MandelRobinsBoundingErrorAndExactness.poly6 ab.1 ab.2 (2 + ab.1 - ab.2) ∈ MandelRobinsBoundingErrorAndExactness.exactSet 6 ∩ MandelRobinsBoundingErrorAndExactness.certCone 6 1 ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry 6} = MandelRobinsBoundingErrorAndExactness.tripod6 ∪ {(1, 2)} ∧ (1, 2) ∉ closure MandelRobinsBoundingErrorAndExactness.tripod6 ∧ MandelRobinsBoundingErrorAndExactness.poly6 1 2 1 = Polynomial.X ^ 5 + (Polynomial.C : ℝ → Polynomial ℝ) 2 * Polynomial.X ^ 4 + Polynomial.X ^ 3 + (Polynomial.C : ℝ → Polynomial ℝ) 2 * Polynomial.X ^ 2 + Polynomial.X ∧ (fun (p : Polynomial ℝ) => p.comp (-Polynomial.X)) '' (MandelRobinsBoundingErrorAndExactness.exactSet 6 ∩ MandelRobinsBoundingErrorAndExactness.certCone 6 1 ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry 6) = MandelRobinsBoundingErrorAndExactness.exactSet 6 ∩ MandelRobinsBoundingErrorAndExactness.certCone 6 2 ∩ MandelRobinsBoundingErrorAndExactness.IstarBdry 6"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_4_a",
+      "statement": "∀ (q : ℕ), Nat.Prime q → Odd q → MandelRobinsBoundingErrorAndExactness.exactSet q ∩ {p : Polynomial ℝ | MandelRobinsBoundingErrorAndExactness.IsRatPoly p} = MandelRobinsBoundingErrorAndExactness.certCone q 0 ∩ {p : Polynomial ℝ | MandelRobinsBoundingErrorAndExactness.IsRatPoly p} ∧ (∀ (r : ℕ), 1 ≤ r → r ≤ q / 2 → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.certCone q 0 ∩ MandelRobinsBoundingErrorAndExactness.certCone q r, MandelRobinsBoundingErrorAndExactness.IsRatPoly p → p = 0) ∧ ∀ (F : Set (Polynomial ℝ)), MandelRobinsBoundingErrorAndExactness.IsMinRatExactFace q F ↔ F = MandelRobinsBoundingErrorAndExactness.certCone q 0",
+      "statement_sha256": "eaf37020f2b4bc5144a053702cbde9f671cbae93c320fa1824d42ba58996d439"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_eight",
+      "statement": "MandelRobinsBoundingErrorAndExactness.poly8 ∈ MandelRobinsBoundingErrorAndExactness.Tspace 8 ∧ (∀ (j : ℕ), ∃ (z : ℤ), MandelRobinsBoundingErrorAndExactness.poly8.coeff j = ↑z) ∧ MandelRobinsBoundingErrorAndExactness.poly8 ∈ MandelRobinsBoundingErrorAndExactness.exactSet 8 ∧ MandelRobinsBoundingErrorAndExactness.il 8 MandelRobinsBoundingErrorAndExactness.poly8 = 5 / 2 + 2 * √2 ∧ MandelRobinsBoundingErrorAndExactness.cn 8 MandelRobinsBoundingErrorAndExactness.poly8 = 5 / 2 + 2 * √2 ∧ (¬∃ (q : ℚ), 5 / 2 + 2 * √2 = ↑q) ∧ MandelRobinsBoundingErrorAndExactness.poly8 ∉ MandelRobinsBoundingErrorAndExactness.certCone 8 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf 8",
+      "statement_sha256": "8bdb1d39943197f46b6b20fe3d05d6a58f94b7785c7690d7894bce3f1d922609",
+      "statement_typed": "MandelRobinsBoundingErrorAndExactness.poly8 ∈ MandelRobinsBoundingErrorAndExactness.Tspace 8 ∧ (∀ (j : ℕ), ∃ (z : ℤ), (MandelRobinsBoundingErrorAndExactness.poly8.coeff : ℕ → ℝ) j = (↑z : ℝ)) ∧ MandelRobinsBoundingErrorAndExactness.poly8 ∈ MandelRobinsBoundingErrorAndExactness.exactSet 8 ∧ MandelRobinsBoundingErrorAndExactness.il 8 MandelRobinsBoundingErrorAndExactness.poly8 = 5 / 2 + 2 * √2 ∧ MandelRobinsBoundingErrorAndExactness.cn 8 MandelRobinsBoundingErrorAndExactness.poly8 = 5 / 2 + 2 * √2 ∧ (¬∃ (q : ℚ), 5 / 2 + 2 * √2 = (↑q : ℝ)) ∧ MandelRobinsBoundingErrorAndExactness.poly8 ∉ MandelRobinsBoundingErrorAndExactness.certCone 8 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf 8"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_exist",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ((∃ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, MandelRobinsBoundingErrorAndExactness.IsRatPoly p ∧ p ∉ MandelRobinsBoundingErrorAndExactness.certCone n 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf n ∧ p ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ ∃ (q : ℚ), MandelRobinsBoundingErrorAndExactness.il n p = ↑q) ↔ 4 ≤ n ∧ ¬Nat.Prime n)",
+      "statement_sha256": "1674782b2505c800d3f4dae83bb81db7281d00c9a93cdfa56ad40f562e4d6168",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ((∃ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, MandelRobinsBoundingErrorAndExactness.IsRatPoly p ∧ p ∉ MandelRobinsBoundingErrorAndExactness.certCone n 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf n ∧ p ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ ∃ (q : ℚ), MandelRobinsBoundingErrorAndExactness.il n p = (↑q : ℝ)) ↔ 4 ≤ n ∧ ¬Nat.Prime n)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_family",
+      "statement": "∀ (n : ℕ), 6 ≤ n → ¬Nat.Prime n → ∀ (d : ℕ), Odd d ∧ Nat.Prime d ∧ d ∣ n ∨ d = 4 ∧ 4 ∣ n ∧ 8 ≤ n → (MandelRobinsBoundingErrorAndExactness.takenSlots n d).card = d.totient ∧ 1 ≤ n / 2 - d.totient ∧ (∃ (u : Fin (n / 2) → ℝ), MandelRobinsBoundingErrorAndExactness.IsFamilyPoint n d u) ∧ (∀ (u : Fin (n / 2) → ℝ), MandelRobinsBoundingErrorAndExactness.IsFamilyPoint n d u → MandelRobinsBoundingErrorAndExactness.Phi n u ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧ MandelRobinsBoundingErrorAndExactness.IsRatPoly (MandelRobinsBoundingErrorAndExactness.Phi n u) ∧ MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.Phi n u) = 1 ∧ MandelRobinsBoundingErrorAndExactness.Phi n u ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ MandelRobinsBoundingErrorAndExactness.Phi n u ∉ MandelRobinsBoundingErrorAndExactness.certCone n 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf n ∧ Polynomial.cyclotomic d ℝ ^ 2 ∣ MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.Phi n u) 1 ∧ ∀ (c : ℚ), 0 < c → Polynomial.C ↑c * MandelRobinsBoundingErrorAndExactness.Phi n u ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ MandelRobinsBoundingErrorAndExactness.IsRatPoly (Polynomial.C ↑c * MandelRobinsBoundingErrorAndExactness.Phi n u) ∧ (∃ (q : ℚ), MandelRobinsBoundingErrorAndExactness.il n (Polynomial.C ↑c * MandelRobinsBoundingErrorAndExactness.Phi n u) = ↑q) ∧ Polynomial.C ↑c * MandelRobinsBoundingErrorAndExactness.Phi n u ∉ MandelRobinsBoundingErrorAndExactness.certCone n 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf n) ∧ Set.InjOn (MandelRobinsBoundingErrorAndExactness.Phi n) {u : Fin (n / 2) → ℝ | MandelRobinsBoundingErrorAndExactness.IsFamilyPoint n d u}",
+      "statement_sha256": "00c2935e086e44690f1e77ab5e01db6f1a17fd75bcafd2f7e0f622d8735f9e31",
+      "statement_typed": "∀ (n : ℕ), 6 ≤ n → ¬Nat.Prime n → ∀ (d : ℕ), Odd d ∧ Nat.Prime d ∧ d ∣ n ∨ d = 4 ∧ 4 ∣ n ∧ 8 ≤ n → (MandelRobinsBoundingErrorAndExactness.takenSlots n d).card = d.totient ∧ 1 ≤ n / 2 - d.totient ∧ (∃ (u : Fin (n / 2) → ℝ), MandelRobinsBoundingErrorAndExactness.IsFamilyPoint n d u) ∧ (∀ (u : Fin (n / 2) → ℝ), MandelRobinsBoundingErrorAndExactness.IsFamilyPoint n d u → MandelRobinsBoundingErrorAndExactness.Phi n u ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧ MandelRobinsBoundingErrorAndExactness.IsRatPoly (MandelRobinsBoundingErrorAndExactness.Phi n u) ∧ MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.Phi n u) = 1 ∧ MandelRobinsBoundingErrorAndExactness.Phi n u ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ MandelRobinsBoundingErrorAndExactness.Phi n u ∉ MandelRobinsBoundingErrorAndExactness.certCone n 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf n ∧ Polynomial.cyclotomic d ℝ ^ 2 ∣ MandelRobinsBoundingErrorAndExactness.pencil n (MandelRobinsBoundingErrorAndExactness.Phi n u) 1 ∧ ∀ (c : ℚ), 0 < c → (Polynomial.C : ℝ → Polynomial ℝ) (↑c : ℝ) * MandelRobinsBoundingErrorAndExactness.Phi n u ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ MandelRobinsBoundingErrorAndExactness.IsRatPoly ((Polynomial.C : ℝ → Polynomial ℝ) (↑c : ℝ) * MandelRobinsBoundingErrorAndExactness.Phi n u) ∧ (∃ (q : ℚ), MandelRobinsBoundingErrorAndExactness.il n ((Polynomial.C : ℝ → Polynomial ℝ) (↑c : ℝ) * MandelRobinsBoundingErrorAndExactness.Phi n u) = (↑q : ℝ)) ∧ (Polynomial.C : ℝ → Polynomial ℝ) (↑c : ℝ) * MandelRobinsBoundingErrorAndExactness.Phi n u ∉ MandelRobinsBoundingErrorAndExactness.certCone n 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf n) ∧ Set.InjOn (MandelRobinsBoundingErrorAndExactness.Phi n) {u : Fin (n / 2) → ℝ | MandelRobinsBoundingErrorAndExactness.IsFamilyPoint n d u}"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_four",
+      "statement": "∀ (c : ℚ), 0 < c → Polynomial.C ↑c * Polynomial.X ^ 2 ∈ MandelRobinsBoundingErrorAndExactness.Tspace 4 ∧ MandelRobinsBoundingErrorAndExactness.IsRatPoly (Polynomial.C ↑c * Polynomial.X ^ 2) ∧ Polynomial.C ↑c * Polynomial.X ^ 2 ∈ MandelRobinsBoundingErrorAndExactness.exactSet 4 ∧ (∃ (q : ℚ), MandelRobinsBoundingErrorAndExactness.il 4 (Polynomial.C ↑c * Polynomial.X ^ 2) = ↑q) ∧ Polynomial.C ↑c * Polynomial.X ^ 2 ∉ MandelRobinsBoundingErrorAndExactness.certCone 4 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf 4",
+      "statement_sha256": "275b97547fac9d1d41ecbba9dbfb815140aaa82d51a73dd8dcd50b00d68fbd32",
+      "statement_typed": "∀ (c : ℚ), 0 < c → (Polynomial.C : ℝ → Polynomial ℝ) (↑c : ℝ) * Polynomial.X ^ 2 ∈ MandelRobinsBoundingErrorAndExactness.Tspace 4 ∧ MandelRobinsBoundingErrorAndExactness.IsRatPoly ((Polynomial.C : ℝ → Polynomial ℝ) (↑c : ℝ) * Polynomial.X ^ 2) ∧ (Polynomial.C : ℝ → Polynomial ℝ) (↑c : ℝ) * Polynomial.X ^ 2 ∈ MandelRobinsBoundingErrorAndExactness.exactSet 4 ∧ (∃ (q : ℚ), MandelRobinsBoundingErrorAndExactness.il 4 ((Polynomial.C : ℝ → Polynomial ℝ) (↑c : ℝ) * Polynomial.X ^ 2) = (↑q : ℝ)) ∧ (Polynomial.C : ℝ → Polynomial ℝ) (↑c : ℝ) * Polynomial.X ^ 2 ∉ MandelRobinsBoundingErrorAndExactness.certCone 4 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf 4"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_order",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ (d : ℕ), d ∣ n → 3 ≤ d → ((∃ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, MandelRobinsBoundingErrorAndExactness.IsRatPoly p ∧ p ∈ MandelRobinsBoundingErrorAndExactness.exactSet n ∧ MandelRobinsBoundingErrorAndExactness.il n p = 1 ∧ ∃ (ζ : ℂ), IsPrimitiveRoot ζ d ∧ Polynomial.rootMultiplicity ζ (Polynomial.map (algebraMap ℝ ℂ) (MandelRobinsBoundingErrorAndExactness.pencil n p 1)) = 2) ↔ Even n ∨ Odd n ∧ d < n)",
+      "statement_sha256": "4b73addd05f2478baf5877ce0c11706efabb7605f78d64aa82083580e94b030e"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_single_ray",
+      "statement": "∀ (a : ℕ), 2 ≤ a → 2 ^ a / 2 - (2 ^ a).totient = 0 ∧ (2 ^ a).totient = 2 ^ a / 2 ∧ ∃ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace (2 ^ a), MandelRobinsBoundingErrorAndExactness.IsRatPoly p ∧ p ∈ MandelRobinsBoundingErrorAndExactness.exactSet (2 ^ a) ∧ MandelRobinsBoundingErrorAndExactness.il (2 ^ a) p = 1 ∧ p ∉ MandelRobinsBoundingErrorAndExactness.certCone (2 ^ a) 0 ∪ MandelRobinsBoundingErrorAndExactness.certConeHalf (2 ^ a) ∧ Polynomial.cyclotomic (2 ^ a) ℝ ^ 2 ∣ MandelRobinsBoundingErrorAndExactness.pencil (2 ^ a) p 1 ∧ ∀ p' ∈ MandelRobinsBoundingErrorAndExactness.Tspace (2 ^ a), MandelRobinsBoundingErrorAndExactness.IsRatPoly p' → p' ∈ MandelRobinsBoundingErrorAndExactness.exactSet (2 ^ a) → MandelRobinsBoundingErrorAndExactness.il (2 ^ a) p' = 1 → Polynomial.cyclotomic (2 ^ a) ℝ ^ 2 ∣ MandelRobinsBoundingErrorAndExactness.pencil (2 ^ a) p' 1 → p' = p",
+      "statement_sha256": "de891da669e6040b63c19463136229a4ae393c9adb6e619c24984ffa2c026152"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_4_c",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ((∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactPunct n, ∃ c' ∈ connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactPunct n) c, MandelRobinsBoundingErrorAndExactness.IsRatPoly (MandelRobinsBoundingErrorAndExactness.ofCoeffs n c')) ↔ n ∉ {5, 7}) ∧ (n ∉ {5, 7} → ∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactPunct n, ∃ c' ∈ connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactPunct n) c, MandelRobinsBoundingErrorAndExactness.IsRatPoly (MandelRobinsBoundingErrorAndExactness.ofCoeffs n c') ∧ ∃ (q : ℚ), MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.ofCoeffs n c') = ↑q)",
+      "statement_sha256": "8754fad60d3b9690cd4bf66860adf40eb0aea696d36c3954876cbd9858426f67",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ((∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactPunct n, ∃ c' ∈ connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactPunct n) c, MandelRobinsBoundingErrorAndExactness.IsRatPoly (MandelRobinsBoundingErrorAndExactness.ofCoeffs n c')) ↔ n ∉ {5, 7}) ∧ (n ∉ {5, 7} → ∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactPunct n, ∃ c' ∈ connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactPunct n) c, MandelRobinsBoundingErrorAndExactness.IsRatPoly (MandelRobinsBoundingErrorAndExactness.ofCoeffs n c') ∧ ∃ (q : ℚ), MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.ofCoeffs n c') = (↑q : ℝ))"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_II_4_c_five_seven",
+      "statement": "∀ (n : ℕ), n = 5 ∨ n = 7 → (∃ c ∈ MandelRobinsBoundingErrorAndExactness.exactPunct n, connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactPunct n) c = MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' ((MandelRobinsBoundingErrorAndExactness.certCone n 1 ∩ MandelRobinsBoundingErrorAndExactness.hyperplaneH n 1) \\ {0})) ∧ (∀ c ∈ MandelRobinsBoundingErrorAndExactness.exactPunct n, Disjoint (connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactPunct n) c) (MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' MandelRobinsBoundingErrorAndExactness.certCone n 0) ↔ connectedComponentIn (MandelRobinsBoundingErrorAndExactness.exactPunct n) c = MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' ((MandelRobinsBoundingErrorAndExactness.certCone n 1 ∩ MandelRobinsBoundingErrorAndExactness.hyperplaneH n 1) \\ {0})) ∧ ∀ c ∈ MandelRobinsBoundingErrorAndExactness.ofCoeffs n ⁻¹' ((MandelRobinsBoundingErrorAndExactness.certCone n 1 ∩ MandelRobinsBoundingErrorAndExactness.hyperplaneH n 1) \\ {0}), ¬MandelRobinsBoundingErrorAndExactness.IsRatPoly (MandelRobinsBoundingErrorAndExactness.ofCoeffs n c)",
+      "statement_sha256": "ed592d008d9769752617dad8eab2d0fef94f916ddd7d6fe5cb7c3904840de777"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_I_1_asymptotic",
+      "statement": "(fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.BE n - (4 / (3 * Real.pi ^ 2) * ↑n ^ 2 - 7 / 9)) =O[Filter.atTop] fun (n : ℕ) => (↑n ^ 2)⁻¹",
+      "statement_sha256": "12b4202b7b0494bfa00c2a4a56e3cfb07de04675e27335deb969b75ca6d82eb2",
+      "statement_typed": "(fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.BE n - (4 / (3 * Real.pi ^ 2) * (↑n : ℝ) ^ 2 - 7 / 9)) =O[Filter.atTop] fun (n : ℕ) => ((↑n : ℝ) ^ 2)⁻¹"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_I_1_attained",
+      "statement": "∀ (n : ℕ), 3 ≤ n → MandelRobinsBoundingErrorAndExactness.sinePoly n ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧ MandelRobinsBoundingErrorAndExactness.sinePoly n ≠ 0 ∧ MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.sinePoly n) = MandelRobinsBoundingErrorAndExactness.BE n ∧ IsGreatest (MandelRobinsBoundingErrorAndExactness.beSet n) (MandelRobinsBoundingErrorAndExactness.BE n) ∧ MandelRobinsBoundingErrorAndExactness.cn n (MandelRobinsBoundingErrorAndExactness.sinePoly n) = 1 / 2 * Real.tan (Real.pi / (2 * ↑n)) ∧ MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.sinePoly n) = Real.sin (Real.pi / ↑n) / (2 * (Real.cos (Real.pi / ↑n) - Real.cos (2 * Real.pi / ↑n)))",
+      "statement_sha256": "1c5b8cee0c98bd85ce3dd3ebed327c5d6f2d4220f0ab8004e3235bc29fefb324",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → MandelRobinsBoundingErrorAndExactness.sinePoly n ∈ MandelRobinsBoundingErrorAndExactness.Tspace n ∧ MandelRobinsBoundingErrorAndExactness.sinePoly n ≠ 0 ∧ MandelRobinsBoundingErrorAndExactness.be n (MandelRobinsBoundingErrorAndExactness.sinePoly n) = MandelRobinsBoundingErrorAndExactness.BE n ∧ IsGreatest (MandelRobinsBoundingErrorAndExactness.beSet n) (MandelRobinsBoundingErrorAndExactness.BE n) ∧ MandelRobinsBoundingErrorAndExactness.cn n (MandelRobinsBoundingErrorAndExactness.sinePoly n) = 1 / 2 * Real.tan (Real.pi / (2 * (↑n : ℝ))) ∧ MandelRobinsBoundingErrorAndExactness.il n (MandelRobinsBoundingErrorAndExactness.sinePoly n) = Real.sin (Real.pi / (↑n : ℝ)) / (2 * (Real.cos (Real.pi / (↑n : ℝ)) - Real.cos (2 * Real.pi / (↑n : ℝ))))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_I_1_growth",
+      "statement": "((fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.BE n) =Θ[Filter.atTop] fun (n : ℕ) => ↑n ^ 2) ∧ ¬(fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.BE n) =O[Filter.atTop] fun (n : ℕ) => ↑n",
+      "statement_sha256": "283a25f0f67f0e928a1149c7fad719c9deabf65ec88ead5926331fc29e723e96",
+      "statement_typed": "((fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.BE n) =Θ[Filter.atTop] fun (n : ℕ) => (↑n : ℝ) ^ 2) ∧ ¬(fun (n : ℕ) => MandelRobinsBoundingErrorAndExactness.BE n) =O[Filter.atTop] fun (n : ℕ) => (↑n : ℝ)"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_I_1_maximizers",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 → (MandelRobinsBoundingErrorAndExactness.be n p = MandelRobinsBoundingErrorAndExactness.BE n ↔ ∃ (c : ℝ), 0 < c ∧ (p = Polynomial.C c * MandelRobinsBoundingErrorAndExactness.sinePoly n ∨ Even n ∧ p = Polynomial.C c * (MandelRobinsBoundingErrorAndExactness.sinePoly n).comp (-Polynomial.X)))",
+      "statement_sha256": "a2c8a9e96a789cab2ad327f32ae8432cc3ac56f7b3de74ba28e080e39901e263",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 → (MandelRobinsBoundingErrorAndExactness.be n p = MandelRobinsBoundingErrorAndExactness.BE n ↔ ∃ (c : ℝ), 0 < c ∧ (p = (Polynomial.C : ℝ → Polynomial ℝ) c * MandelRobinsBoundingErrorAndExactness.sinePoly n ∨ Even n ∧ p = (Polynomial.C : ℝ → Polynomial ℝ) c * (MandelRobinsBoundingErrorAndExactness.sinePoly n).comp (-Polynomial.X)))"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_I_1_two",
+      "statement": "IsLUB (MandelRobinsBoundingErrorAndExactness.beSet 2) 0 ∧ MandelRobinsBoundingErrorAndExactness.BE 2 = 0",
+      "statement_sha256": "fcbbdd106767af6f4408c0b0194d25519e1b72012ae4551267f1ce49e96ab869"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_I_1_value",
+      "statement": "∀ (n : ℕ), 3 ≤ n → MandelRobinsBoundingErrorAndExactness.BE n = (1 + Real.cos (2 * Real.pi / ↑n)) / (Real.cos (Real.pi / ↑n) - Real.cos (2 * Real.pi / ↑n)) ∧ MandelRobinsBoundingErrorAndExactness.BE n = Real.cos (Real.pi / ↑n) ^ 2 / (Real.sin (3 * Real.pi / (2 * ↑n)) * Real.sin (Real.pi / (2 * ↑n))) ∧ IsGreatest (MandelRobinsBoundingErrorAndExactness.beSet n) (MandelRobinsBoundingErrorAndExactness.BE n)",
+      "statement_sha256": "425dd13c76b7e713b768fd8ed83af4ef0c6659a5a39f03438ce5c3f6a8ded90a",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → MandelRobinsBoundingErrorAndExactness.BE n = (1 + Real.cos (2 * Real.pi / (↑n : ℝ))) / (Real.cos (Real.pi / (↑n : ℝ)) - Real.cos (2 * Real.pi / (↑n : ℝ))) ∧ MandelRobinsBoundingErrorAndExactness.BE n = Real.cos (Real.pi / (↑n : ℝ)) ^ 2 / (Real.sin (3 * Real.pi / (2 * (↑n : ℝ))) * Real.sin (Real.pi / (2 * (↑n : ℝ)))) ∧ IsGreatest (MandelRobinsBoundingErrorAndExactness.beSet n) (MandelRobinsBoundingErrorAndExactness.BE n)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_I_2_sharp",
+      "statement": "∀ (n : ℕ), 2 ≤ n → (∃ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p) = ↑(n / 2 + 1) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p ∩ Set.Ioi 0) = ↑(n / 2)) ∧ ∃ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 ∧ (∀ (j : ℕ), ∃ (z : ℤ), p.coeff j = ↑z) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p) = ↑(n / 2 + 1) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p ∩ Set.Ioi 0) = ↑(n / 2)",
+      "statement_sha256": "2633ced69e3802791e79416e386fd20d5be764a6f7b2f625d7462f8e3e7acc78",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → (∃ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p) = (↑(n / 2 + 1) : ℕ∞) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p ∩ Set.Ioi 0) = (↑(n / 2) : ℕ∞)) ∧ ∃ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 ∧ (∀ (j : ℕ), ∃ (z : ℤ), (p.coeff : ℕ → ℝ) j = (↑z : ℝ)) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p) = (↑(n / 2 + 1) : ℕ∞) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p ∩ Set.Ioi 0) = (↑(n / 2) : ℕ∞)"
+    },
+    {
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_I_2_small",
+      "statement": "∀ (n : ℕ), n = 2 ∨ n = 3 → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 → MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p) = 2 ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p ∩ Set.Ioi 0) = 1",
+      "statement_sha256": "246addc4623b57e271daef792a52f0eb057d7a41055cf7d80c2a4bf63ea7199d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "MandelRobinsBoundingErrorAndExactness.thm_I_2_upper",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 → MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p) ≤ ↑(n / 2 + 1) ∧ (∀ α ∈ MandelRobinsBoundingErrorAndExactness.circleSet n p, IsClosed (connectedComponentIn (MandelRobinsBoundingErrorAndExactness.circleSet n p) α)) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p ∩ Set.Ioi 0) ≤ ↑(n / 2)",
+      "statement_sha256": "66889062a5997d2f8bcf92d4b601cacc07f8917b7a224324861133f641f141d6",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → ∀ p ∈ MandelRobinsBoundingErrorAndExactness.Tspace n, p ≠ 0 → MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p) ≤ (↑(n / 2 + 1) : ℕ∞) ∧ (∀ α ∈ MandelRobinsBoundingErrorAndExactness.circleSet n p, IsClosed (connectedComponentIn (MandelRobinsBoundingErrorAndExactness.circleSet n p) α)) ∧ MandelRobinsBoundingErrorAndExactness.numComponents (MandelRobinsBoundingErrorAndExactness.circleSet n p ∩ Set.Ioi 0) ≤ (↑(n / 2) : ℕ∞)"
+    }
+  ]
+}

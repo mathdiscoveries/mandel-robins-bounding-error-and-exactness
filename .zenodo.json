@@ -1,0 +1,30 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Mandel-Robins bounding error, exactness, and topology of real-rooted and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10)",
+  "description": "Resolves Problems 1, 2, 8, and 10 and partially resolves Problem 4 of Mandel and Robins (arXiv:1908.03208v3) on real trim palindromic polynomials T(n) (n >= 2): exact maximum bounding error BE(n) = (1 + cos(2π/n))/(cos(π/n) - cos(2π/n)) for n >= 3 with unique positive-scale attainment by S_n(x) (and S_n(-x) for even n), component bounds for circle-rooted polynomials, cubical homeomorphism and homotopy classification of exact cones E(n) \\ {0} ≃ Ind(P_{N(n)}), prime rigidity versus composite rational existence, and non-exactness plus lower bounds refuting O(1/n) decay for trimmed gcd polynomials. All 61 specification theorems (656 declarations) are proved in pure-kernel Lean 4 (zero sorry, zero native_decide, standard axioms only). AI systems generated and checked the work. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/mandel-robins-bounding-error-and-exactness",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "polynomials",
+    "discrete geometry",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/mandel-robins-bounding-error-and-exactness",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
+}

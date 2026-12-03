@@ -1,0 +1,1413 @@
+{
+  "schema_version": 2,
+  "target": "MandelRobinsBoundingErrorAndExactness",
+  "pinned_commit": "afbf028",
+  "spec_commit": "3c2bead",
+  "sources_sha256": "f32912776ff512a188a752a2a3b8f32b1662df9408eb8d2d95de1be7b9bd1957",
+  "packet_sha256": "03e30a55bfc2947ecc2ae01a5b33f8fc012aae5d7d5e02478d4cb08275ec19b9",
+  "first_reading_sha256": "9e22da2911db8a9f35d19febd4caf418fac1fd3a231565458d6d10b04a61f2cb",
+  "auditors": [
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "9e22da2911db8a9f35d19febd4caf418fac1fd3a231565458d6d10b04a61f2cb"
+    }
+  ],
+  "scope": {
+    "ceiling": "theorem.md \"Scope (what is not claimed)\" bounds the claims: nothing for CT(n); Problem 3 not treated; composite-n minimal faces beyond single order classes d open; Problems 5, 6, 7, 9 not treated; III.1(c) conditional; no explicit p_0 in III.2(iii) and III.4; r* = 3 only for large p; c_6 empirical; be(tgcd) along other sequences not claimed; M-R results used as given. Within that, the ceiling is every numbered Theorem (I.1, I.2, II.1 to II.4, III.1 to III.4), Corollaries I.1 to I.3 and II.4.1, the negative answer to Problem 8, and the facts asserted in the Definitions section. No Spec theorem exceeds the Scope section.",
+    "not_covered": "The identity of the I.2 witness p^(n,ε) (defined only in proof.md; existence is covered); commentary that is not a mathematical claim (the \"not attained\" reading of M-R 8.3 to 8.4, the Example 7.1 printing slip, Example 7.2 at q = 3, the [to check] credit in II.4(a), method sentences, Remark III.1.1); the Scope section's negative statements and the M-R results used as given."
+  },
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": false,
+      "informal_statement": "the trim palindromic polynomials of darga $n$ together with $0$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.def_Tspace_trim_palindromic",
+      "lean_statement_sha256": "b0a4a02b0a7aa9a2f603bf30d454bd6b2a123e9f2bee955f25ea76d952419d81",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.def_Tspace_trim_palindromic_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "n - j is ℕ-subtraction with j ≤ n (no truncation). The p = 0 branch keeps darga 0 (junk natDegree) out of the claim. Proved in Core.BasicDefs (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C02",
+      "is_main": false,
+      "informal_statement": "$T(n) \\cong \\mathbb{R}^m$. Its $\\sigma$-basis is $\\sigma_{n,j}(x) := x^j + x^{n-j}$ ($1 \\le j \\le m$; $\\sigma_{n,m}(x) = 2x^m$ when $n = 2m$), and $p = \\sum_{j=1}^m \\tilde p_j \\sigma_{n,j}$ uniquely.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.def_Tspace_sigma_basis",
+      "lean_statement_sha256": "a9273e09a16d21ed9210d22ddf22924a6bec65fade3dbfc782cd04aa2b047597",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.def_Tspace_sigma_basis_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "ofCoeffs is linear by definition, so the bijection is the linear isomorphism T(n) ≅ ℝ^m; σ_{n,j} for 1 ≤ j ≤ m only (n - j with j ≤ m). Proved in Core.BasicDefs (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C03",
+      "is_main": false,
+      "informal_statement": "$V_n := \\{\\theta_n^r : 0 \\le r \\le m\\} = U_n \\cap \\{\\operatorname{Im} z \\ge 0\\}$, and the cosine nodes $v_r := \\cos(2\\pi r/n)$ ($0 \\le r \\le m$), so that $1 = v_0 > v_1 > \\dots > v_m \\ge -1$, with $v_m = -1$ iff $n$ is even.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.def_roots_nodes",
+      "lean_statement_sha256": "c1890882924ae93406be67b562bd0ba44d6d2a2ca69ef48ae765e5eeedad86f6",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.def_roots_nodes_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The last conjunct renders Def. 12 \"B_m ⊂ [-1,1]^m\" (text of Def. 12, same Definitions section); the quoted Def. 4 passage is otherwise rendered one to one. m = n/2 is ℕ floor division, as Def. says m := ⌊n/2⌋. Proved in Core.BasicDefs (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C04",
+      "is_main": false,
+      "informal_statement": "(for $\\alpha \\ne 0$, $p_\\alpha$ has degree $n$)",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.def_pencil_degree",
+      "lean_statement_sha256": "c0479bcc5611e27c313574217cdfb8e9172f81ca995b46a811e05608017c416a",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.def_pencil_degree_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "natDegree is genuine because the pencil is nonzero for α ≠ 0. Proved in Core.BasicDefs (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C05",
+      "is_main": false,
+      "informal_statement": "$I_r(p) := -\\tfrac12 p(\\theta_n^r)$ (a real number, since $p$ is palindromic), and $$\\operatorname{il}(p) := \\max_{0 \\le r \\le m} I_r(p) = \\tfrac12 \\max_{\\omega \\in U_n}\\bigl(-p(\\omega)\\bigr).$$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.def_il_unity",
+      "lean_statement_sha256": "96b9ccc9f4c76ce7c67d9791b58aa6cf61a2453549072fa6f8109eb5cbf2d8dd",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.def_il_unity_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Realness is asserted for every r (all of U_n), which covers the quoted 0 ≤ r ≤ m. IsGreatest gives a genuine maximum. Proved in Core.BasicDefs (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C06",
+      "is_main": false,
+      "informal_statement": "For $p \\ne 0$ this equals the M-R definition $\\inf\\{\\alpha > 0 : p_\\alpha \\text{ strictly angle-interlaces } U_n\\}$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.def_il_interlace_formula",
+      "lean_statement_sha256": "e8e7dda83e326b5df50129942f6690303316cd1683a09dd3e000653e6c82f6b1",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.def_il_interlace_formula_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C07",
+      "is_main": false,
+      "informal_statement": "$\\operatorname{cn}(0) = 0 = \\operatorname{il}(0)$, and $0 < \\operatorname{cn}(p) \\le \\operatorname{il}(p)$ for $p \\ne 0$). For $p \\in T(n) \\setminus \\{0\\}$, $$\\operatorname{be}(p) := \\frac{\\operatorname{il}(p)}{\\operatorname{cn}(p)} - 1 \\ \\ge 0, \\qquad \\mathrm{BE}(n) := \\sup\\{\\operatorname{be}(p) : p \\in T(n) \\setminus \\{0\\}\\}$$ (M-R Section 7, pp. 39–40). $p$ is *exact* if $\\operatorname{cn}(p) = \\operatorname{il}(p)$; $E(n) := \\{p \\in T(n) : \\operatorname{cn}(p) = \\operatorname{il}(p)\\}$ (a cone containing $0$)",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.def_cn_il_be",
+      "lean_statement_sha256": "491efdbc85af5b8e33f512310884fa4a8af191360db41c043c485d3a46eeff22",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.def_cn_il_be_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "cn is sInf of {β > 0 : ∀ α ≥ β, p_α circle-rooted}; at p = 0 the set is (0, ∞) and sInf = 0 is the true infimum; 0 < cn p for p ≠ 0 excludes the empty-set junk 0. \"Cone\" is rendered as closure under positive scalars plus 0 ∈ E(n). Proved in Core.CircleAndCube (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C08",
+      "is_main": false,
+      "informal_statement": "$\\operatorname{Ind}(P_0) = \\emptyset = S^{-1}$); $\\operatorname{Ind}(P_t) \\simeq \\mathrm{pt}$ if $t \\equiv 1 \\pmod 3$ and $\\simeq S^{\\lfloor (t+1)/3 \\rfloor - 1}$ if $t \\equiv 0, 2 \\pmod 3$, $t \\ge 2$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type",
+      "lean_statement_sha256": "865205e176a57aa407827bd2f4fa740f86567c7d16dcba33a0fc2c1eafc763a5",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "(t + 1)/3 is ℕ floor = ⌊(t+1)/3⌋ and ≥ 1 for t ≥ 2, so the ℕ subtraction does not truncate. ≃ Unit is \"≃ pt\" (contractible, nonempty). Proved in PartII.IndPath (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C09",
+      "is_main": false,
+      "informal_statement": "$$\\operatorname{tgcd}_n^{(k)}(x) := \\operatorname{trim}\\bigl(\\gcd_n^{(k)}(x)\\bigr) = \\sum_{j=1}^{n-1} \\gcd(n,j)^k x^j \\in T(n) \\cap \\mathbb{Z}[x],$$ $\\operatorname{tgcd}_n := \\operatorname{tgcd}_n^{(1)}$. Jordan's totient is $J_k(n) := n^k \\prod_{\\text{prime } q \\mid n}(1 - q^{-k})$ ($J_1 = \\varphi$)",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.def_tgcd",
+      "lean_statement_sha256": "a6caad324a4f978bcf229bd47f07bf8b7b53cf6d4f08bd075da6b9c94f57a6e9",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.def_tgcd_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "J_1 = φ is asserted for every m, including m = 0 (both sides 0); true and not weaker. Proved in PartIII.Cotangent (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "P_\\alpha(\\theta) := e^{-in\\theta/2}\\,p_\\alpha(e^{i\\theta}),$$ and for $r \\in \\{0, \\dots, n-1\\}$ $$\\delta_r := \\frac12 \\sup_{u \\in (-\\pi/2, \\pi/2)} \\frac{(-1)^r P_{\\operatorname{il}_n^{(k)}}\\bigl((2\\pi r + 2u)/n\\bigr)}{\\cos u} \\in [0, +\\infty].$$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.def_pencilTrig_delta",
+      "lean_statement_sha256": "947e62f9778b18f93e6d7e163c3498514d96a56cc934b7741860c9eda7b238dc",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.def_pencilTrig_delta_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The realness conjunct justifies the Spec taking .re in pencilTrig; δ_r ≤ +∞ is automatic in EReal, so [0, +∞] is exactly 0 ≤ δ_r. cos u > 0 on the open interval, so the division is genuine. Proved in PartIII.Cotangent (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": true,
+      "informal_statement": "For every integer $n \\ge 3$, $$\\mathrm{BE}(n) = \\frac{1 + \\cos(2\\pi/n)}{\\cos(\\pi/n) - \\cos(2\\pi/n)} = \\frac{\\cos^2(\\pi/n)}{\\sin\\!\\left(\\frac{3\\pi}{2n}\\right)\\sin\\!\\left(\\frac{\\pi}{2n}\\right)}",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_I_1_value",
+      "lean_statement_sha256": "425dd13c76b7e713b768fd8ed83af4ef0c6659a5a39f03438ce5c3f6a8ded90a",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_I_1_value_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The IsGreatest conjunct (attainment, stated in the next sentence of Theorem I.1) makes BE n = sSup a genuine supremum. Both denominators are positive for n ≥ 3. Proved in PartI.BE (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": true,
+      "informal_statement": "For every $n \\ge 3$ the supremum $\\mathrm{BE}(n)$ is attained by $$S_n(x) := \\sum_{j=1}^{n-1} \\sin\\!\\left(\\frac{j\\pi}{n}\\right) x^j \\in T(n) \\setminus \\{0\\},$$ with $\\operatorname{cn}(S_n) = \\frac12\\tan\\!\\left(\\frac{\\pi}{2n}\\right)$ and $\\operatorname{il}(S_n) = \\frac{\\sin(\\pi/n)}{2(\\cos(\\pi/n) - \\cos(2\\pi/n))}$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_I_1_attained",
+      "lean_statement_sha256": "1c5b8cee0c98bd85ce3dd3ebed327c5d6f2d4220f0ab8004e3235bc29fefb324",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_I_1_attained_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proved in PartI.BE (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": true,
+      "informal_statement": "Up to multiplication by a positive scalar, the maximizers of $\\operatorname{be}$ on $T(n) \\setminus \\{0\\}$ are exactly: - $S_n(x)$ alone, for every odd $n \\ge 3$; - $S_n(x)$ and $S_n(-x)$, for every even $n \\ge 4$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_I_1_maximizers",
+      "lean_statement_sha256": "a2c8a9e96a789cab2ad327f32ae8432cc3ac56f7b3de74ba28e080e39901e263",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_I_1_maximizers_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The single iff covers both bullets: for odd n only positive multiples of S_n; for even n (hence n ≥ 4) positive multiples of S_n(x) and of S_n(-x). Proved in PartI.BE (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": true,
+      "informal_statement": "\\frac{4}{3\\pi^2}\\,n^2 - \\frac{7}{9} + O\\!\\left(\\frac{1}{n^2}\\right) \\quad (n \\to \\infty),$$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_I_1_asymptotic",
+      "lean_statement_sha256": "12b4202b7b0494bfa00c2a4a56e3cfb07de04675e27335deb969b75ca6d82eb2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The quoted fragment is the right-hand side of the display that starts \"BE(n) =\". Values of BE at n < 3 do not matter along atTop. Proved in PartI.BE (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": true,
+      "informal_statement": "and $\\mathrm{BE}(2) = 0$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_I_1_two",
+      "lean_statement_sha256": "fcbbdd106767af6f4408c0b0194d25519e1b72012ae4551267f1ce49e96ab869",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "IsLUB rules out the sSup junk value. Proved in PartI.BE (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": true,
+      "informal_statement": "So $\\mathrm{BE}(n)$ grows quadratically in $n$; the authors' expectation printed on p. 40 (and p. 56) that the growth is close to linear does not hold.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_I_1_growth",
+      "lean_statement_sha256": "283a25f0f67f0e928a1149c7fad719c9deabf65ec88ead5926331fc29e723e96",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "\"Close to linear does not hold\" is rendered as BE ≠ O(n); with IsTheta n² this also excludes any growth o(n²). Proved in PartI.BE (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "informal_statement": "at $n = 4$, $p(x) = \\sqrt2(x^3 + x) + 2x^2 = 2S_4(x)$ has $\\gcd(p(x), x^4 + 1) = x^2 + \\sqrt2 x + 1$, $\\operatorname{cn}(p) = \\sqrt2 - 1$, $\\operatorname{il}(p) = 1$ and $\\operatorname{be}(p) = \\sqrt2 = \\mathrm{BE}(4)$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.cor_I_1_four",
+      "lean_statement_sha256": "2e763bfbd3c52c4a2c944cf5549aa23f7e5896d4a89e9e804ca66c934c88fd06",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "informal_statement": "at $n = 5$, $p(x) = \\frac{\\sqrt5 - 1}{2}(x^4 + x) + (x^3 + x^2)$, a positive multiple of $S_5(x)$, has $\\gcd(p(x), x^5 + 1) = (x+1)\\bigl(x^2 + \\frac{\\sqrt5-1}{2}x + 1\\bigr)$, $\\operatorname{cn}(p) = \\frac{3\\sqrt5 - 5}{10}$, $\\operatorname{il}(p) = \\frac{\\sqrt5-1}{2}$ and $\\operatorname{be}(p) = \\frac{3+\\sqrt5}{2} = \\mathrm{BE}(5)$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.cor_I_1_five",
+      "lean_statement_sha256": "ecea5869b64e6eca368b43471b6da5c02e8d119cc9b62e9edae106f23046ba66",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Arithmetic check: il/cn - 1 = (3+√5)/2 for the printed values. Proved in PartI.BE (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "informal_statement": "Let $T_{\\mathrm{cop}}(n) := \\{p \\in T(n) \\setminus \\{0\\} : \\gcd\\bigl(p(x), (x^n + 1)/(x+1)^{n \\bmod 2}\\bigr) = 1\\}$. For every integer $n \\ge 4$: $\\operatorname{be}(p) < \\mathrm{BE}(n)$ for every $p \\in T_{\\mathrm{cop}}(n)$, and $\\sup_{p \\in T_{\\mathrm{cop}}(n)} \\operatorname{be}(p) = \\mathrm{BE}(n)$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.cor_I_2",
+      "lean_statement_sha256": "62f881bc00a9fd4f0dd6afcf4f2c34e6013c7e69442e932a3b3be2991c95bc28",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.cor_I_2_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The polynomial division is exact ((X+1) ∣ X^n+1 for odd n; divisor 1 for even n); gcd = 1 with the normalized gcd is coprimality. Proved in PartI.BE (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C20",
+      "is_main": false,
+      "informal_statement": "$\\mathrm{BE}(n) < \\mathrm{BE}(n+1)$ for every integer $n \\ge 2$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.cor_I_3",
+      "lean_statement_sha256": "e3572671cd004c7332a3143ac89c7d28c03fd1cc5e6ddaa9a869f81f4c3393c9",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.cor_I_3_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proved in PartI.BE (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C21",
+      "is_main": true,
+      "informal_statement": "For every $p \\in T(n) \\setminus \\{0\\}$, the set $I(p)$ is a union of at most $m + 1$ pairwise disjoint closed intervals (its connected components), and $I^+(p)$ has at most $m$ connected components.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_I_2_upper",
+      "lean_statement_sha256": "66889062a5997d2f8bcf92d4b601cacc07f8917b7a224324861133f641f141d6",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_I_2_upper_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Components of a subset of ℝ are intervals; closed in ℝ makes them closed intervals (possibly unbounded, as [il, ∞) must be); disjointness is automatic for components. Proved in PartI.Intervals (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C22",
+      "is_main": true,
+      "informal_statement": "For every $n \\ge 2$ there is $p \\in T(n) \\setminus \\{0\\}$ for which $I(p)$ has exactly $m + 1$ and $I^+(p)$ exactly $m$ connected components: the explicit polynomial $p^{(n,\\varepsilon)}$ of `proof.md` Part I, Section 4, Part 2 (for $n \\in \\{2, 3\\}$ every $p \\in T(n) \\setminus \\{0\\}$ works). For every $n \\ge 2$ such a $p$ can also be chosen in $T(n) \\cap \\mathbb{Z}[x]$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_I_2_sharp",
+      "lean_statement_sha256": "2633ced69e3802791e79416e386fd20d5be764a6f7b2f625d7462f8e3e7acc78",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_I_2_sharp_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The pointer to the explicit polynomial p^(n,ε) of proof.md is not renderable from theorem.md (it is defined only in proof.md); the existence content, including the ℤ[x] case, is rendered. The n ∈ {2,3} parenthesis is claim C23. Proved in PartI.Intervals (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C23",
+      "is_main": true,
+      "informal_statement": "(for $n \\in \\{2, 3\\}$ every $p \\in T(n) \\setminus \\{0\\}$ works)",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_I_2_small",
+      "lean_statement_sha256": "246addc4623b57e271daef792a52f0eb057d7a41055cf7d80c2a4bf63ea7199d",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_I_2_small_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "m + 1 = 2 and m = 1 for n ∈ {2, 3}. Proved in PartI.Intervals (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C24",
+      "is_main": true,
+      "informal_statement": "For every $n \\ge 2$, $\\Phi$ maps $\\mathcal{B}_m$ into $T(n)$, and $\\Phi|_{\\mathcal{B}_m} : \\mathcal{B}_m \\to \\hat I^*$ is a homeomorphism onto $\\hat I^*$ taking $\\partial\\mathcal{B}_m$ onto $\\partial\\hat I^* = \\{p \\in T(n) : \\operatorname{il}(p) = 1\\}$. For $\\mathbf u \\in \\mathcal{B}_m$: $I_0(\\Phi(\\mathbf u)) = 1$ iff $u_m = 1$; $I_m(\\Phi(\\mathbf u)) = 1$ iff $u_1 = v_m$; and for $1 \\le r \\le m-1$, $I_r(\\Phi(\\mathbf u)) = 1$ iff $u_{m-r} = v_r$ or $u_{m-r+1} = v_r$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_1",
+      "lean_statement_sha256": "8337ea52724d871adb710656f209299e55fc0fa9047018bc17e44b4ef87e775a",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_1_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "∂Î* is the frontier in σ-coordinates (ℝ^m, product = Euclidean topology). Index translation checked. Proved in Core.CircleAndCube (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C25",
+      "is_main": true,
+      "informal_statement": "$p$ is exact if and only if at least one interlace certificate $\\omega \\in U_n$ of $p$ is a double root of $p_{\\operatorname{il}(p)}(x)$. Moreover every multiple root of $p_{\\operatorname{il}(p)}(x)$ lies in $U_n$, is an interlace certificate of $p$, and has multiplicity exactly $2$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_2_a",
+      "lean_statement_sha256": "b49171b06bd1b10e870b20fa9ceb96a437e8257a88e238d6bdec65721adf8daa",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_2_a_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "\"Double root\" as multiplicity exactly 2 agrees with the \"Moreover\" clause (multiple roots have multiplicity exactly 2). Proved in PartII.Exactness (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C26",
+      "is_main": true,
+      "informal_statement": "it is a union of several hyperplane pieces ($C_j \\cap C_0$, $C_j \\cap C_{n/2}$, and $C_j \\cap C_r \\cap H_r$ for several $r$), every point of which carries a double interlace certificate.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_2_a_cones",
+      "lean_statement_sha256": "b8ce8ae6d99996dc98353b3b3fba18bfc44d0aa152bc3206deefd3da0cddc2ed",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_2_a_cones_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C27",
+      "is_main": true,
+      "informal_statement": "$E(n) = C_0 \\cup C_{n/2} \\cup \\bigcup_{r=1}^{m-1}(C_r \\cap H_r)$, and $C_m \\cap H_m = \\{0\\}$ for every odd $n$. Under $\\Phi^{-1}$, $E(n) \\cap \\partial\\hat I^*$ is the cubical subcomplex $F_m \\cup (F_0 \\text{ if } 2 \\mid n) \\cup \\bigcup_{k=1}^{m-1} R_k$ of $\\partial\\mathcal{B}_m$, with $\\Phi(F_m) = C_0 \\cap \\partial\\hat I^*$, $\\Phi(F_0) = C_m \\cap \\partial\\hat I^*$ ($n$ even) and $\\Phi(R_{m-r}) = C_r \\cap H_r \\cap \\partial\\hat I^*$ ($1 \\le r \\le m-1$).",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_2_b",
+      "lean_statement_sha256": "7a244e0e92f91c9dd0277034fa3cc38ef36a26b5ba2f7aeed9fa68e0dc9ea7da",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_2_b_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "certConeHalf is ∅ for odd n, as Def. 10. A union of closed faces of the cube is a cubical subcomplex, so the set equation plus ⊆ ∂B_m is the printed claim. Proved in PartII.Exactness (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C28",
+      "is_main": true,
+      "informal_statement": "Let $N(n) := n/2 + 1$ for even $n$ and $N(n) := (n-1)/2$ for odd $n$. For every $n \\ge 2$, $E(n) \\setminus \\{0\\} \\simeq \\operatorname{Ind}(P_{N(n)})$, that is $\\simeq \\mathrm{pt}$ if $N(n) \\equiv 1 \\pmod 3$ and $\\simeq S^{\\lfloor (N(n)+1)/3 \\rfloor - 1}$ otherwise.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a",
+      "lean_statement_sha256": "af8769bc23cd57e84320f861fb0af28e58d247df3ae41fe9d79760e6b607fe44",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "N n ≥ 2 whenever N n % 3 ≠ 1 (N = 1 only at n = 3), so the ℕ subtraction does not truncate. Proved in PartII.TopologyBridge (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C29",
+      "is_main": true,
+      "informal_statement": "Hence $E(n) \\setminus \\{0\\}$ is path-connected for $n \\in \\{3, 6\\}$ and for every $n \\ge 8$, and it is disconnected (homotopy type $S^0$, two contractible components) if and only if $n \\in \\{2, 4, 5, 7\\}$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a_connected",
+      "lean_statement_sha256": "5d2e9f73b799617bd3c533ac207d41af467354d8f85641f006322049b5e6ba5e",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a_connected_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proved in PartII.TopologyBridge (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C30",
+      "is_main": true,
+      "informal_statement": "$C_0 \\setminus \\{0\\}$, and for even $n$ also $C_m \\setminus \\{0\\}$, are contained in $E(n)$ and contractible;",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_boundary_cones",
+      "lean_statement_sha256": "5f17531cd688dc630591d447f3969e0c57d7fe567fa1efe7c7e391b60ae9cdca",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_boundary_cones_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proved in PartII.TopologyBridge (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C31",
+      "is_main": true,
+      "informal_statement": "for odd $n = 2m+1$ and $j = m$: $E(n) \\cap C_m \\setminus \\{0\\} \\simeq \\operatorname{Ind}(P_{m-1})$;",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_odd_last",
+      "lean_statement_sha256": "139d6d1b09660217cf2b18cca69aced79b616040e585332378bbf44fe04d5e16",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_odd_last_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Odd n ≥ 2 gives m ≥ 1, so m - 1 does not truncate; at n = 3 both sides are empty. Proved in PartII.TopologyBridge (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C32",
+      "is_main": true,
+      "informal_statement": "for $1 \\le j \\le m-1$, with $k := m - j$ and $L := k - 1$ ($n$ even) or $L := k - 2$ ($n$ odd): $E(n) \\cap C_j \\cap \\partial\\hat I^*$ is homeomorphic to $X_A \\cup_{R_k} X_B$ with $X_A \\simeq \\operatorname{Ind}(P_{\\max(0,L)}) * \\operatorname{Ind}(P_{j+1})$, $X_B \\simeq \\operatorname{Ind}(P_{L+2}) * \\operatorname{Ind}(P_{j-1})$, glued along the contractible set $X_A \\cap X_B = R_k$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_middle",
+      "lean_statement_sha256": "0e409346f5368b671b8ef48fee76429a8b6f2e874ede5654d3fd2d2bf30453d8",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_middle_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "X_A, X_B are not defined in theorem.md, so the existential is the faithful rendering. Two closed sets meeting in R_k: their union is X_A ∪_{R_k} X_B. L + 2 ≥ 1 even when L = -1. Proved in PartII.TopologyBridge (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C33",
+      "is_main": true,
+      "informal_statement": "Consequently every $E(n) \\cap C_j \\setminus \\{0\\}$ is empty (only at $(n, j) = (3, 1)$), or has the homotopy type of a point, of a sphere $S^d$ ($d \\ge 1$), of a wedge $S^d \\vee S^d$ ($d \\ge 1$; this occurs iff $j \\equiv 1$ and $L \\equiv 0 \\pmod 3$, with $d = (j - 1 + L)/3 \\ge 1$), or of $2$ or $3$ contractible components.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_types",
+      "lean_statement_sha256": "da1c8115b121e86b31c385d1b2896bcea9bc7118e3273fa0d2b5d282e366568f",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_types_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "\"2 or 3 contractible components\" is rendered as homotopy equivalence to the discrete Fin 2 / Fin 3, which is equivalent. WedgeCase demands 1 ≤ j < m, j ≡ 1, L ≡ 0 (mod 3) and (j - 1 + L)/3 ≥ 1, the printed \"iff\" (L only exists for 1 ≤ j ≤ m - 1); the j = 1, L = 0 case is the three-point case (4,1), (7,1). Proved in PartII.TopologyBridge (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C34",
+      "is_main": true,
+      "informal_statement": "$E(n) \\cap C_j \\setminus \\{0\\}$ is path-connected for every $0 \\le j \\le m$ if and only if $n \\in \\{2, 8\\}$ or $n \\ge 10$. Over all $n \\ge 2$ and $0 \\le j \\le m$ the pairs $(n, j)$ where it is not path-connected are exactly these $11$: $(3,1)$ (empty); $(4,1)$ and $(7,1)$ ($3$ components); $(5,1), (6,1), (6,2), (7,2), (7,3), (9,1), (9,2), (9,4)$ ($2$ components).",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_connected",
+      "lean_statement_sha256": "d78e162c196c6e017506c720512e5017a5dbf0aa4c3deff94c7599a40aed3056",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C35",
+      "is_main": true,
+      "informal_statement": "Write $p = a\\sigma_{6,1} + b\\sigma_{6,2} + c x^3$. On $C_1 \\cap \\partial\\hat I^*$ one has $c = 2 + a - b$ and $(a, b)$ ranges over the triangle $\\Delta = \\{3a + b \\ge -4,\\ b \\le 2,\\ a \\le b\\}$; there $p_1(x) = (x^2 - x + 1)\\,q_4(x)$ with $q_4(e^{i\\theta}) = e^{2i\\theta}Q_2(\\cos\\theta)$, $Q_2(u) = 4u^2 + 2(a+1)u + (a + b - 2)$ and $\\operatorname{Disc}_u(Q_2) = 4[(a-1)^2 + 4(2-b)]$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_3_c_param",
+      "lean_statement_sha256": "e34e600045dc6c9e0948047a27b32b1addf544c0a9ca37c4a8b6b4bef11dc0d1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "poly6 a b c = a(X⁵+X) + b(X⁴+X²) + cX³ = aσ_{6,1} + bσ_{6,2} + cx³. discrim checked: 4(a+1)² - 16(a+b-2) = 4((a-1)² + 4(2-b)). Proved in PartII.Section6 (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C36",
+      "is_main": true,
+      "informal_statement": "Hence $E(6) \\cap C_1 \\cap \\partial\\hat I^*$ is the union of (i) a tripod made of three straight segments (the edges $I_0 = 1$ and $I_3 = 1$ of $\\Delta$ and the segment $2a + b = 0$ from $(-1, 2)$ to $(0, 0)$; a tree with a single branch point at $(0, 0)$, whose arm through $(-1, -1)$ bends at that triangle vertex) and (ii) the isolated rational point $(a, b, c) = (1, 2, 1)$, that is $p(x) = x^5 + 2x^4 + x^3 + 2x^2 + x$. $E(6) \\cap C_2 \\cap \\partial\\hat I^*$ is its image under $p(x) \\mapsto p(-x)$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_3_c_set",
+      "lean_statement_sha256": "fa37f759550e7d7fdf317f3ea8e24eb260dd2b26bde2e2e50445d6174fbc65e4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "tripod6 is the union of the segments (-2,2)-(-1,-1), (-1,-1)-(2,2), (-1,2)-(0,0); checked: I_0 = 1 ⟺ 3a+b = -4 and I_3 = 1 ⟺ a = b on c = 2+a-b, so these are the printed edges; (0,0) is the branch point and the arm through (-1,-1) bends there. With C35 every point of C_1 ∩ ∂Î* has c = 2+a-b, so the (a,b)-set is the printed set. Proved in PartII.Section6 (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C37",
+      "is_main": true,
+      "informal_statement": "For every odd prime $n = q$: $E(q) \\cap \\mathbb{Q}[x] = C_0 \\cap \\mathbb{Q}[x]$, so there is no nonzero rational exact polynomial outside $C_0$ (interlace-rational or not). Moreover, for $1 \\le r \\le m$, no proper FOIC subface $C_0 \\cap C_r$ contains a nonzero rational polynomial, so $F_{\\{0\\}} = C_0$ is the unique minimal FOIC face containing a nonzero rational exact polynomial.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_4_a",
+      "lean_statement_sha256": "eaf37020f2b4bc5144a053702cbde9f671cbae93c320fa1824d42ba58996d439",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_4_a_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "IsMinRatExactFace: an FOIC face F_A (A ⊆ {0..m} nonempty) containing a nonzero rational exact polynomial, minimal under inclusion among such faces. The [to check] credit is not a claim. Proved in PartII.Rational (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C38",
+      "is_main": true,
+      "informal_statement": "For $n \\ge 2$: interlace-rational exact polynomials in $(T(n) \\cap \\mathbb{Q}[x]) \\setminus (C_0 \\cup C_{n/2})$ exist if and only if $n \\ge 4$ is composite.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_exist",
+      "lean_statement_sha256": "1674782b2505c800d3f4dae83bb81db7281d00c9a93cdfa56ad40f562e4d6168",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_exist_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proved in PartII.Rational (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C39",
+      "is_main": true,
+      "informal_statement": "For $d \\mid n$ with $d \\ge 3$, there exists an interlace-rational exact $p \\in E(n) \\cap \\mathbb{Q}[x]$ with $\\operatorname{il}(p) = 1$ whose $p_1(x)$ has a double root of multiplicative order $d$ if and only if either $2 \\mid n$ (any such $d$) or $2 \\nmid n$ and $3 \\le d < n$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_order",
+      "lean_statement_sha256": "4b73addd05f2478baf5877ce0c11706efabb7605f78d64aa82083580e94b030e",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_order_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "il p = 1 makes p interlace-rational. Proved in PartII.Rational (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C40",
+      "is_main": true,
+      "informal_statement": "Explicit families: for $n = 4$ the ray $\\mathbb{Q}_{>0}\\,x^2$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_four",
+      "lean_statement_sha256": "275b97547fac9d1d41ecbba9dbfb815140aaa82d51a73dd8dcd50b00d68fbd32",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_four_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The membership facts (interlace-rational exact, outside C_0 ∪ C_{n/2}) are what the same sentence says the explicit families are. Proved in PartII.Rational (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C41",
+      "is_main": true,
+      "informal_statement": "for composite $n \\ge 6$, putting $\\Phi_\\ell(x)^2$ ($\\ell$ an odd prime dividing $n$) or $(x^2+1)^2$ (if $4 \\mid n$) into $p_1(x)$ and choosing arbitrary rational $u_i \\in (v_{m-i+1}, v_{m-i})$ on the remaining slots gives families of rays of interlace-rational exact polynomials outside $C_0 \\cup C_{n/2}$ with $m - \\varphi(d) \\ge 1$ free rational parameters for these choices ($d = 4$ with $4 \\mid n$, $n \\ge 8$; $d = \\ell$ with $n \\ge 6$).",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_family",
+      "lean_statement_sha256": "00c2935e086e44690f1e77ab5e01db6f1a17fd75bcafd2f7e0f622d8735f9e31",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_family_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C42",
+      "is_main": true,
+      "informal_statement": "The choice $d = n = 2^a$ ($n = 4, 8, 16, \\dots$) gives $m - \\varphi(d) = 0$, a single rational ray.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_single_ray",
+      "lean_statement_sha256": "de891da669e6040b63c19463136229a4ae393c9adb6e619c24984ffa2c026152",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_single_ray_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C43",
+      "is_main": true,
+      "informal_statement": "Non-interlace-rational exact integer polynomials outside $C_0 \\cup C_{n/2}$ also exist on composite $n$, for example $p(x) = -(x^7 + x) + 3(x^5 + x^3) + 5x^4 \\in E(8) \\cap \\mathbb{Z}[x]$ with $\\operatorname{il}(p) = \\operatorname{cn}(p) = \\frac52 + 2\\sqrt2 \\notin \\mathbb{Q}$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_eight",
+      "lean_statement_sha256": "8bdb1d39943197f46b6b20fe3d05d6a58f94b7785c7690d7894bce3f1d922609",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The general \"also exist on composite n\" is introduced by \"for example\"; the example is what is rendered. Proved in PartII.Rational (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C44",
+      "is_main": true,
+      "informal_statement": "For $n \\ge 2$: every connected component of $E(n) \\setminus \\{0\\}$ contains a rational (in fact interlace-rational) polynomial if and only if $n \\notin \\{5, 7\\}$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_4_c",
+      "lean_statement_sha256": "8754fad60d3b9690cd4bf66860adf40eb0aea696d36c3954876cbd9858426f67",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_4_c_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "connectedComponentIn (connected, not path components), as printed. Proved in PartII.TopologyBridge (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C45",
+      "is_main": true,
+      "informal_statement": "For $n = 5$ and $n = 7$ the component disjoint from $C_0$, namely $(C_1 \\cap H_1) \\setminus \\{0\\}$, contains no rational polynomial.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_II_4_c_five_seven",
+      "lean_statement_sha256": "ed592d008d9769752617dad8eab2d0fef94f916ddd7d6fe5cb7c3904840de777",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_II_4_c_five_seven_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "\"the component\" (uniqueness) is the iff. Proved in PartII.TopologyBridge (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C46",
+      "is_main": false,
+      "informal_statement": "For every integer $n \\ge 3$ and every integer $k \\ge 1$, $\\operatorname{tgcd}_n^{(k)}$ is not exact: $\\operatorname{cn}(\\operatorname{tgcd}_n^{(k)}) < \\operatorname{il}(\\operatorname{tgcd}_n^{(k)})$, equivalently $\\operatorname{be}(\\operatorname{tgcd}_n^{(k)}) > 0$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.cor_II_4_1",
+      "lean_statement_sha256": "3727e92ee50bf5a0192dec7ebab33264b1f0bf3c779cec6af9a4bd4a63277675",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.cor_II_4_1_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proved in PartIII.Cotangent (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C47",
+      "is_main": false,
+      "informal_statement": "At $n = 2$, $\\operatorname{tgcd}_2^{(k)}(x) = x$ is exact; for $k = 0$ the polynomial $\\operatorname{tgcd}_n^{(0)}$ is the geometric polynomial of M-R Example 7.4.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.cor_II_4_1_edges",
+      "lean_statement_sha256": "41d1c83a5748a534f7f050228276641a597a343c22927c7fc14a5d21b121dbf1",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.cor_II_4_1_edges_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "\"the geometric polynomial\" is read as the trimmed geometric polynomial x + … + x^{n-1}, which is what tgcd_n^(0) is. Proved in PartIII.Cotangent (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C48",
+      "is_main": true,
+      "informal_statement": "For every $\\alpha \\in \\mathbb{R}$ and every $\\theta \\in \\mathbb{R} \\setminus \\frac{2\\pi}{n}\\mathbb{Z}$, $$P_\\alpha(\\theta) = 2\\bigl(\\alpha - \\operatorname{il}_n^{(k)}\\bigr)\\cos\\!\\Bigl(\\frac{n\\theta}{2}\\Bigr) + \\sin\\!\\Bigl(\\frac{n\\theta}{2}\\Bigr) H_n^{(k)}(\\theta),$$ and for every $r \\in \\mathbb{Z}$, at $\\theta = 2\\pi r/n$, $$(-1)^r P_\\alpha(2\\pi r/n) = 2\\bigl(\\alpha - \\operatorname{il}_n^{(k)}\\bigr) + \\sum_{c \\mid \\gcd(r,n),\\ c > 1} c\\,J_k(n/c).$$ In particular $\\operatorname{il}(\\operatorname{tgcd}_n^{(k)}) = \\frac{n^k - J_k(n)}{2}$ (M-R Eq. (16)), and the interlace certificates of $\\operatorname{tgcd}_n^{(k)}$ are exactly the primitive $n$-th roots of unity.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_1_a",
+      "lean_statement_sha256": "1c8a29b9fea45fc8dbe1d9257e0f1d991004d7d49f6f66ef42ea9f23b9b8f4ac",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_III_1_a_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Off the grid no cot(dθ/2) hits a pole (dθ/2 ∈ πℤ ⟺ θ ∈ (2π/n)ℤ for d ∣ n), so Real.cot junk is never reached. n/c is exact (c ∣ n). Grid formula spot-checked at n = 4, k = 1, 2, r = 0. Proved in PartIII.Cotangent (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C49",
+      "is_main": true,
+      "informal_statement": "$\\displaystyle \\frac1n \\le \\operatorname{cn}(\\operatorname{tgcd}_n^{(k)}) \\le \\operatorname{il}_n^{(k)} - \\min_{0 \\le r \\le n-1}\\delta_r$, with no further hypothesis (and $\\min_r \\delta_r < \\infty$).",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_1_b",
+      "lean_statement_sha256": "4dfc66c9510e4040eecc1e298e829e9e715c74717639df0bab2c3be3502ea244",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_III_1_b_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "A finite ⨅ is the min. EReal subtraction is honest because the min is asserted finite and δ_r ≥ 0 (C10). Proved in PartIII.Cotangent (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C50",
+      "is_main": true,
+      "informal_statement": "Suppose $r^* \\in \\{0, \\dots, n-1\\}$ satisfies $\\delta_{r^*} = \\min_{0 \\le r \\le n-1}\\delta_r$, $\\gcd(r^*, n) = 1$ and $H_n^{(k)}\\bigl((2\\pi r^* - \\pi)/n\\bigr) > 0 > H_n^{(k)}\\bigl((2\\pi r^* + \\pi)/n\\bigr)$. Then the supremum defining $2\\delta_{r^*}$ is attained at an interior point of $(-\\pi/2, \\pi/2)$; with $\\alpha_c := \\operatorname{il}_n^{(k)} - \\delta_{r^*} \\ (\\ge 1/n > 0)$, the polynomial $p_{\\alpha_c}$ has a root on $\\mathbb{T}$ of even multiplicity at least $2$, and there is $\\varepsilon > 0$ such that $p_\\alpha$ is not circle-rooted for every $\\alpha \\in (\\alpha_c - \\varepsilon, \\alpha_c)$. Hence $\\operatorname{cn}(\\operatorname{tgcd}_n^{(k)}) = \\operatorname{il}_n^{(k)} - \\delta_{r^*}$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_1_c",
+      "lean_statement_sha256": "304e892dcc5b7a49233dfb4ee2acc5a2e917c2877b368da07818d0321546728d",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_III_1_c_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "toReal is used only after ≠ ⊤, ≠ ⊥ are asserted. The H arguments (2πr ± π)/n are never poles of any cot(dθ/2), d ∣ n, d < n. Proved in PartIII.Cotangent (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C51",
+      "is_main": true,
+      "informal_statement": "For every prime $p \\ge 17$, $\\operatorname{be}(\\operatorname{tgcd}_{4p}) > 0.00094 > \\frac{1}{1100}$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_2_i",
+      "lean_statement_sha256": "e4ee49b5cb9c0cd19d6e26ca68a9fb485d5f195efb3d82a4ebace3171e5ab8d1",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_III_2_i_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proved in PartIII.ThmIII2Analytic (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C52",
+      "is_main": true,
+      "informal_statement": "For each $p \\in \\{3, 5, 7, 11, 13\\}$, $\\operatorname{be}(\\operatorname{tgcd}_{4p}) > 0.00184$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_2_ii",
+      "lean_statement_sha256": "f7c8dad3d31b17d80ed12c6cda9aa2b5dedaf0cc313ccb0b9eee0d6d8d2d94cb",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_III_2_ii_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The method sentence (exact certificates) is not a mathematical claim. Proved in PartIII.SmallPrimes (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C53",
+      "is_main": true,
+      "informal_statement": "The threshold $0.00184$ is claimed only for $p \\le 13$; it is certified false at $p = 17$ and $p = 19$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_2_ii_fails",
+      "lean_statement_sha256": "527f4e82f6adf00358e163bcf2e5673663ce04351d534fc95c251cd70005a6f5",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C54",
+      "is_main": true,
+      "informal_statement": "With (i): $\\operatorname{be}(\\operatorname{tgcd}_{4p}) > 0.00094$ for every prime $p \\ge 3$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_2_i_ii",
+      "lean_statement_sha256": "a08e85880ce3184dfa0a8cd0a40b3e719d710f8828dd1eaa18a0365b56c6f99e",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_III_2_i_ii_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proved in PartIII.ThmIII2 (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C55",
+      "is_main": true,
+      "informal_statement": "As $p \\to \\infty$ through primes, $$\\lim_{p \\to \\infty}\\operatorname{be}(\\operatorname{tgcd}_{4p}) = c_4 := \\frac{\\delta_4}{1 - \\delta_4} \\approx 0.00265056 > 0, \\qquad \\delta_4 := \\frac12 \\max_{u \\in (-\\pi/2, 0]} \\tan(u)\\Bigl(\\frac{8}{3\\pi + u} - \\cot\\Bigl(\\frac{\\pi - u}{4}\\Bigr) - \\tan\\Bigl(\\frac u2\\Bigr)\\Bigr) \\approx 0.00264356,$$ with the elementary bound $\\delta_4 < 0.0031$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_2_iii",
+      "lean_statement_sha256": "5051064f62fa6cccf1f73952346290e5f93318acd3278ead0a30d1d1e9e976f4",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C56",
+      "is_main": true,
+      "informal_statement": "For every prime $3 \\le p \\le 31$, $\\operatorname{be}(\\operatorname{tgcd}_{4p}) > 0.0017$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_2_iv",
+      "lean_statement_sha256": "1392b5540b5c29aa75a7fdee8c4ba5079580ce907391b9bbc2fd7939161a3fbd",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_III_2_iv_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proved in PartIII.SmallPrimes (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C57",
+      "is_main": true,
+      "informal_statement": "Hence $\\limsup_{n \\to \\infty}\\operatorname{be}(\\operatorname{tgcd}_n) \\ge c_4 > 0$: for $k = 1$, neither $\\operatorname{be}(\\operatorname{tgcd}_n) = O(1/n)$ nor $\\operatorname{be}(\\operatorname{tgcd}_n) \\to 0$ (the Section 9.1 expectation) holds.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_2_limsup",
+      "lean_statement_sha256": "188dc47426a43a7efcd8825d0c97309ed5f9ad297a709bfee2127b7f800b0c25",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C58",
+      "is_main": true,
+      "informal_statement": "For every integer $k \\ge 2$ and every integer $m \\ge 2$ (here $m$ is the exponent, $n = 2^m$), $$\\operatorname{be}\\bigl(\\operatorname{tgcd}_{2^m}^{(k)}\\bigr) > 0.015 \\cdot 4^{-k} > 0.$$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_3",
+      "lean_statement_sha256": "701deeb77b84ef50d4d30174234b21f4757015675f089c710c272540eea25dc6",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_III_3_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proved in PartIII.ThmIII34 (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C59",
+      "is_main": true,
+      "informal_statement": "With Theorem III.2: $\\limsup_{n \\to \\infty}\\operatorname{be}(\\operatorname{tgcd}_n^{(k)}) > 0$ for every exponent $k \\ge 1$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_3_limsup",
+      "lean_statement_sha256": "ed99843b3250cf696059ce3ab9c67f348b8a5d640f177019b6cc4a059fbf50ea",
+      "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_III_3_limsup_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "limsup > 0 ⟺ frequently above some c > 0. Proved in PartIII.ThmIII34 (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C60",
+      "is_main": true,
+      "informal_statement": "As $p \\to \\infty$ through primes, with $n = 2p$, $$\\operatorname{be}(\\operatorname{tgcd}_{2p}) = \\frac{2\\pi^2}{9p^4} + O(p^{-5}) = \\frac{32\\pi^2}{9n^4} + O(n^{-5}).$$",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_III_4",
+      "lean_statement_sha256": "acbb43f19f9561c6732e676ee1af5428807174fcb41e00029923d5b2776a25dc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "No explicit p_0 asserted, as the text says. Proved in PartIII.ThmIII34 (reached by Main.lean's public import)."
+    },
+    {
+      "claim_id": "C61",
+      "is_main": true,
+      "informal_statement": "The never-exact property holds for every $n \\ge 3$ and every $k \\ge 1$ (Corollary II.4.1) and fails at $n = 2$. The $O(1/n)$ property fails for every exponent $k \\ge 1$ (Theorems III.2 and III.3). These results therefore answer Problem 8 in the negative, for every exponent $k \\ge 1$.",
+      "lean_theorem": "MandelRobinsBoundingErrorAndExactness.problem8_negative",
+      "lean_statement_sha256": "b1c6b44c125d1c02b63e1d3d49365b051b2b72d6dba8410d33cd04f464c4a600",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.BE",
+      "justification": "junk_value_api (Spec.lean:110, `def BE (n : ℕ) : ℝ := sSup (beSet n)`). BE n = sSup (beSet n). For every n ≥ 2 the set is nonempty and bounded above, so sSup is the true supremum; the Spec pins it with IsGreatest/IsLUB (thm_I_1_value, thm_I_1_attained, thm_I_1_two, cor_I_1_four/five, cor_I_2); n ∈ {0,1} (beSet = ∅) is never in range. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.IsFamilyPoint",
+      "justification": "division_operator (Spec.lean:265, `def IsFamilyPoint (n d : ℕ) (u : Fin (n / 2) → ℝ) : Prop :=`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.IsFamilyPoint",
+      "justification": "nat_truncating_sub (Spec.lean:269, `(∃ q : ℚ, u i = q) ∧ cosNode n (n / 2 - i.1) < u i ∧ u i < cosNode n (n / 2 - i.1 - 1)`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.IsFoicFace",
+      "justification": "division_operator (Spec.lean:151, `∃ A : Finset ℕ, A.Nonempty ∧ A ⊆ Finset.range (n / 2 + 1) ∧ F = foicFace n A`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.IsInterlaceCert",
+      "justification": "division_operator (Spec.lean:97, `ω ∈ unityRoots n ∧ -(1 / 2) * aeval ω p = ((il n p : ℝ) : ℂ)`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.Phi",
+      "justification": "division_operator (Spec.lean:173, `def Phi (n : ℕ) (u : Fin (n / 2) → ℝ) : ℝ[X] :=`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.Phi",
+      "justification": "nat_truncating_sub (Spec.lean:174, `(X + 1) ^ (n % 2) * ∏ i : Fin (n / 2), (X ^ 2 - C (2 * u i) * X + 1) - (X ^ n + 1)`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.Tspace",
+      "justification": "nat_truncating_sub (Spec.lean:46, `∀ j : ℕ, 1 ≤ j → j < n → p.coeff j = p.coeff (n - j)}`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.WedgeCase",
+      "justification": "division_operator (Spec.lean:232, `1 ≤ j ∧ j < n / 2 ∧ j % 3 = 1 ∧ numL n j % 3 = 0 ∧ 1 ≤ ((j : ℤ) - 1 + numL n j) / 3`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless. ℤ division by 3 in WedgeCase/wedgeDim is exact under the guarding congruences j ≡ 1, L ≡ 0 (mod 3). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.WedgeCase",
+      "justification": "nat_truncating_sub (Spec.lean:232, `1 ≤ j ∧ j < n / 2 ∧ j % 3 = 1 ∧ numL n j % 3 = 0 ∧ 1 ≤ ((j : ℤ) - 1 + numL n j) / 3`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.be",
+      "justification": "division_operator (Spec.lean:104, `def be (n : ℕ) (p : ℝ[X]) : ℝ := il n p / cn n p - 1`). Division by a nonconstant real that is nonzero in range: cn > 0 for p ≠ 0 (be); 1 - δ_4 > 0 since δ_4 < 0.0031 (c_4); cos(π/n) - cos(2π/n) > 0 and sin(3π/2n)·sin(π/2n) > 0 for n ≥ 3; cos u > 0 on (-π/2, π/2) (δ_r); 3π + u > 0 on (-π/2, 0] (δ_4); q^k > 0 (Jordan). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.be",
+      "justification": "nat_truncating_sub (Spec.lean:104, `def be (n : ℕ) (p : ℝ[X]) : ℝ := il n p / cn n p - 1`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cFour",
+      "justification": "division_operator (Spec.lean:310, `def cFour : ℝ := deltaFour / (1 - deltaFour)`). Division by a nonconstant real that is nonzero in range: cn > 0 for p ≠ 0 (be); 1 - δ_4 > 0 since δ_4 < 0.0031 (c_4); cos(π/n) - cos(2π/n) > 0 and sin(3π/2n)·sin(π/2n) > 0 for n ≥ 3; cos u > 0 on (-π/2, π/2) (δ_r); 3π + u > 0 on (-π/2, 0] (δ_4); q^k > 0 (Jordan). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.certConeHalf",
+      "justification": "division_operator (Spec.lean:144, `def certConeHalf (n : ℕ) : Set ℝ[X] := {p | Even n ∧ p ∈ certCone n (n / 2)}`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cn",
+      "justification": "junk_value_api (Spec.lean:101, `sInf {β : ℝ | 0 < β ∧ ∀ α : ℝ, β ≤ α → CircleRooted (pencil n p α)}`). cn = sInf {β > 0 : ∀ α ≥ β, p_α circle-rooted}: nonempty (large α) and bounded below by 0 for every p ∈ T(n), so sInf is the true infimum; at p = 0 the set is (0, ∞) and 0 is the text value; def_cn_il_be asserts 0 < cn p for p ≠ 0, thm_III_1_b asserts 1/n ≤ cn(tgcd). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.coprimeSet",
+      "justification": "division_operator (Spec.lean:127, `{p | p ∈ Tspace n ∧ p ≠ 0 ∧ gcd p ((X ^ n + 1) / (X + 1) ^ (n % 2)) = 1}`). Polynomial division (X^n+1)/(X+1)^(n mod 2) is exact: (X+1) ∣ X^n+1 for odd n, divisor 1 for even n. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cor_I_1_five",
+      "justification": "division_operator (Spec.lean:447, `BE 5 = (3 + Real.sqrt 5) / 2 ∧ IsGreatest (beSet 5) ((3 + Real.sqrt 5) / 2) ∧`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cor_I_1_five",
+      "justification": "junk_value_api (Spec.lean:447, `BE 5 = (3 + Real.sqrt 5) / 2 ∧ IsGreatest (beSet 5) ((3 + Real.sqrt 5) / 2) ∧`). Real.sqrt is applied to the positive literals 2 and 5 only; the negative-argument junk value is never reached. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cor_I_1_four",
+      "justification": "junk_value_api (Spec.lean:432, `BE 4 = Real.sqrt 2 ∧ IsGreatest (beSet 4) (Real.sqrt 2) ∧`). Real.sqrt is applied to the positive literals 2 and 5 only; the negative-argument junk value is never reached. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cosNode",
+      "justification": "division_operator (Spec.lean:68, `def cosNode (n r : ℕ) : ℝ := Real.cos (2 * π * r / n)`). Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cotSum",
+      "justification": "division_operator (Spec.lean:289, `def cotSum (n k : ℕ) (θ : ℝ) : ℝ := ∑ d ∈ n.properDivisors, jordan k d * Real.cot (d * θ /`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless. Real.cot inside is cos/sin with junk 0 at poles; the arguments used avoid the poles (off-grid hypothesis in III.1(a); (2πr±π)/n in III.1(c); (π-u)/4 ∈ [π/4, 3π/8) in δ_4). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cubeB",
+      "justification": "division_operator (Spec.lean:169, `def cubeB (n : ℕ) : Set (Fin (n / 2) → ℝ) :=`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.cubeB",
+      "justification": "nat_truncating_sub (Spec.lean:170, `{u | ∀ i : Fin (n / 2), cosNode n (n / 2 - i.1) ≤ u i ∧ u i ≤ cosNode n (n / 2 - i.1 - 1)}`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.darga",
+      "justification": "junk_value_api (Spec.lean:41, `def darga (p : ℝ[X]) : ℕ := p.natTrailingDegree + p.natDegree`). darga uses natDegree (junk 0 at p = 0); every claim involving darga is at p ≠ 0 (def_Tspace_trim_palindromic separates the p = 0 branch). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_Tspace_sigma_basis",
+      "justification": "division_operator (Spec.lean:324, `(Even n → sigmaBasis n (n / 2) = C 2 * X ^ (n / 2))`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_Tspace_trim_palindromic",
+      "justification": "nat_truncating_sub (Spec.lean:316, `p ∈ Tspace n ↔ p = 0 ∨ (darga p = n ∧ (∀ j : ℕ, j ≤ n → p.coeff j = p.coeff (n - j)) ∧`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_il_unity",
+      "justification": "division_operator (Spec.lean:345, `IsGreatest {x : ℝ | ∃ ω ∈ unityRoots n, x = (1 / 2) * (-(aeval ω p).re)} (il n p)`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type",
+      "justification": "division_operator (Spec.lean:369, `Nonempty (ContinuousMap.HomotopyEquiv (indPath t) (sphereS ((t + 1) / 3 - 1))))`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type",
+      "justification": "nat_truncating_sub (Spec.lean:369, `Nonempty (ContinuousMap.HomotopyEquiv (indPath t) (sphereS ((t + 1) / 3 - 1))))`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_pencilTrig_delta",
+      "justification": "division_operator (Spec.lean:381, `(∀ α θ : ℝ, (Complex.exp (-((n : ℂ) * (θ : ℂ) / 2) * Complex.I) *`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_pencil_degree",
+      "justification": "junk_value_api (Spec.lean:338, `(hα : α ≠ 0) : (pencil n p α).natDegree = n`). natDegree of the pencil α(x^n+1)+p with α ≠ 0 and deg p < n: the polynomial is nonzero, natDegree is genuine. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_roots_nodes",
+      "justification": "division_operator (Spec.lean:331, `(∀ r : ℕ, r < n / 2 → cosNode n (r + 1) < cosNode n r) ∧ -1 ≤ cosNode n (n / 2) ∧`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless. Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.deltaFour",
+      "justification": "division_operator (Spec.lean:306, `(1 / 2) * sSup ((fun u : ℝ => Real.tan u * (8 / (3 * π + u) - Real.cot ((π - u) / 4) -`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless. Division by a nonconstant real that is nonzero in range: cn > 0 for p ≠ 0 (be); 1 - δ_4 > 0 since δ_4 < 0.0031 (c_4); cos(π/n) - cos(2π/n) > 0 and sin(3π/2n)·sin(π/2n) > 0 for n ≥ 3; cos u > 0 on (-π/2, π/2) (δ_r); 3π + u > 0 on (-π/2, 0] (δ_4); q^k > 0 (Jordan). Harmless. Real.cot inside is cos/sin with junk 0 at poles; the arguments used avoid the poles (off-grid hypothesis in III.1(a); (2πr±π)/n in III.1(c); (π-u)/4 ∈ [π/4, 3π/8) in δ_4). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.deltaFour",
+      "justification": "junk_value_api (Spec.lean:306, `(1 / 2) * sSup ((fun u : ℝ => Real.tan u * (8 / (3 * π + u) - Real.cot ((π - u) / 4) -`). δ_4 = ½ sSup (g '' (-π/2, 0]): the Spec asserts IsGreatest of this image at 2δ_4 (thm_III_2_iii), the blind asserts IsMaxOn on the same domain; a set with a greatest element has that element as sSup. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.deltaR",
+      "justification": "division_operator (Spec.lean:299, `⨆ u ∈ Set.Ioo (-(π / 2)) (π / 2),`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless. Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless. Division by a nonconstant real that is nonzero in range: cn > 0 for p ≠ 0 (be); 1 - δ_4 > 0 since δ_4 < 0.0031 (c_4); cos(π/n) - cos(2π/n) > 0 and sin(3π/2n)·sin(π/2n) > 0 for n ≥ 3; cos u > 0 on (-π/2, π/2) (δ_r); 3π + u > 0 on (-π/2, 0] (δ_4); q^k > 0 (Jordan). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.exactConePunct",
+      "justification": "division_operator (Spec.lean:192, `def exactConePunct (n j : ℕ) : Set (Fin (n / 2) → ℝ) :=`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.exactPunct",
+      "justification": "division_operator (Spec.lean:189, `def exactPunct (n : ℕ) : Set (Fin (n / 2) → ℝ) := ofCoeffs n ⁻¹' (exactSet n \\ {0})`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.faceF0",
+      "justification": "division_operator (Spec.lean:181, `def faceF0 (n : ℕ) : Set (Fin (n / 2) → ℝ) :=`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.faceFm",
+      "justification": "division_operator (Spec.lean:177, `def faceFm (n : ℕ) : Set (Fin (n / 2) → ℝ) :=`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.hyperplaneH",
+      "justification": "division_operator (Spec.lean:164, `{p | ∃ c : Fin (n / 2) → ℝ, p = ofCoeffs n c ∧`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless. Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.hyperplaneH",
+      "justification": "nat_truncating_sub (Spec.lean:165, `∑ i : Fin (n / 2), c i * ((n : ℝ) - 2 * ((i.1 : ℝ) + 1)) *`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.il",
+      "justification": "division_operator (Spec.lean:80, `(Finset.range (n / 2 + 1)).sup' Finset.nonempty_range_add_one (fun r => interlaceFun n r p`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.interlaceFun",
+      "justification": "division_operator (Spec.lean:76, `def interlaceFun (n r : ℕ) (p : ℝ[X]) : ℝ := -(1 / 2) * (aeval (theta n ^ r) p).re`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.jordan",
+      "justification": "nat_truncating_sub (Spec.lean:286, `def jordan (k n : ℕ) : ℝ := (n : ℝ) ^ k * ∏ q ∈ n.primeFactors, (1 - ((q : ℝ) ^ k)⁻¹)`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.numComponents",
+      "justification": "junk_value_api (Spec.lean:120, `(connectedComponentIn s '' s).encard`). numComponents uses Set.encard, which is ⊤ for infinite sets (no junk); \"≤ m+1\" and \"= k\" therefore also assert finiteness. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.numL",
+      "justification": "division_operator (Spec.lean:228, `def numL (n j : ℕ) : ℤ := if Even n then ((n / 2 - j : ℕ) : ℤ) - 1 else ((n / 2 - j : ℕ) :`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.numL",
+      "justification": "nat_truncating_sub (Spec.lean:228, `def numL (n j : ℕ) : ℤ := if Even n then ((n / 2 - j : ℕ) : ℤ) - 1 else ((n / 2 - j : ℕ) :`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.numN",
+      "justification": "division_operator (Spec.lean:225, `def numN (n : ℕ) : ℕ := if Even n then n / 2 + 1 else (n - 1) / 2`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.numN",
+      "justification": "nat_truncating_sub (Spec.lean:225, `def numN (n : ℕ) : ℕ := if Even n then n / 2 + 1 else (n - 1) / 2`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.ofCoeffs",
+      "justification": "division_operator (Spec.lean:52, `def ofCoeffs (n : ℕ) (c : Fin (n / 2) → ℝ) : ℝ[X] :=`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.orderSet",
+      "justification": "division_operator (Spec.lean:257, `def orderSet (n d : ℕ) : Finset ℕ := (Finset.Ico 1 (n / 2)).filter fun r => n / Nat.gcd n `). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.pencilTrig",
+      "justification": "division_operator (Spec.lean:293, `(Complex.exp (-((n : ℂ) * (θ : ℂ) / 2) * Complex.I) *`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.problem8_negative",
+      "justification": "division_operator (Spec.lean:885, `¬ Asymptotics.IsBigO atTop (fun n : ℕ => be n (tgcd n k)) (fun n : ℕ => (1 : ℝ) / n)`). Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.ridgeR",
+      "justification": "division_operator (Spec.lean:185, `def ridgeR (n k : ℕ) : Set (Fin (n / 2) → ℝ) :=`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.ridgeR",
+      "justification": "nat_truncating_sub (Spec.lean:186, `{u | u ∈ cubeB n ∧ ∀ i : Fin (n / 2), (i.1 + 1 = k ∨ i.1 = k) → u i = cosNode n (n / 2 - k`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.sector",
+      "justification": "division_operator (Spec.lean:85, `{z | ∃ t : ℝ, 0 < t ∧ ∃ φ ∈ Set.Ioo (2 * π * r / n) (2 * π * (r + 1) / n),`). Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.sigmaBasis",
+      "justification": "nat_truncating_sub (Spec.lean:49, `def sigmaBasis (n j : ℕ) : ℝ[X] := X ^ j + X ^ (n - j)`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.sinePoly",
+      "justification": "division_operator (Spec.lean:123, `def sinePoly (n : ℕ) : ℝ[X] := ∑ j ∈ Finset.Ioo 0 n, C (Real.sin (j * π / n)) * X ^ j`). Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.takenSlots",
+      "justification": "division_operator (Spec.lean:261, `def takenSlots (n d : ℕ) : Finset ℕ := (orderSet n d).biUnion fun r => {n / 2 - r - 1, n /`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.takenSlots",
+      "justification": "nat_truncating_sub (Spec.lean:261, `def takenSlots (n d : ℕ) : Finset ℕ := (orderSet n d).biUnion fun r => {n / 2 - r - 1, n /`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.theta",
+      "justification": "division_operator (Spec.lean:59, `def theta (n : ℕ) : ℂ := Complex.exp (2 * (π : ℂ) * Complex.I / (n : ℂ))`). Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_a",
+      "justification": "division_operator (Spec.lean:775, `(∀ α θ : ℝ, (∀ z : ℤ, θ ≠ 2 * π * z / n) →`). Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless. Real.cot inside is cos/sin with junk 0 at poles; the arguments used avoid the poles (off-grid hypothesis in III.1(a); (2πr±π)/n in III.1(c); (π-u)/4 ∈ [π/4, 3π/8) in δ_4). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_a",
+      "justification": "nat_truncating_sub (Spec.lean:776, `pencilTrig n k α θ = 2 * (α - il n (tgcd n k)) * Real.cos (n * θ / 2) +`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_b",
+      "justification": "division_operator (Spec.lean:788, `(1 / n : ℝ) ≤ cn n (tgcd n k) ∧`). Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_b",
+      "justification": "nat_truncating_sub (Spec.lean:790, `((il n (tgcd n k) : ℝ) : EReal) - (⨅ r : Fin n, deltaR n k r) ∧`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_c",
+      "justification": "division_operator (Spec.lean:801, `(hpos : 0 < cotSum n k ((2 * π * r - π) / n)) (hneg : cotSum n k ((2 * π * r + π) / n) < 0`). Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless. Real.cot inside is cos/sin with junk 0 at poles; the arguments used avoid the poles (off-grid hypothesis in III.1(a); (2πr±π)/n in III.1(c); (π-u)/4 ∈ [π/4, 3π/8) in δ_4). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_c",
+      "justification": "junk_value_api (Spec.lean:806, `∃ αc : ℝ, αc = il n (tgcd n k) - (deltaR n k r).toReal ∧ (1 / n : ℝ) ≤ αc ∧`). EReal.toReal is applied to δ_r only in a conjunction that asserts δ_r ≠ ⊤ and δ_r ≠ ⊥, so the value is genuine. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_c",
+      "justification": "nat_truncating_sub (Spec.lean:801, `(hpos : 0 < cotSum n k ((2 * π * r - π) / n)) (hneg : cotSum n k ((2 * π * r + π) / n) < 0`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_i",
+      "justification": "division_operator (Spec.lean:815, `(94 / 100000 : ℝ) < be (4 * p) (tgcd (4 * p) 1) ∧ (1 / 1100 : ℝ) < 94 / 100000`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_i_ii",
+      "justification": "division_operator (Spec.lean:831, `(94 / 100000 : ℝ) < be (4 * p) (tgcd (4 * p) 1)`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_ii",
+      "justification": "division_operator (Spec.lean:820, `(184 / 100000 : ℝ) < be (4 * p) (tgcd (4 * p) 1)`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_ii_fails",
+      "justification": "division_operator (Spec.lean:825, `be (4 * 17) (tgcd (4 * 17) 1) ≤ 184 / 100000 ∧`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_iii",
+      "justification": "division_operator (Spec.lean:837, `IsGreatest ((fun u : ℝ => Real.tan u * (8 / (3 * π + u) - Real.cot ((π - u) / 4) -`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless. Division by a nonconstant real that is nonzero in range: cn > 0 for p ≠ 0 (be); 1 - δ_4 > 0 since δ_4 < 0.0031 (c_4); cos(π/n) - cos(2π/n) > 0 and sin(3π/2n)·sin(π/2n) > 0 for n ≥ 3; cos u > 0 on (-π/2, π/2) (δ_r); 3π + u > 0 on (-π/2, 0] (δ_4); q^k > 0 (Jordan). Harmless. Real.cot inside is cos/sin with junk 0 at poles; the arguments used avoid the poles (off-grid hypothesis in III.1(a); (2πr±π)/n in III.1(c); (π-u)/4 ∈ [π/4, 3π/8) in δ_4). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_iii",
+      "justification": "nat_truncating_sub (Spec.lean:837, `IsGreatest ((fun u : ℝ => Real.tan u * (8 / (3 * π + u) - Real.cot ((π - u) / 4) -`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_iv",
+      "justification": "division_operator (Spec.lean:847, `(17 / 10000 : ℝ) < be (4 * p) (tgcd (4 * p) 1)`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_limsup",
+      "justification": "division_operator (Spec.lean:854, `¬ Asymptotics.IsBigO atTop (fun n : ℕ => be n (tgcd n 1)) (fun n : ℕ => (1 : ℝ) / n) ∧`). Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_2_limsup",
+      "justification": "nat_truncating_sub (Spec.lean:853, `(∀ ε : ℝ, 0 < ε → ∃ᶠ n in atTop, cFour - ε < be n (tgcd n 1)) ∧ 0 < cFour ∧`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_3",
+      "justification": "division_operator (Spec.lean:860, `(15 / 1000 : ℝ) * ((4 : ℝ) ^ k)⁻¹ < be (2 ^ m) (tgcd (2 ^ m) k) ∧`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_4",
+      "justification": "division_operator (Spec.lean:873, `(fun p : ℕ => be (2 * p) (tgcd (2 * p) 1) - 2 * π ^ 2 / (9 * (p : ℝ) ^ 4))`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless. Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_4",
+      "justification": "nat_truncating_sub (Spec.lean:873, `(fun p : ℕ => be (2 * p) (tgcd (2 * p) 1) - 2 * π ^ 2 / (9 * (p : ℝ) ^ 4))`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_1",
+      "justification": "division_operator (Spec.lean:507, `(interlaceFun n 0 (Phi n u) = 1 ↔ ∃ i : Fin (n / 2), i.1 + 1 = n / 2 ∧ u i = 1) ∧`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_2_a_cones",
+      "justification": "division_operator (Spec.lean:528, `theorem thm_II_2_a_cones (n : ℕ) (hn : 2 ≤ n) (j : ℕ) (hj : j ≤ n / 2) :`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_2_b",
+      "justification": "division_operator (Spec.lean:541, `(⋃ r ∈ Finset.Ico 1 (n / 2), (certCone n r ∩ hyperplaneH n r)) ∧`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_2_b",
+      "justification": "nat_truncating_sub (Spec.lean:550, `Phi n '' ridgeR n (n / 2 - r) = certCone n r ∩ hyperplaneH n r ∩ IstarBdry n`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a",
+      "justification": "division_operator (Spec.lean:560, `(ContinuousMap.HomotopyEquiv (exactPunct n) (sphereS ((numN n + 1) / 3 - 1))))`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a",
+      "justification": "nat_truncating_sub (Spec.lean:560, `(ContinuousMap.HomotopyEquiv (exactPunct n) (sphereS ((numN n + 1) / 3 - 1))))`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_boundary_cones",
+      "justification": "division_operator (Spec.lean:579, `(Even n → certCone n (n / 2) \\ {0} ⊆ exactSet n ∧`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_connected",
+      "justification": "division_operator (Spec.lean:624, `((∀ j : ℕ, j ≤ n / 2 → IsPathConnected (exactConePunct n j)) ↔`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_middle",
+      "justification": "division_operator (Spec.lean:591, `theorem thm_II_3_b_middle (n : ℕ) (hn : 2 ≤ n) (j : ℕ) (hj1 : 1 ≤ j) (hj2 : j < n / 2) :`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_middle",
+      "justification": "nat_truncating_sub (Spec.lean:593, `XA ∩ XB = ridgeR n (n / 2 - j) ∧ ContractibleSpace (ridgeR n (n / 2 - j)) ∧`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_odd_last",
+      "justification": "division_operator (Spec.lean:585, `Nonempty (ContinuousMap.HomotopyEquiv (exactConePunct n (n / 2)) (indPath (n / 2 - 1)))`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_odd_last",
+      "justification": "nat_truncating_sub (Spec.lean:585, `Nonempty (ContinuousMap.HomotopyEquiv (exactConePunct n (n / 2)) (indPath (n / 2 - 1)))`). Genuine ℕ subtraction whose minuend is ≥ the subtrahend in every use (bounds from the binders/definitions: j ≤ n, i < m, 1 ≤ k ≤ m - 1, j ≤ m, t ≥ 2, N ≥ 2 on that branch, odd n ≥ 3, k ≥ 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_b_types",
+      "justification": "division_operator (Spec.lean:604, `theorem thm_II_3_b_types (n : ℕ) (hn : 2 ≤ n) (j : ℕ) (hj : j ≤ n / 2) :`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_a",
+      "justification": "division_operator (Spec.lean:668, `(∀ r : ℕ, 1 ≤ r → r ≤ q / 2 → ∀ p ∈ certCone q 0 ∩ certCone q r, IsRatPoly p → p = 0) ∧`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_eight",
+      "justification": "division_operator (Spec.lean:731, `il 8 poly8 = 5 / 2 + 2 * Real.sqrt 2 ∧ cn 8 poly8 = 5 / 2 + 2 * Real.sqrt 2 ∧`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_eight",
+      "justification": "junk_value_api (Spec.lean:731, `il 8 poly8 = 5 / 2 + 2 * Real.sqrt 2 ∧ cn 8 poly8 = 5 / 2 + 2 * Real.sqrt 2 ∧`). Real.sqrt is applied to the positive literals 2 and 5 only; the negative-argument junk value is never reached. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_family",
+      "justification": "division_operator (Spec.lean:704, `(takenSlots n d).card = d.totient ∧ 1 ≤ n / 2 - d.totient ∧`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_family",
+      "justification": "nat_truncating_sub (Spec.lean:704, `(takenSlots n d).card = d.totient ∧ 1 ≤ n / 2 - d.totient ∧`). m - φ(d) is ℕ subtraction but 1 ≤ m - φ(d) is asserted, so truncation could only make the claim false, never trivial. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_single_ray",
+      "justification": "division_operator (Spec.lean:719, `2 ^ a / 2 - (2 ^ a).totient = 0 ∧ (2 ^ a).totient = 2 ^ a / 2 ∧`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_b_single_ray",
+      "justification": "nat_truncating_sub (Spec.lean:719, `2 ^ a / 2 - (2 ^ a).totient = 0 ∧ (2 ^ a).totient = 2 ^ a / 2 ∧`). 2^a/2 - φ(2^a) = 0 in ℕ says only 2^a/2 ≤ φ(2^a); the next conjunct (2 ^ a).totient = 2 ^ a / 2 states the equality, so the truncation no longer weakens the claim. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_1_asymptotic",
+      "justification": "division_operator (Spec.lean:415, `Asymptotics.IsBigO atTop (fun n : ℕ => BE n - (4 / (3 * π ^ 2) * (n : ℝ) ^ 2 - 7 / 9))`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless. Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_1_asymptotic",
+      "justification": "nat_truncating_sub (Spec.lean:415, `Asymptotics.IsBigO atTop (fun n : ℕ => BE n - (4 / (3 * π ^ 2) * (n : ℝ) ^ 2 - 7 / 9))`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_1_attained",
+      "justification": "division_operator (Spec.lean:402, `cn n (sinePoly n) = (1 / 2) * Real.tan (π / (2 * n)) ∧`). Real/complex division by nonzero literals (2, 10, 1000, 10000, 100000, 1100, π-multiples). Harmless. Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless. Division by a nonconstant real that is nonzero in range: cn > 0 for p ≠ 0 (be); 1 - δ_4 > 0 since δ_4 < 0.0031 (c_4); cos(π/n) - cos(2π/n) > 0 and sin(3π/2n)·sin(π/2n) > 0 for n ≥ 3; cos u > 0 on (-π/2, π/2) (δ_r); 3π + u > 0 on (-π/2, 0] (δ_4); q^k > 0 (Jordan). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_1_attained",
+      "justification": "nat_truncating_sub (Spec.lean:403, `il n (sinePoly n) = Real.sin (π / n) / (2 * (Real.cos (π / n) - Real.cos (2 * π / n)))`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_1_value",
+      "justification": "division_operator (Spec.lean:392, `BE n = (1 + Real.cos (2 * π / n)) / (Real.cos (π / n) - Real.cos (2 * π / n)) ∧`). Real/complex division by n ≥ 2 (or p prime, 2p, 4p) in every range; where n = 0 is possible (1/n, (n²)⁻¹, 1/n^5) it is only under atTop / atTop ⊓ primes, which ignores finitely many points. Harmless. Division by a nonconstant real that is nonzero in range: cn > 0 for p ≠ 0 (be); 1 - δ_4 > 0 since δ_4 < 0.0031 (c_4); cos(π/n) - cos(2π/n) > 0 and sin(3π/2n)·sin(π/2n) > 0 for n ≥ 3; cos u > 0 on (-π/2, π/2) (δ_r); 3π + u > 0 on (-π/2, 0] (δ_4); q^k > 0 (Jordan). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_1_value",
+      "justification": "nat_truncating_sub (Spec.lean:392, `BE n = (1 + Real.cos (2 * π / n)) / (Real.cos (π / n) - Real.cos (2 * π / n)) ∧`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_2_sharp",
+      "justification": "division_operator (Spec.lean:481, `(∃ p ∈ Tspace n, p ≠ 0 ∧ numComponents (circleSet n p) = ((n / 2 + 1 : ℕ) : ℕ∞) ∧`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_I_2_upper",
+      "justification": "division_operator (Spec.lean:473, `numComponents (circleSet n p) ≤ ((n / 2 + 1 : ℕ) : ℕ∞) ∧`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.upperRoots",
+      "justification": "division_operator (Spec.lean:65, `def upperRoots (n : ℕ) : Set ℂ := {z | ∃ r : ℕ, r ≤ n / 2 ∧ z = theta n ^ r}`). ℕ division by 2, 3 or an exact divisor: m = ⌊n/2⌋, ⌊q/2⌋, ⌊(t+1)/3⌋, (n-1)/2 for odd n, n/gcd(n,r), n/c with c ∣ n — floor is the intended meaning (Definitions: m := ⌊n/2⌋). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.wedgeDim",
+      "justification": "division_operator (Spec.lean:235, `def wedgeDim (n j : ℕ) : ℕ := (((j : ℤ) - 1 + numL n j) / 3).toNat`). ℤ division by 3 in WedgeCase/wedgeDim is exact under the guarding congruences j ≡ 1, L ≡ 0 (mod 3). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.wedgeDim",
+      "justification": "nat_truncating_sub (Spec.lean:235, `def wedgeDim (n j : ℕ) : ℕ := (((j : ℤ) - 1 + numL n j) / 3).toNat`). Flagged as ℕ subtraction but the subtraction is in ℝ, ℤ, EReal or ℝ[X] (no truncation). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.IstarBdry",
+      "justification": "division_operator (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator HDiv.hDiv, HDiv.hDiv at Nat). Hidden ℕ floor division n / 2: the coordinate type Fin (n / 2) → ℝ (m = ⌊n/2⌋, the Definitions' m) inside ofCoeffs n and its preimage/frontier in ℝ^m. Intended (m coordinates); every use has n ≥ 2. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.Phi",
+      "justification": "modulo_operator (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator HMod.hMod, HMod.hMod at Nat). ℕ remainder n % 2 used as an exponent: (X + 1)^(n % 2) is the factor X + 1 exactly when n is odd, as in the text's (x+1)^(n mod 2). Phi n u = (X+1)^(n % 2) ∏ (X² - 2u_i X + 1) - (X^n + 1). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.WedgeCase",
+      "justification": "modulo_operator (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator HMod.hMod, HMod.hMod at Int, HMod.hMod at Nat). ℕ remainder j % 3 = 1 and ℤ remainder numL n j % 3 = 0 (Int.emod, the nonnegative remainder, so ≡ 0 mod 3 is the true divisibility test even when numL n j = -1); together with 1 ≤ (j - 1 + numL)/3 in ℤ this is the text's wedge condition j ≡ 1, L ≡ 0 (mod 3), j - 1 + L ≥ 3. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.coprimeSet",
+      "justification": "modulo_operator (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator HMod.hMod, HMod.hMod at Nat). ℕ remainder n % 2 used as an exponent: (X + 1)^(n % 2) is the factor X + 1 exactly when n is odd, as in the text's (x+1)^(n mod 2). The divisor of X^n + 1 in the gcd condition; the division is exact (X + 1 ∣ X^n + 1 for odd n). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type",
+      "justification": "modulo_operator (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator HMod.hMod, HMod.hMod at Nat). ℕ remainder mod 3 selecting a residue class (t ≡ 0, 1, 2 mod 3), the text's case split for Ind(P_t); ℕ % is the ordinary remainder, no junk. t % 3 = 1 (contractible) and t % 3 ∈ {0, 2} with t ≥ 2 (sphere). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.deltaR",
+      "justification": "junk_value_api (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator iSup). iSup/iInf in EReal, a complete lattice: every family has a genuine supremum/infimum (an empty inner ⨆ over u ∉ Ioo contributes ⊥, the correct value), so there is no junk value; ±∞ are legitimate values the statements handle explicitly. δ_r = ⨆_{u ∈ (-π/2, π/2)} (…)/cos u as an EReal, the text's δ_r ∈ [0, +∞]. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.jordan",
+      "justification": "division_operator (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator Inv.inv, Inv.inv at Real). Real inverse ((q : ℝ) ^ k)⁻¹ for q ∈ n.primeFactors: q is prime, so q ≥ 2 and q^k ≠ 0; this is the text's (1 - q^{-k}) in J_k(n). No x⁻¹ = 0 junk. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_III_1_b",
+      "justification": "junk_value_api (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator iInf). iSup/iInf in EReal, a complete lattice: every family has a genuine supremum/infimum (an empty inner ⨆ over u ∉ Ioo contributes ⊥, the correct value), so there is no junk value; ±∞ are legitimate values the statements handle explicitly. ⨅ r : Fin n, δ_r over a nonempty index (n ≥ 3) is the true minimum in EReal; the statement asserts it < ⊤, and each δ_r > ⊥ (sup over a nonempty interval of reals). Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a",
+      "justification": "modulo_operator (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator HMod.hMod, HMod.hMod at Nat). ℕ remainder mod 3 selecting a residue class (t ≡ 0, 1, 2 mod 3), the text's case split for Ind(P_t); ℕ % is the ordinary remainder, no junk. numN n % 3 = 1 vs ≠ 1 for N = numN n. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_3_a_connected",
+      "justification": "division_operator (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator HDiv.hDiv, HDiv.hDiv at Nat). Hidden ℕ floor division n / 2: the coordinate type Fin (n / 2) → ℝ (m = ⌊n/2⌋, the Definitions' m) inside exactPunct n (coordinates of E(n) \\ {0}), n ≥ 2. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_c",
+      "justification": "division_operator (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator HDiv.hDiv, HDiv.hDiv at Nat). Hidden ℕ floor division n / 2: the coordinate type Fin (n / 2) → ℝ (m = ⌊n/2⌋, the Definitions' m) inside exactPunct n and ofCoeffs n, n ≥ 2. Harmless.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "MandelRobinsBoundingErrorAndExactness.thm_II_4_c_five_seven",
+      "justification": "division_operator (kernel scan, MandelRobinsBoundingErrorAndExactness.Spec; operator HDiv.hDiv, HDiv.hDiv at Nat). Hidden ℕ floor division n / 2: the coordinate type Fin (n / 2) → ℝ (m = ⌊n/2⌋, the Definitions' m) inside exactPunct n and ofCoeffs n, n ∈ {5, 7} (m = 2, 3). Harmless.",
+      "blocking": false
+    }
+  ],
+  "backtranslation": {
+    "sha256": "d3cd2ad727d0aed570d5f16c48f06f6977a7fdaf2309b4bb3e7596849cbb4074",
+    "agreement": "pass"
+  }
+}

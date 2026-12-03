@@ -1,0 +1,1188 @@
+'MandelRobinsBoundingErrorAndExactness.def_Tspace_trim_palindromic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_Tspace_sigma_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_roots_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_pencil_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_il_unity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_il_interlace_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_cn_il_be' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_tgcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_pencilTrig_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_I_1_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_I_1_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_I_1_maximizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_I_1_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_I_1_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_I_1_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cor_I_1_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cor_I_1_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cor_I_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cor_I_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_I_2_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_I_2_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_I_2_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_2_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_2_a_cones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_2_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_a_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_b_boundary_cones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_b_odd_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_b_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_b_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_b_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_c_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_c_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_single_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_c_five_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cor_II_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cor_II_4_1_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_1_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_1_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_1_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_ii_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_i_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_iv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_3_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.problem8_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_mem_Tspace_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_coeff_eq_zero_of_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_symm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_natDegree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sigmaBasis_mem_Tspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_mem_Tspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_toCoeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.toCoeffs_ofCoeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_pow_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_pow_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_pow_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_pow_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_pow_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_pow_add_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.aeval_theta_pow_ofCoeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.aeval_theta_pow_im_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_ofCoeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_C_mul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_pow_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sum_theta_pow_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sum_aeval_unityRoots_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_pow_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_pos_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.continuous_il_ofCoeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.frontier_Istar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.IstarBdry_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isCompact_preimage_Istar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosNode_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftTspace_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftTspace_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftTspace_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftTspace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftTspace_Dn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.eq_zero_of_liftEven_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.eq_zero_of_liftTspace_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.polyOfVec_natDegree_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.polyOfVec_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftTspaceLin_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosPoly_natDegree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftTspace_cosPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosPoly_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosPoly_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosPoly_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Dn_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Dn_leadingCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.kappaNR_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.aeval_theta_pow_liftTspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Dn_eval_cosNode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Dn_eval_cosNode_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_eq_neg_div_Dn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.quad_circleRooted_of_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_of_prod_quad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_of_cosPoly_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exists_real_roots_of_circleRooted_liftEven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosPoly_pencil_natDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosPoly_pencil_leadingCoeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_pencil_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.eval_prod_X_sub_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.continuous_prod_quad_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.continuous_prod_linear_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exists_root_tuple_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_pencil_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Phi_add_X_pow_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencil_Phi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Phi_eq_liftTspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Phi_cosPoly_natDegree_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Phi_mem_Tspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosPoly_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_Phi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Dn_eval_cosNode_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sign_prod_cosNode_sub_cubeB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cubeB_factor_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cubeB_factor_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_Phi_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_Phi_eq_one_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Phi_mem_Istar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.eq_of_prod_X_sub_C_eq_of_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cubeB_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Phi_injOn_cubeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exists_strict_interlacing_roots_of_gt_il' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Phi_surj_Istar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.continuous_toCoeffs_Phi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.frontier_cubeB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_of_il_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_le_il' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pos_lower_bound_of_circleRooted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_pos_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_C_mul_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencil_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.be_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_pencil_of_ge_cn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sector_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.aeval_inv_palindromic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencil_palindromic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.strictlyAngleInterlaces_iff_il_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftEven_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftEven_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftEven_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftEven_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exp_sq_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exp_quad_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exp_add_one_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.aeval_exp_liftEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.eq_of_aeval_exp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.prod_quad_eq_liftEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.liftTspace_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tNode0_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tNode0_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.quad_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.quad_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X_pow_add_one_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X_pow_add_one_eq_liftEven_Dn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.targetBE_eq_sin_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.targetBE_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sinePoly_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sinePoly_mem_Tspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sinePoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.quad_mul_sinePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.quad_dvd_X_pow_add_one_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_quad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_sinePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_sinePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_sinePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.be_sinePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exists_monotone_reordering' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.countP_lt_roots_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlacing_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.mul_cos_le_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sin_div_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sin_sub_div_sin_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_sub_sq_div_two_le_cos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.subcase_A2_strict_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.prod_Ico_div_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.prod_Ico_succ_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.coeff_comp_neg_X_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.comp_neg_X_mem_Tspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_comp_neg_X_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_comp_neg_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_comp_neg_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.be_comp_neg_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.be_le_targetBE_and_uniqueness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cos_le_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sin_le_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cos_ge_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.polynomial_gcd_eq_of_bezout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cos_pi_div_five_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencil_neg_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.mem_circleSet_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_circleSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.abs_lower_bound_of_mem_circleSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isClosed_circleSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isClosed_connectedComponentIn_of_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Ici_cn_subset_circleSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Iic_neg_cn_subset_circleSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.numComponents_two_rays' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.numComponents_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.wronskian_rootMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exists_reduced_coprime_pencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.local_loss_le_wronskian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exists_losesRight_of_right_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exists_losesLeft_of_left_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosNode_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosNode_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exactSubcomplex_subset_cubeB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isClosed_cubeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isClosed_unitCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isClosed_faceFm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isClosed_faceF0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isClosed_ridgeR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isClosed_exactSubcomplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cubeBHomeoUnitCube_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cubeBHomeoUnitCube_eq_one_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.contractibleSpace_of_convex_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.contractibleSpace_faceFm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.contractibleSpace_faceF0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.contractibleSpace_ridgeR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cubicalFaceCenter_mem_face' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cubicalFaceCenter_mem_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.realizationIsoHomeo_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exactSubcomplex_homotopyEquiv_indPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exactPunct_classification_of_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.odd_last_slice_homotopyEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.middleXA_subset_cubeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.middleXB_subset_cubeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isClosed_middleXA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isClosed_middleXB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.middleXA_union_XB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.middleXA_inter_XB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.middle_slice_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exactConePunct_types_of_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exactConePunct_connected_of_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exactCube_subset_cubeB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.exactCube_subset_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosNode_half_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosNode_half_gt_neg_one_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.quad_map_complex_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.rootMultiplicity_quad_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.rootMultiplicity_X_add_one_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.rootMultiplicity_prod_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.eq_theta_pow_or_conj_of_norm_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isInterlaceCert_theta_pow_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isInterlaceCert_theta_pow_sub_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.rootMultiplicity_Phi_pencil_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.coeff_comp_neg_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencil_leadingCoeff_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_eq_one_of_mem_exactCube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_lt_one_of_notMem_exactCube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.two_theta_mul_deriv_pencil_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.hyperplaneH_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.hyperplaneH_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.certCone_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.certCone_C_mul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.certConeHalf_C_mul_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.mem_ridgeR_iff_Phi_mem_certCone_inter_H' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.PointedWedge.continuous_inl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.PointedWedge.continuous_inr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.PointedWedge.lift_inl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.PointedWedge.lift_inr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.sphereS_zero_homeomorph_fin2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.isPathConnected_sphereS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.isPathConnected_wedgeS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.homotopyEquiv_pathConnectedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.homotopyEquiv_isPathConnected_of_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.homotopyEquiv_isPathConnected_of_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.homotopyEquiv_empty_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.eq_of_continuousOn_discrete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.homotopyEquiv_fin_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.not_isConnected_of_homotopyEquiv_fin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.not_isPathConnected_of_homotopyEquiv_fin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.continuous_scale_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.mem_indPath_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.mem_indPathJoin_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPath_coord_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPath_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPathRevHomeo_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPathJoinCommHomeo_inl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPathJoinCommHomeo_inr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPathJoinRevLeftHomeo_inl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPathJoinZeroLeft_inr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPathJoinZeroRight_inl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPath_zero_eq_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.joinWeightL_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.joinWeightR_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.joinWeightL_add_joinWeightR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.continuous_joinWeightL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.continuous_joinWeightR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.continuous_joinNormL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.continuous_joinNormR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.continuous_joinEuclid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.continuous_projEuclidR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.continuous_projEuclidL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.projEuclidR_joinEuclid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.projEuclidL_joinEuclid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.joinEuclid_proj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.joinEuclid_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.projEuclid_norm_sq_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPath_pointed_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPathJoin_pointed_inr0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.PartII.indPathJoin_pointed_inl_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_iff_exists_rat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_of_map_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_cyclotomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isPrimitiveRoot_theta_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cyclotomic_dvd_of_aeval_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cyclotomic_sq_dvd_of_rootMultiplicity_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_homotopyEquiv_unit_sphereS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_homotopyEquiv_unit_wedgeS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_homotopyEquiv_sphereS_wedgeS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_one_eq_totient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_one_arg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_mul_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sum_divisors_jordan_prime_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sum_divisors_jordan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sum_properDivisors_jordan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tgcd_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tgcd_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tgcd_mem_Tspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.aeval_Tspace_palindromic_im_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencilTrig_eq_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencilTrig_add_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencilTrig_sub_pencilTrig' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencilTrig_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tgcd_eq_jordan_double_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.geom_sum_cot_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotangent_identity_off_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencilTrig_on_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_tgcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_tgcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_pow_isPrimitiveRoot_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_noncoprime_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_no_pole_of_coprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_integrand_coprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_eq_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_ge_of_coprime_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_two_pi_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencil_tgcd_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencil_tgcd_coeff_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencil_tgcd_coeff_pred' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.vieta_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_of_lt_iInf_deltaR' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_set_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_sector_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_sector_strictAntiOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_attained_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.single_sector_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_ge_il_sub_deltaR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_isRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_two_pi_div_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_ne_zero_of_coprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.be_gt_of_deltaR_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_add_nat_mul_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_add_int_mul_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_pi_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_two_pi_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_pi_div_two_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_pi_div_two_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_pi_div_four_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_pi_div_four_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.properDivisors_four_mul_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_one_four_mul_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_four_mul_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_four_mul_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_four_mul_prime_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_four_mul_prime_noncoprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.coprime_four_mul_prime_cases' depends on axioms: [propext, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_four_mul_prime_other_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sin_le_self_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cos_ge_one_sub_sq_div_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sin_ge_sub_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cos_le_taylor4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sin_le_taylor5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cos_ge_taylor6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sin_ge_taylor7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cos_le_taylor8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sin_le_taylor9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cos_ge_taylor10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sin_ge_taylor11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cos_le_taylor12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sin_le_taylor13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.lt_tan_of_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tan_le_div_of_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_lt_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_ge_inv_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.strictMonoOn_tan_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.strictAntiOn_cot_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tan_ge_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tan_le_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_ge_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cot_le_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_mem_Tspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X_mem_Tspace_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X2_add_X_mem_Tspace_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_mem_Tspace_nonpalindromic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_mem_Tspace_nontrim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Tspace_two_eq_C_mul_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.darga_X_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.darga_X2_add_X_ne_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sigmaBasis_four_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sigmaBasis_four_one_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_two_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_two_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.ofCoeffs_two_one_ne_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencil_two_X_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencil_two_X_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_two_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.theta_four_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.neg_one_mem_unityRoots_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_unityRoots_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_mem_upperRoots_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.neg_I_notMem_upperRoots_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosNode_two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosNode_two_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cosNode_four_one_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_X2_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_circleRooted_X_sub_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_circleRooted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_two_zero_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_two_one_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_two_zero_X_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.interlaceFun_two_C_mul_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_two_C_mul_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_two_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_two_X_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.I_mem_sector_two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_notMem_sector_two_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.neg_I_mem_sector_two_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.strictlyAngleInterlaces_two_X2_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_strictlyAngleInterlaces_two_X2_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isInterlaceCert_two_X_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_isInterlaceCert_two_X_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.circleRooted_pencil_two_C_mul_X_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_two_C_mul_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_two_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cn_two_X_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.be_two_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.be_two_X_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.beSet_two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_mem_beSet_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_notMem_beSet_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.BE_two_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.BE_two_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X_mem_exactSet_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_notMem_exactSet_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_mem_circleSet_two_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_circleSet_two_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.numComponents_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.numComponents_univ_ne_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sinePoly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.sinePoly_two_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X_mem_coprimeSet_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_coprimeSet_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isRatPoly_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_isRatPoly_sqrt2_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X_mem_Istar_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.four_X_notMem_Istar_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.preimage_Istar_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.two_X_mem_IstarBdry_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_IstarBdry_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X_mem_certCone_two_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X_notMem_certCone_two_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X_mem_certConeHalf_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_certConeHalf_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_mem_foicFace_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X_notMem_foicFace_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isFoicFace_certCone_two_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_isFoicFace_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.hasRatExact_certCone_two_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_hasRatExact_singleton_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isMinRatExactFace_certCone_two_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_isMinRatExactFace_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_mem_hyperplaneH_four_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.X3_add_X_notMem_hyperplaneH_four_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_mem_cubeB_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.two_notMem_cubeB_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Phi_two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.Phi_two_one_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_mem_faceFm_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_faceFm_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.neg_one_mem_faceF0_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_notMem_faceF0_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_mem_ridgeR_four_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_notMem_ridgeR_four_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_mem_exactPunct_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_exactPunct_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_mem_exactConePunct_two_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_notMem_exactConePunct_two_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_mem_realization_fin1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_realization_fin1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.indComplex_path2_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_indComplex_path2_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_mem_indPath_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.half_notMem_indPath_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.inl_mem_indPathJoin_one_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_indPathJoin_one_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.single_mem_sphereS_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_notMem_sphereS_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.zero_mem_wedgeS_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.three_notMem_wedgeS_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.numN_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.numN_six_ne_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.numL_six_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.numL_six_one_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.wedgeCase_ten_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_wedgeCase_four_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_wedgeCase_ten_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.wedgeDim_ten_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.wedgeDim_ten_one_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.nine_four_mem_badPairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.eight_one_notMem_badPairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.poly6_isolated_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.poly6_perturbed_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_two_mem_triangle6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.three_two_notMem_triangle6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.origin_mem_tripod6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isolated_notMem_tripod6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.orderSet_six_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_notMem_orderSet_six_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.takenSlots_six_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.two_notMem_takenSlots_six_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.isFamilyPoint_four_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.not_isFamilyPoint_four_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.poly8_coeff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.poly8_coeff_four_ne_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.gcdPoly_four_coeff_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.gcdPoly_four_coeff_one_ne_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.trimPoly_two_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.trimPoly_two_quad_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tgcd_four_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.tgcd_four_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_one_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_one_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.jordan_one_six_ne_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_four_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_four_one_pi_div_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cotSum_four_one_pi_div_two_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.il_four_tgcd_four_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencilTrig_four_one_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencilTrig_four_one_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.pencilTrig_four_one_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.three_le_deltaR_four_one_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_four_one_zero_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.one_le_deltaR_four_one_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_four_one_one_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaR_four_one_one_eq_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaFour_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaFour_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.deltaFour_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cFour_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cFour_ne_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_Tspace_trim_palindromic_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_Tspace_sigma_basis_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.def_roots_nodes_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.def_pencil_degree_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_il_unity_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_il_interlace_formula_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.def_cn_il_be_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.def_indPath_homotopy_type_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.def_tgcd_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.def_pencilTrig_delta_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_I_1_value_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_I_1_attained_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_I_1_maximizers_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.cor_I_2_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.cor_I_3_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_I_2_upper_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_I_2_sharp_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_I_2_small_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_1_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_2_a_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_2_a_cones_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_2_b_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_a_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_a_connected_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_b_boundary_cones_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_b_odd_last_nonvacuous' depends on axioms: [propext]
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_b_middle_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_3_b_types_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_a_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_exist_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_order_nonvacuous' depends on axioms: [propext]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_four_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_family_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_b_single_ray_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_c_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_II_4_c_five_seven_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.cor_II_4_1_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.cor_II_4_1_edges_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_III_1_a_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_III_1_b_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_III_1_c_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_i_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_ii_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_i_ii_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_2_iv_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MandelRobinsBoundingErrorAndExactness.thm_III_3_nonvacuous' does not depend on any axioms
+'MandelRobinsBoundingErrorAndExactness.thm_III_3_limsup_nonvacuous' does not depend on any axioms

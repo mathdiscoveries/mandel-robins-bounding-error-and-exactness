@@ -1,0 +1,30 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "MandelRobinsBoundingErrorAndExactness/fidelity.json",
+      "source_sha256": "58a3193e2677148d1978dd5ac27a8b4db79743e2087340b30cea750ad4751e01",
+      "source_lines": 2881,
+      "reader_sha256": "10465f8c325ca201099342baaa946b6675a60a2dbd0614e6e37ad2e1c1ea7ab9",
+      "reader_lines": 1413,
+      "summary": "148 excluded-module rows removed; 13 internal workflow fields removed; 1 text field normalized"
+    },
+    {
+      "path": "MandelRobinsBoundingErrorAndExactness/receipt.json",
+      "source_sha256": "a5eccbf322e0c8c2725c79905f74dff16fd893af5d1200b1c831109aefb8eed9",
+      "source_lines": 17411,
+      "reader_sha256": "1580651922d65a577d44c6d4857b40aeeb01cba778f7b1f2df3e9334052e5572",
+      "reader_lines": 12437,
+      "summary": "284 excluded-module rows removed; 9 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "2d340f5b6ad29194438912387b22b5e150bc0d35a9d980c0e451f61fe5adce90",
+      "source_lines": 18,
+      "reader_sha256": "745a66dd8af840ad2a5fc00c18fb55ad8afb4a34201ff57342eb23fb40b55071",
+      "reader_lines": 20,
+      "summary": "reader checksum note added"
+    }
+  ]
+}
