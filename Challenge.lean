@@ -525,7 +525,7 @@ theorem thm_II_2_a (n : ℕ) (hn : 2 ≤ n) (p : ℝ[X]) (hp : p ∈ Tspace n) (
 /-- Theorem II.2(a), remark on M-R p. 39: `E(n) ∩ C_j` is the union of the pieces
 `C_j ∩ C_0`, `C_j ∩ C_{n/2}` and `C_j ∩ C_r ∩ H_r` (`1 ≤ r ≤ m - 1`), every nonzero point of
 which carries a double interlace certificate. -/
-theorem thm_II_2_a_cones (n : ℕ) (hn : 2 ≤ n) (j : ℕ) (hj : j ≤ n / 2) :
+theorem thm_II_2_a_cones (n : ℕ) (hn : 2 ≤ n) (j : ℕ) (_hj : j ≤ n / 2) :
     exactSet n ∩ certCone n j = (certCone n j ∩ certCone n 0) ∪ (certCone n j ∩ certConeHalf n) ∪
       (⋃ r ∈ Finset.Ico 1 (n / 2), (certCone n j ∩ certCone n r ∩ hyperplaneH n r)) ∧
     ∀ p ∈ exactSet n ∩ certCone n j, p ≠ 0 → ∃ ω : ℂ, IsInterlaceCert n p ω ∧
