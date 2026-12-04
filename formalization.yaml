@@ -38,6 +38,16 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/mandel-robins-bounding-error-and-exactness."
+  - title: "Dragging the roots of a polynomial to the unit circle"
+    authors:
+      - "Arnaldo Mandel"
+      - "Sinai Robins"
+    id: "https://arxiv.org/abs/1908.03208"
+    type: paper
+    location: "arXiv:1908.03208v3 (19 September 2019)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definitions of darga, real trim palindromic space T(n), sigma-basis, pencil p_alpha, interlace number il(p) (Theorem 4.2), circle number cn(p), bounding error be(p) and BE(n), exact locus E(n)."
 
 related_formalizations: []
 

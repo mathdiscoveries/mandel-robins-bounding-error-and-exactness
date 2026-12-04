@@ -13,6 +13,10 @@ Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **Arnaldo Mandel and Sinai Robins**, *"Dragging the roots of a polynomial to the unit circle"* (`https://arxiv.org/abs/1908.03208`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definitions of darga, real trim palindromic space T(n), sigma-basis, pencil p_alpha, interlace number...
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after this package is submitted.
