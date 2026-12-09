@@ -205,3 +205,5 @@ alignment:
       informal: "Theorem III.4: as `p → ∞` through primes, with `n = 2p`, `be(tgcd_{2p}) = 2π²/(9p⁴) + O(p^{-5}) = 32π²/(9n⁴) + O(n^{-5})`."
     - name: "problem8_negative"
       informal: "Part III on Problem 8: the gcd polynomials are never exact for `n ≥ 3`, `k ≥ 1` (and fail it at `n = 2`), and `be(tgcd_n^(k)) = O(1/n)` fails for every `k ≥ 1`."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Arnaldo Mandel and cited authors in sources."

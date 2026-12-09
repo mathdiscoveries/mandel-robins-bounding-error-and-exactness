@@ -15,7 +15,7 @@ lake build
 
 ## Prior Work and Antecedents
 
-- **Arnaldo Mandel and Sinai Robins**, *"Dragging the roots of a polynomial to the unit circle"* (`https://arxiv.org/abs/1908.03208`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definitions of darga, real trim palindromic space T(n), sigma-basis, pencil p_alpha, interlace number...
+- **Arnaldo Mandel, Sinai Robins**, *"Dragging the roots of a polynomial to the unit circle"* ([arXiv:1908.03208](https://arxiv.org/abs/1908.03208)) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definitions of darga, real trim palindromic space T(n), sigma-basis, pencil p_alpha, interlace number il(p) (Theorem 4.2), circle number cn(p), bounding error be(p) and BE(n), exact locus E(n).
 
 ## Provenance and Review Status
 
