@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Mandel-Robins bounding error, exactness, and topology of real-rooted and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10)"
+  name: "Mandel-Robins bounding error, exactness, and topology of real trim palindromic and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10)"
   description: >-
     Resolves Problems 1, 2, 8, and 10 and partially resolves Problem 4 of Mandel
     and Robins (arXiv:1908.03208v3) on real trim palindromic polynomials T(n)
@@ -26,10 +26,10 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05A05"]
+  msc2020: ["26C10", "30C15", "52B05", "05E45", "11C08"]
 
 sources:
-  - title: "Mandel-Robins bounding error, exactness, and topology of real-rooted and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10)"
+  - title: "Bounding Error, Exactness, and Topology of Real Palindromic and Trimmed GCD Polynomials"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24766121"
@@ -37,7 +37,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24766121"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/mandel-robins-bounding-error-and-exactness."
+    note: "The companion paper (archived preprint at https://doi.org/10.5281/zenodo.24766121). It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/mandel-robins-bounding-error-and-exactness."
   - title: "Dragging the roots of a polynomial to the unit circle"
     authors:
       - "Arnaldo Mandel"
@@ -48,11 +48,29 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definitions of darga, real trim palindromic space T(n), sigma-basis, pencil p_alpha, interlace number il(p) (Theorem 4.2), circle number cn(p), bounding error be(p) and BE(n), exact locus E(n)."
+  - title: "Complexes of directed trees"
+    authors:
+      - "Dmitry N. Kozlov"
+    id: "https://doi.org/10.1006/jcta.1999.2984"
+    type: paper
+    location: "J. Combin. Theory Ser. A 88(1) (1999), 112–122; Zbl 0934.05041"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Classical originator of the homotopy classification of path independence complexes Ind(P_t) = L_t^2 (Lemma 18), reproved from first principles here in def_indPath_homotopy_type as a supporting building block (distinct from this package's new applications to Mandel-Robins exactness loci E(n) \\ {0} and per-cone slices). The publisher JCTA PDF at doi:10.1006/jcta.1999.2984 is paywalled/HTTP 403-gated and was not read directly; bibliographic metadata and attribution were verified via Crossref/OpenAlex and two full-text open-access arXiv papers read in full on 2026-12-11: A. Engström (arXiv:math/0508148, p. 8 & Reference [12]) and D. N. Kozlov (arXiv:math/0210045, Section 1.1)."
+  - title: "Complexes of Directed Trees and Independence Complexes"
+    authors:
+      - "Alexander Engström"
+    id: "https://arxiv.org/abs/math/0508148"
+    type: paper
+    location: "arXiv:math/0508148 (8 August 2005)"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Open-access arXiv:math/0508148 PDF read in full on 2026-12-11 (Section 3, pp. 6–10, Corollary 3.8 and Reference [12]): proves the classical homotopy classification of path independence complexes Ind(P_t) = L_t^2 via the exact suspension recurrence L_t^2 ≃ Σ L_{t-3}^2 and credits D. N. Kozlov (J. Combin. Theory Ser. A 88 (1999), 112–122, Reference [12]) for the k = 2 calculation. Reproved from first principles in pure-kernel Lean 4 in def_indPath_homotopy_type as a supporting building block."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only)."
+  scope: "Lean 4 + Mathlib formalization of all 61 compared theorems: Challenge.lean, Spec.lean, and internal specification-template files hold statement placeholders only, while Solution.lean and all proof files in the audited MandelRobinsBoundingErrorAndExactness library contain zero sorry (0 sorryAx in axioms.out), zero native_decide, and standard axioms only."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -62,23 +80,22 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated review)"
-  notes: "Checked via MandelRobinsBoundingErrorAndExactness/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked locally via MandelRobinsBoundingErrorAndExactness/Verify.lean (656 #print axioms queries across the audited library; Challenge.lean, Spec.lean, and internal specification-template files hold statement placeholders only, while Solution.lean and all proof files contain zero sorry, 0 sorryAx in axioms.out, zero native_decide, and standard axioms only). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 61 formal Lean theorem statements against their informal mathematical statements; the pinned MandelRobinsBoundingErrorAndExactness/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "MandelRobinsBoundingErrorAndExactness"
@@ -98,7 +115,7 @@ alignment:
     - name: "def_cn_il_be"
       informal: "Definition 8: `cn(0) = 0 = il(0)`, `0 < cn(p) ≤ il(p)` and `be(p) ≥ 0` for `p ≠ 0`, and `E(n)` is a cone containing `0`."
     - name: "def_indPath_homotopy_type"
-      informal: "Definition 13 (Lemma II.4.1): `Ind(P_0) = ∅`, `Ind(P_t) ≃ pt` for `t ≡ 1 (mod 3)` and `Ind(P_t) ≃ S^{⌊(t+1)/3⌋ - 1}` for `t ≡ 0, 2 (mod 3)`, `t ≥ 2`."
+      informal: "Definition 13 (Lemma II.4.1; classical homotopy type of path independence complexes, cf. Kozlov 1999, reproved from first principles here as a building block for the Mandel-Robins exactness-locus topology): `Ind(P_0) = ∅`, `Ind(P_t) ≃ pt` for `t ≡ 1 (mod 3)` and `Ind(P_t) ≃ S^{⌊(t+1)/3⌋ - 1}` for `t ≡ 0, 2 (mod 3)`, `t ≥ 2`."
     - name: "def_tgcd"
       informal: "Definition 15: `tgcd_n^(k) = ∑_{j=1}^{n-1} gcd(n, j)^k x^j ∈ T(n) ∩ ℤ[x]`, and `J_1 = φ`."
     - name: "def_pencilTrig_delta"
@@ -204,6 +221,4 @@ alignment:
     - name: "thm_III_4"
       informal: "Theorem III.4: as `p → ∞` through primes, with `n = 2p`, `be(tgcd_{2p}) = 2π²/(9p⁴) + O(p^{-5}) = 32π²/(9n⁴) + O(n^{-5})`."
     - name: "problem8_negative"
-      informal: "Part III on Problem 8: the gcd polynomials are never exact for `n ≥ 3`, `k ≥ 1` (and fail it at `n = 2`), and `be(tgcd_n^(k)) = O(1/n)` fails for every `k ≥ 1`."
-
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Arnaldo Mandel and cited authors in sources."
+      informal: "Part III on Problem 8: the gcd polynomials are never exact for `n ≥ 3`, `k ≥ 1` (but are exact at `n = 2`), and `be(tgcd_n^(k)) = O(1/n)` fails for every `k ≥ 1`."

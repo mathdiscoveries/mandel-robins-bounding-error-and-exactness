@@ -1716,8 +1716,8 @@ theorem thm_III_4 :
     exact be_two_mul_prime_asymptotic hp hp1000
   exact ⟨h1, h2⟩
 
-/-- Part III on Problem 8: the gcd polynomials are never exact for `n ≥ 3`, `k ≥ 1` (and fail
-it at `n = 2`), and `be(tgcd_n^(k)) = O(1/n)` fails for every `k ≥ 1`. -/
+/-- Part III on Problem 8: the gcd polynomials are never exact for `n ≥ 3`, `k ≥ 1` (but are
+exact at `n = 2`), and `be(tgcd_n^(k)) = O(1/n)` fails for every `k ≥ 1`. -/
 theorem problem8_negative :
     (∀ n k : ℕ, 3 ≤ n → 1 ≤ k → tgcd n k ∉ exactSet n) ∧ (∀ k : ℕ, tgcd 2 k ∈ exactSet 2) ∧
       ∀ k : ℕ, 1 ≤ k →

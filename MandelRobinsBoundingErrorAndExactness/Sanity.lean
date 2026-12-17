@@ -10,9 +10,9 @@ public import MandelRobinsBoundingErrorAndExactness.Main
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-/-! Non-vacuity witnesses for every bounded-binder theorem in `Spec.lean` (including Theorem
-III.1(c) witnessed at `n = 4, k = 1, r = 1`), plus affirmative and negative (planted-mutant)
-definition tests covering all 68 definitions in `Spec.lean`. -/
+/-! Hypothesis-satisfiability witnesses for every bounded-binder theorem in `Challenge.lean`
+(including Theorem III.1(c) witnessed at `n = 4, k = 1, r = 1`), plus affirmative and negative
+(planted-mutant) definition tests covering all 68 definitions in `Challenge.lean`. -/
 
 @[expose] public section
 
@@ -1373,7 +1373,7 @@ theorem cFour_nonneg : 0 ≤ cFour := by
 theorem cFour_ne_neg_one : cFour ≠ -1 := by
   linarith [cFour_nonneg]
 
-/-! ## Non-vacuity witnesses (`∃ <binders>, True`) for all 47 bounded-binder Spec theorems -/
+/-! ## Hypothesis-satisfiability witnesses (`∃ <binders>, True`) for all 47 bounded-binder Spec theorems -/
 
 theorem def_Tspace_trim_palindromic_nonvacuous :
     ∃ (n : ℕ) (_ : 2 ≤ n) (_ : ℝ[X]), True :=
@@ -1539,7 +1539,7 @@ theorem thm_III_1_b_nonvacuous :
     ∃ (n k : ℕ) (_ : 3 ≤ n) (_ : 1 ≤ k), True :=
   ⟨3, 1, le_rfl, le_rfl, trivial⟩
 
-/-- Theorem III.1(c) non-vacuity witnessed at `n = 4, k = 1, r = 1`. -/
+/-- Theorem III.1(c) hypothesis-satisfiability witness at `n = 4, k = 1, r = 1`. -/
 theorem thm_III_1_c_nonvacuous :
     ∃ (n k : ℕ) (_ : 3 ≤ n) (_ : 1 ≤ k) (r : ℕ) (_ : r < n)
       (_ : deltaR n k r = ⨅ r' : Fin n, deltaR n k r') (_ : Nat.Coprime r n)

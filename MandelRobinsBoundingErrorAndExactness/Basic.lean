@@ -6,7 +6,7 @@ Authors: Tyler B. Hughes
 module
 
 /-!
-# Mandel-Robins bounding error, exactness, and topology of real-rooted and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10) (`MandelRobinsBoundingErrorAndExactness`)
+# Mandel-Robins bounding error, exactness, and topology of real trim palindromic and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10) (`MandelRobinsBoundingErrorAndExactness`)
 
 Core definitions and pure-kernel theorems for `mandel-robins-bounding-error-and-exactness`.
 -/

@@ -10,10 +10,11 @@ public import MandelRobinsBoundingErrorAndExactness
 /-!
 # MandelRobinsBoundingErrorAndExactness Verification Entrypoint
 
-Prints the axiom footprint of every public theorem and lemma in the import
-closure of `MandelRobinsBoundingErrorAndExactness` (`Main` and `Sanity`):
-first the 61 proved specification theorems, then every supporting lemma and
-every non-vacuity witness, grouped by source file.
+Prints the axiom footprint of the 656 explicitly queried public theorems and
+lemmas in `MandelRobinsBoundingErrorAndExactness` (`Main` and `Sanity`),
+excluding compiler-generated auxiliary theorems such as `*.eq_1`:
+first the 61 proved specification theorems, then the supporting lemmas and
+hypothesis-satisfiability witnesses, grouped by source file.
 Only `{propext, Classical.choice, Quot.sound}` are permitted; `native_decide` is not used.
 -/
 
