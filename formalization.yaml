@@ -56,7 +56,7 @@ sources:
     location: "J. Combin. Theory Ser. A 88(1) (1999), 112–122; Zbl 0934.05041"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Classical originator of the homotopy classification of path independence complexes Ind(P_t) = L_t^2 (Lemma 18), reproved from first principles here in def_indPath_homotopy_type as a supporting building block (distinct from this package's new applications to Mandel-Robins exactness loci E(n) \\ {0} and per-cone slices). The publisher JCTA PDF at doi:10.1006/jcta.1999.2984 is paywalled/HTTP 403-gated and was not read directly; bibliographic metadata and attribution were verified via Crossref/OpenAlex and two full-text open-access arXiv papers read in full on 2026-12-11: A. Engström (arXiv:math/0508148, p. 8 & Reference [12]) and D. N. Kozlov (arXiv:math/0210045, Section 1.1)."
+    note: "Classical originator of the homotopy classification of path independence complexes Ind(P_t) = L_t^2 (Lemma 18), reproved from first principles here in def_indPath_homotopy_type as a supporting building block (distinct from the companion paper's applications to Mandel-Robins exactness loci E(n) \\ {0} and per-cone slices; prior-work searches logged alongside the companion paper did not find those applications, and their novelty remains undetermined). The publisher JCTA PDF at doi:10.1006/jcta.1999.2984 is paywalled/HTTP 403-gated and was not read directly; bibliographic metadata and attribution were verified via Crossref/OpenAlex and two full-text open-access arXiv papers read in full on 2026-12-11: A. Engström (arXiv:math/0508148, p. 8 & Reference [12]) and D. N. Kozlov (arXiv:math/0210045, Section 1.1)."
   - title: "Complexes of Directed Trees and Independence Complexes"
     authors:
       - "Alexander Engström"
@@ -70,7 +70,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization of all 61 compared theorems: Challenge.lean, Spec.lean, and internal specification-template files hold statement placeholders only, while Solution.lean and all proof files in the audited MandelRobinsBoundingErrorAndExactness library contain zero sorry (0 sorryAx in axioms.out), zero native_decide, and standard axioms only."
+  scope: "Lean 4 + Mathlib formalization of all 61 compared theorems on real trim palindromic polynomials T(n) (n >= 2): Challenge.lean, Spec.lean, and internal specification-template files hold statement placeholders only, while Solution.lean and all proof files in the audited MandelRobinsBoundingErrorAndExactness library contain zero sorry (0 sorryAx in axioms.out), zero native_decide, and standard axioms only. On Mandel and Robins's Problem 4 (arXiv:1908.03208v3, p. 56), the compared theorems resolve prime rigidity and minimal-face uniqueness for odd primes (thm_II_4_a), existence of interlace-rational exact polynomials outside C_0 ∪ C_{n/2} and single-order families for composite n (thm_II_4_b_exist, thm_II_4_b_order, thm_II_4_b_four, thm_II_4_b_family, thm_II_4_b_single_ray, thm_II_4_b_eight), and per-component rational existence in E(n) \\ {0} (thm_II_4_c, thm_II_4_c_five_seven); what remains open or outside the formalization is a full classification of minimal rational exact faces (FOIC faces) for composite n involving multiple distinct root orders or irrational interlace numbers, as well as the complex trim palindromic space CT(n)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -80,16 +80,16 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "None."
+  divergences: "Two scope boundaries are recorded explicitly: (1) On Problem 4 of Mandel and Robins (arXiv:1908.03208v3, p. 56), the compared theorems (thm_II_4_a, thm_II_4_b_exist, thm_II_4_b_order, thm_II_4_b_four, thm_II_4_b_family, thm_II_4_b_single_ray, thm_II_4_b_eight, thm_II_4_c, thm_II_4_c_five_seven) settle odd-prime rigidity, composite interlace-rational existence and single-order families, and per-component rational existence in real T(n); classifying minimal rational exact faces (FOIC faces) for composite n beyond single root-order classes (multi-order or irrational-interlace cases) remains open, and the complex space CT(n) is outside the formalization. (2) For Claim C22 (thm_I_2_sharp), the compared Lean theorem proves the existential statement that real and integer witnesses in T(n) \\ {0} attain m + 1 components of I(p) and m components of I^+(p); the companion paper's specific named witness polynomial p^(n,ε) is outside the compared statement."
 
 review:
   status: agent-reviewed
@@ -143,7 +143,7 @@ alignment:
     - name: "thm_I_2_upper"
       informal: "Theorem I.2, item 1: `I(p)` is a union of at most `m + 1` pairwise disjoint closed intervals (its connected components), and `I⁺(p)` has at most `m` connected components."
     - name: "thm_I_2_sharp"
-      informal: "Theorem I.2, item 2: some `p ∈ T(n) \\ {0}` has exactly `m + 1` components of `I(p)` and `m` of `I⁺(p)`, and such a `p` can be chosen in `T(n) ∩ ℤ[x]`."
+      informal: "Theorem I.2, item 2 (existential claim, exact-aligned): for every `n ≥ 2`, there exists `p ∈ T(n) \\ {0}` with exactly `m + 1` components of `I(p)` and `m` of `I⁺(p)`, and such a `p` can also be chosen in `T(n) ∩ ℤ[x]`. (The companion paper's specific named witness polynomial `p^(n,ε)` is outside the compared statement.)"
     - name: "thm_I_2_small"
       informal: "Theorem I.2, item 2: for `n ∈ {2, 3}` every `p ∈ T(n) \\ {0}` has `2` components of `I(p)` and `1` of `I⁺(p)`."
     - name: "thm_II_1"

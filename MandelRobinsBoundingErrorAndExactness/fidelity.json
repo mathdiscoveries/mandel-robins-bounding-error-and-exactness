@@ -218,7 +218,7 @@
     {
       "claim_id": "C22",
       "is_main": true,
-      "informal_statement": "For every $n \\ge 2$ there is $p \\in T(n) \\setminus \\{0\\}$ for which $I(p)$ has exactly $m + 1$ and $I^+(p)$ exactly $m$ connected components: the explicit polynomial $p^{(n,\\varepsilon)}$ of `proof.md` Part I, Section 4, Part 2 (for $n \\in \\{2, 3\\}$ every $p \\in T(n) \\setminus \\{0\\}$ works). For every $n \\ge 2$ such a $p$ can also be chosen in $T(n) \\cap \\mathbb{Z}[x]$.",
+      "informal_statement": "Theorem I.2, item 2 (existential claim, exact-aligned): for every `n ≥ 2`, there exists `p ∈ T(n) \\ {0}` with exactly `m + 1` components of `I(p)` and `m` of `I⁺(p)`, and such a `p` can also be chosen in `T(n) ∩ ℤ[x]`. (The companion paper's specific named witness polynomial `p^(n,ε)` is outside the compared statement.)",
       "lean_theorem": "MandelRobinsBoundingErrorAndExactness.thm_I_2_sharp",
       "lean_statement_sha256": "2633ced69e3802791e79416e386fd20d5be764a6f7b2f625d7462f8e3e7acc78",
       "nonvacuous_witness": "MandelRobinsBoundingErrorAndExactness.thm_I_2_sharp_nonvacuous",
