@@ -45,9 +45,9 @@ sources:
     id: "https://arxiv.org/abs/1908.03208"
     type: paper
     location: "arXiv:1908.03208v3 (19 September 2019)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definitions of darga, real trim palindromic space T(n), sigma-basis, pencil p_alpha, interlace number il(p) (Theorem 4.2), circle number cn(p), bounding error be(p) and BE(n), exact locus E(n)."
+    note: "Source that poses the problem and supplies the definitions used in this formalization (distinct from the companion paper presenting the proof). Its Theorem 4.2, the interlace formula, is reproved here as the compared theorem def_il_interlace_formula (Definition 6 of the companion paper). Definitions of darga, real trim palindromic space T(n), sigma-basis, pencil p_alpha, interlace number il(p) (Theorem 4.2), circle number cn(p), bounding error be(p) and BE(n), exact locus E(n)."
   - title: "Complexes of directed trees"
     authors:
       - "Dmitry N. Kozlov"
