@@ -820,7 +820,8 @@ def compute_part_iii(em):
             t3_checks += 1
     em.emit('thm_iii3_grid_count', t3_checks)
 
-    # Theorem III.4 check along n = 2p: p^4 * be(tgcd_{2p}) -> 2*pi^2/9
+    # Numerical comparison along n = 2p with the limit 2*pi^2/9 of Theorem III.4:
+    # nine primes, one sector each, a tolerance at p = 101. It proves nothing.
     target_2p = 2.0 * math.pi * math.pi / 9.0
     em.emit('asym_2p_const', target_2p, fmt='.6f')
     p_list_2p = [5, 7, 11, 13, 17, 19, 23, 53, 101]
