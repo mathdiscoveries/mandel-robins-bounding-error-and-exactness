@@ -900,7 +900,7 @@
       "source_lines": 1800,
       "reader_sha256": "bf96a6b6fb6bb429039f931a77a67b04cc10e494bd34f93c143504f8ae2d0632",
       "reader_lines": 1799,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "MandelRobinsBoundingErrorAndExactness/fidelity.json",
