@@ -8,7 +8,7 @@ All **61 of 61 compared theorems** (`656` audited declarations in `MandelRobinsB
 
 ## Unformalized Remarks Outside the Tracked Claims
 
-- **`p = 23` Sturm failure remark:** The `p = 23` Sturm failure noted in companion prose is an unformalized computational remark outside the 61 numbered claims and the 61 compared Lean theorems.
+- **`p = 23` Sturm failure remark:** The `p = 23` Sturm failure noted in companion prose is an unformalized computational remark outside the 52 numbered claims of the paper and the 61 compared Lean theorems (the 52 claims and nine foundational properties).
 
 ## Prior-Work Attribution Boundary
 
