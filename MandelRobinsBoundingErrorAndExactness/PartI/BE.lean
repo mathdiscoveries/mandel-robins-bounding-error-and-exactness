@@ -615,8 +615,7 @@ lemma countP_lt_roots_prod {d : ℕ} {c : ℝ} (hc : c ≠ 0) (y : Fin d → ℝ
 roots of `q̃ = Dn + cosPoly n p` and `Dn` yields `1 ≤ d ≤ n / 2`, a strictly increasing subtuple
 `τ : Fin d → ℝ` of `tNode0 n` (`-1 < τ_0 < ... < τ_{d-1} < 1`), and a sorted tuple
 `y : Fin d → ℝ` in `[-1, 1]` such that:
-1. For every `v ∉ range τ`, `(cosPoly n p).eval v / (Dn n).eval v = ∏ (v - y_j)/(v - τ_j) - 1`
-   (i.e. `interlaceFun n r p - 1 = - ∏ (v_r - y_j)/(v_r - τ_j)` for all `r ≤ n / 2`);
+1. For every `r ≤ n / 2`, `interlaceFun n r p - 1 = - ∏ j, ((v_r - y j) / (v_r - τ j))`;
 2. `∀ k j, y j ≠ τ k`;
 3. `L_k := #{j : y_j < τ_k} ∈ {k, k + 1}` (0-indexed: for `k : Fin d`, `k.1 ≤ L_k ≤ k.1 + 1`);
 4. Consequently: `j > 0 → τ (j - 1) < y j` and `j + 1 < d → y j < τ (j + 1)`. -/
@@ -2690,7 +2689,9 @@ private lemma caseB_interlace_bound {n d r s K : ℕ} (hn : 3 ≤ n) (hd : 1 ≤
       hy_hit hτ_lt_iff hy_lt_iff hs_le hCaseB (by omega) hang_s1 hτs1_le hτs1_lt_v hv_k0 hright_b.1
     exact ⟨le_of_lt hstrict, fun heq => absurd heq (ne_of_lt hstrict)⟩
 
-/-- Helper: single-node bound `interlaceFun n r p - 1 ≤ targetBE n` and equality characterization. -/
+/-- The negative ratio product at a single node is at most `targetBE n`. Equality forces `d = 1` and
+one of the indicated endpoint configurations. For envelope data with `cn(p) = 1` the product with
+its minus sign equals `I_r(p) - 1`. -/
 private lemma interlace_node_bound {n d : ℕ} (hn : 3 ≤ n) (hd : 1 ≤ d)
     (emb : Fin d ↪o Fin (n / 2)) (y : Fin d → ℝ)
     (hy_mono : Monotone y)

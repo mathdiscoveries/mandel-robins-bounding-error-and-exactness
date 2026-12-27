@@ -12,9 +12,9 @@ set_option autoImplicit false
 /-!
 # Part III: Elementary Trigonometric Toolkit and Certified Taylor Bounds
 
-Proves Lemma III.2.1 (`cot_lt_inv`, `cot_ge_inv_sub`, `lt_tan`, `tan_le_div`) and
-degree-12/13 alternating Taylor inequalities for `Real.sin` and `Real.cos` on `[0, ∞)`
-used in Theorems III.2, III.3, and III.4.
+Proves Lemma III.2.1 (`cot_lt_inv`, `cot_ge_inv_sub`, `lt_tan_of_mem_Ioo`, `tan_le_div_of_mem_Ioo`)
+and alternating Taylor inequalities on `[0, ∞)` through degree 12 for `Real.cos` and degree 13 for
+`Real.sin`. This toolkit supports Theorems III.2–III.4.
 -/
 
 @[expose] public noncomputable section

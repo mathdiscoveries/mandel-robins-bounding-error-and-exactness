@@ -916,7 +916,8 @@ theorem thm_III_2_iii :
       filter_upwards [hev_p 1] with p ⟨hp1, _⟩
       have hp0 : (p : ℝ) ≠ 0 := by positivity
       field_simp [hp0]
-    -- For all primes p ≥ 5000, r = 3 achieves the global minimum of deltaR, so be = r / (1 - r)
+    -- For primes p ≥ 5000, sector 3 minimizes deltaR, so be = x / (1 - x)
+    -- with x = (δ₃).toReal / (p + 1).
     have hbe_ev : ∀ᶠ p : ℕ in F,
         be (4 * p) (tgcd (4 * p) 1) =
           ((deltaR (4 * p) 1 3).toReal / ((p : ℝ) + 1)) /

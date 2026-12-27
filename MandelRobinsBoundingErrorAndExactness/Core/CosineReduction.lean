@@ -9,9 +9,9 @@ public import MandelRobinsBoundingErrorAndExactness.Core.BasicDefs
 
 set_option autoImplicit false
 
-/-! Cosine reduction (Lemma I.1), palindromic lift `liftEven`, `Dn`, `cosPoly`,
-root-tuple compactness lemmas, `thm_II_1` (Global Cubical Homeomorphism),
-`def_cn_il_be`, and `def_il_interlace_formula`. -/
+/-! Cosine reduction (Lemma I.1). This module develops `liftEven`, `tNode0` and `Dn`.
+`Core.CircleAndCube` continues with `cosPoly`, root-tuple compactness, `thm_II_1`, `def_cn_il_be`
+and `def_il_interlace_formula`. -/
 
 @[expose] public noncomputable section
 

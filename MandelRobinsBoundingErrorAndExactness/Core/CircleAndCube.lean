@@ -1961,7 +1961,7 @@ lemma strictlyAngleInterlaces_iff_il_lt {n : ℕ} (hn : 2 ≤ n) {p : ℝ[X]} (h
       rw [hrhs, hsum, hprod, map_one]
       rfl
     -- Now fc = C α * (X - (-1))^{n%2} * ∏ (X - e^{i φ_i})(X - e^{i(2π - φ_i)})
-    -- Build explicit bijection z : Fin n → ℂ with fc = C α * ∏ k, (X - C (z k)) and z k ∈ sector n k!
+    -- Exhibit a root of fc in each sector n r for r < n.
     have hexists_root_in : ∀ r < n, ∃ z ∈ fc.roots, z ∈ sector n r := by
       intro r hr
       by_cases hlt : r < n / 2

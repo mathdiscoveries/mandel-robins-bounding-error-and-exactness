@@ -17,7 +17,7 @@ set_option autoImplicit false
 - `thm_II_4_b_order`: characterization of admissible double-root orders `d ∣ n`, `d ≥ 3`.
 - `thm_II_4_b_four`: `n = 4` ray `ℚ_{>0} x^2`.
 - `thm_II_4_b_family`: positive-dimensional rational families for composite `n ≥ 6`.
-- `thm_II_4_b_single_ray`: `n = 2^a` single rational ray for `d = n`.
+- `thm_II_4_b_single_ray` gives a single rational ray for `d = n = 2^a` with `a ≥ 2`.
 - `thm_II_4_b_eight`: `poly8 ∈ E(8) ∩ ℤ[x]` with `il = cn = 5/2 + 2√2 ∉ ℚ`. -/
 
 @[expose] public noncomputable section

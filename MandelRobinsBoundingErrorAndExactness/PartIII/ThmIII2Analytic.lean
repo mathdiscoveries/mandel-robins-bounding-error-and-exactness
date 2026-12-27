@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 Proves `cotSum_four_mul_prime`, `il_four_mul_prime`, the unified 5-case analytic lower bounds
 for all primes `p ≥ 5` (giving `δ_r > 0.00184 * (p + 1)` for all `r ∉ {3, 4p-3}` when `p ≥ 5`,
-and `δ_r > 0.0042 * (p + 1)` when `p ≥ 17`), and `thm_III_2_i`.
+and `δ_r > 0.0041 * (p + 1)` when `p ≥ 17`), and `thm_III_2_i`.
 -/
 
 @[expose] public noncomputable section

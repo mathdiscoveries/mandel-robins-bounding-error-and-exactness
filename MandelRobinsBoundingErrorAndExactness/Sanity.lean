@@ -946,7 +946,7 @@ theorem wedgeDim_ten_one : wedgeDim 10 1 = 1 := by
 theorem wedgeDim_ten_one_ne_zero : wedgeDim 10 1 ≠ 0 := by
   rw [wedgeDim_ten_one]; decide
 
-/-- Planted mutant: `(9, 4)` and `(7, 1)` belong to `badPairs`. -/
+/-- Planted mutant. `(9, 4)` belongs to `badPairs`. -/
 theorem nine_four_mem_badPairs : (9, 4) ∈ badPairs := by decide
 
 /-- Planted mutant: `(8, 1)` does not belong to `badPairs`. -/

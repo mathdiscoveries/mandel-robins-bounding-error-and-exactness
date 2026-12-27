@@ -275,9 +275,10 @@ Only `{propext, Classical.choice, Quot.sound}` are permitted; `native_decide` is
 #print axioms MandelRobinsBoundingErrorAndExactness.exists_losesRight_of_right_gap
 #print axioms MandelRobinsBoundingErrorAndExactness.exists_losesLeft_of_left_gap
 
--- MandelRobinsBoundingErrorAndExactness/PartII/CubicalNerve.lean
+-- MandelRobinsBoundingErrorAndExactness/Core/CircleAndCube.lean
 #print axioms MandelRobinsBoundingErrorAndExactness.cosNode_zero
 #print axioms MandelRobinsBoundingErrorAndExactness.cosNode_strictAnti
+-- MandelRobinsBoundingErrorAndExactness/PartII/CubicalNerve.lean
 #print axioms MandelRobinsBoundingErrorAndExactness.exactSubcomplex_subset_cubeB
 #print axioms MandelRobinsBoundingErrorAndExactness.isClosed_cubeB
 #print axioms MandelRobinsBoundingErrorAndExactness.isClosed_unitCube

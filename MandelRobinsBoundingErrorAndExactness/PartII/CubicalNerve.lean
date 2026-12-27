@@ -16,12 +16,13 @@ This module formalizes the pure cubical topology of `exactSubcomplex n ⊆ cubeB
 and all of its certificate-cone slices, delivering:
 
 1. Coordinatewise affine rescaling `cubeBHomeoUnitCube : cubeB n ≃ₜ unitCube (n / 2)`.
-2. An elementary, strictly pointed **Cubical Nerve Theorem** (`cubicalNerveEquiv` and
-   `cubicalNervePointed`) between any finite union of closed faces of `[0, 1]^m` and the
-   realization of the independence complex of its empty-intersection conflict graph, via
-   explicit continuous barycentric maps and straight-line homotopies.
-3. Explicit **Collar Gluing** (`cubicalCollarGluing`) for two closed cubical unions meeting
-   in a ridge `R_k = {t_{k-1} = 1, t_k = 0}`, proving `UA ∪ UB ≃ₕ PointedWedge YA yA YB yB`.
+2. `cubicalNerveEquiv` gives a homotopy equivalence between a finite union of nonempty closed cube
+   faces and the independence complex of their conflict graph. `cubicalNervePointed` fixes the
+   chosen face center and corresponding vertex when no other indexed face contains the chosen face.
+3. `cubicalCollarGluing` identifies the homotopy type of `UA ∪ UB` with `PointedWedge YA yA YB yB`
+   for closed subsets of the respective facets `t_{k-1} = 1` and `t_k = 0` meeting in their ridge,
+   subject to the coordinate collar conditions and pointed homotopy equivalences based at a common
+   ridge point to the T₁ spaces `YA` and `YB`.
 4. Complete homotopy classification and connectedness / component-count theorems for:
    - `exactSubcomplex n` (Theorem II.3(a)),
    - the odd last slice `exactSubcomplex n ∩ {u_0 = cosNode n (n/2)}` (Theorem II.3(b)),
@@ -597,7 +598,7 @@ private def cubicalToNerveMap (zeros ones : V → Finset (Fin m))
         (continuous_finsetSum _ fun w _ => (continuous_faceWeight zeros ones w).comp continuous_subtype_val)
         (fun t => ne_of_gt (faceWeight_sum_pos zeros ones t.2))) hmem⟩
 
-/-- Core backward map `realization V (indComplex (conflictGraph ...)) → U`. -/
+/-- Maximum of `0` and the coordinates of `x`, used to normalize the backward map. -/
 private def nerveMaxCoord (x : V → ℝ) : ℝ :=
   Finset.univ.fold max (0 : ℝ) x
 

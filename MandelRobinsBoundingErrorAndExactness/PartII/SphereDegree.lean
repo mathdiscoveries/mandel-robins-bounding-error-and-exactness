@@ -99,8 +99,8 @@ private lemma norm_le_sqNorm_of_mem_sphere {m : ℕ} {x : Fin m → ℝ} (hx : s
     exact Finset.single_le_sum (fun j _ => sq_nonneg (x j)) (Finset.mem_univ i)
   nlinarith [sq_abs (x i), abs_nonneg (x i)]
 
-/-- Smooth 1D cutoff `radFactor : ℝ → ℝ`: `0` on `(-∞, 1/8]`, `1` on `[1/4, ∞)`,
-taking values in `[0, 1]`. -/
+/-- Smooth bump centered at zero with inner radius `1/8` and outer radius `1/4`, used to define
+`radFactor`. -/
 private noncomputable def radBump : ContDiffBump (0 : ℝ) :=
   ⟨1 / 8, 1 / 4, by norm_num, by norm_num⟩
 
@@ -328,7 +328,8 @@ private lemma contDiffBump_integral_pos_any (c : ℝ) (b : ContDiffBump c) :
     linarith
   linarith [b.rIn_pos]
 
-/-- Normalized 1D bump function supported in `(-3/4, 3/4)` with integral `1`. -/
+/-- One-dimensional bump with inner radius `1/4` and outer radius `3/4`. Its normalization `eta1D`
+has integral `1`. -/
 private noncomputable def bump1D : ContDiffBump (0 : ℝ) :=
   ⟨1 / 4, 3 / 4, by norm_num, by norm_num⟩
 
@@ -364,9 +365,8 @@ private lemma intervalIntegral_eta1D : ∫ t in (-1 : ℝ)..1, eta1D t = 1 := by
   rw [intervalIntegral.integral_of_le (by norm_num : (-1 : ℝ) ≤ 1),
     ← MeasureTheory.integral_Icc_eq_integral_Ioc, integral_eta1D_Icc]
 
-/-- Normalized smooth bump function `annulusBump m` on `Fin m → ℝ` (`m ≥ 1`),
-supported strictly inside `{y | (5/8)^2 < sqNorm y < (7/8)^2}` (hence inside `[-7/8, 7/8]^m`),
-with `∫ y in Icc (-2) 2, annulusBump m y = 1`. -/
+/-- One-dimensional bump centered at `3/4` with inner radius `1/32` and outer radius `1/16`, used in
+the first coordinate of `annulusBump`. -/
 private noncomputable def bumpCenter : ContDiffBump (3 / 4 : ℝ) :=
   ⟨1 / 32, 1 / 16, by norm_num, by norm_num⟩
 
@@ -2452,7 +2452,8 @@ private lemma exists_smooth_sphere_approx {d n : ℕ} (f : C(sphereS d, sphereS 
   rw [hsq_eq]
   nlinarith [norm_nonneg (vG - vf)]
 
-/-- Smooth straight-line homotopy between two smooth sphere maps within `L^2` distance `< 2`. -/
+/-- Smooth sphere maps with pointwise squared Euclidean distance `< 2` have equal smooth degree, by
+a normalized straight-line homotopy. -/
 private lemma smoothDeg_eq_of_close {d : ℕ}
     {f g : (Fin (d + 1) → ℝ) → (Fin (d + 1) → ℝ)}
     (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
@@ -2828,7 +2829,7 @@ private lemma nullHomotopic_of_lt {m n : ℕ} (hmn : m < n) (f : C(sphereS m, sp
     let u0 : Fin (m + 1) → ℝ :=
       Fin.insertNth (α := fun _ => ℝ) i ((if s then (1 : ℝ) else -1) * Real.sqrt (max c0 (1 - sqNorm v))) v
     r • G u0
-  -- Prove a uniform `L^∞` Lipschitz bound `K ≥ 1` for EVERY `phi i s` on `[0, 1] × [-1, 1]^m`!
+  -- A common Lipschitz constant K ≥ 1 in the sup norm for all phi i s on [1/2, 1] × D_m.
   let domBox : Set (Fin (m + 1) → ℝ) :=
     Set.Icc (Fin.cons (1 / 2 : ℝ) (fun _ => -1)) (Fin.cons (1 : ℝ) (fun _ => 1))
   let K : ℝ := 2 * L * (1 + ((m : ℝ) + 1) / Real.sqrt c0) + 2
