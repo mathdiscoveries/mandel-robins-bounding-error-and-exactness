@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Mandel-Robins bounding error, exactness, and topology of real trim palindromic and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10)",
+  "title": "Bounding error and exactness in trim palindromic polynomials",
   "description": "Resolves Problems 1, 2, 8, and 10 and partially resolves Problem 4 of Mandel and Robins (arXiv:1908.03208v3) on real trim palindromic polynomials T(n) (n >= 2): exact maximum bounding error BE(n) = (1 + cos(2π/n))/(cos(π/n) - cos(2π/n)) for n >= 3 with unique positive-scale attainment by S_n(x) (and S_n(-x) for even n), component bounds for circle-rooted polynomials, cubical homeomorphism and homotopy classification of exact cones E(n) \\ {0} ≃ Ind(P_{N(n)}), odd-prime rigidity versus composite rational existence, and non-exactness of trimmed gcd polynomials for n >= 3 and k >= 1, exactness at n = 2, and lower bounds refuting O(1/n) decay for each fixed k >= 1. All 61 specification theorems (656 declarations in Verify.lean) are proved in pure-kernel Lean 4 (Challenge.lean, Spec.lean, and internal specification-template files hold statement placeholders only, while Solution.lean and all proof files contain zero sorry, 0 sorryAx in axioms.out, zero native_decide, and standard axioms only). AI systems generated and checked the work. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/mandel-robins-bounding-error-and-exactness",
   "upload_type": "software",
   "access_right": "open",

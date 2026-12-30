@@ -1,4 +1,4 @@
-# Mandel-Robins bounding error, exactness, and topology of real trim palindromic and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10)
+# Bounding error and exactness in trim palindromic polynomials
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 

@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Mandel-Robins bounding error, exactness, and topology of real trim palindromic and trimmed gcd polynomials (Problems 1, 2, 4, 8, and 10)"
+  name: "Bounding error and exactness in trim palindromic polynomials"
   description: >-
     Resolves Problems 1, 2, 8, and 10 and partially resolves Problem 4 of Mandel
     and Robins (arXiv:1908.03208v3) on real trim palindromic polynomials T(n)
@@ -29,7 +29,7 @@ classification:
   msc2020: ["26C10", "30C15", "52B05", "05E45", "11C08"]
 
 sources:
-  - title: "Bounding Error, Exactness, and Topology of Real Palindromic and Trimmed GCD Polynomials"
+  - title: "Bounding error and exactness in trim palindromic polynomials"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24766121"
